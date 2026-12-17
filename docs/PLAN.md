@@ -1,4 +1,12 @@
-# Plan (awaiting OK)
+# Plan
+
+> **Status (17 Dec 2026): implemented.** The repo was empty, so option B was taken: the base app
+> (closet, planner, layered try-on, lookbook, insights, passcode, rate limit, consent) was built
+> first, then all five modules (P0, P1 and P2). See README.md for what shipped and SUBMISSION.md for the demo.
+> Small differences from the plan below: inspiration thumbnails and the try-on step cache also live in
+> IndexedDB; AI routes are `api/ai/{tag,breakdown,colour,translate,trend}`; "Should I buy this?" is at `/closet/buy`.
+
+## Original plan
 
 > **Blocker found first:** this repository is empty. None of the "existing" Glamsquad files
 > (`lib/stylist.ts`, `lib/api.ts`, `lib/colors.ts`, `app/api/*`, `app/globals.css`,

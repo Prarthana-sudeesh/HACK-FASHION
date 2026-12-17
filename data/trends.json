@@ -1,0 +1,1092 @@
+{
+  "updatedAt": "2026-12-15",
+  "note": "Curated editorial list. Stage and longevity are editorial estimates, not measured statistics. Sources are publications to consult for each trend.",
+  "trends": [
+    {
+      "id": "cloud-white",
+      "name": "Soft whites",
+      "description": "Head-to-toe ivory and off-white, layered in different textures.",
+      "stage": "emerging",
+      "longevity": "lasting",
+      "aesthetic": "minimalist",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "ivory knit or shirt"
+        },
+        {
+          "category": "bottom",
+          "description": "cream wide-leg trousers"
+        },
+        {
+          "category": "outerwear",
+          "description": "off-white coat"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#f3ecd9",
+          "name": "ivory"
+        },
+        {
+          "hex": "#efe3c8",
+          "name": "cream"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pantone Color of the Year 2026: Cloud Dancer",
+          "url": "https://www.pantone.com/color-of-the-year/2026"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "mocha-brown",
+      "name": "Mocha and chocolate brown",
+      "description": "Brown as the new black: suede, leather and knits in warm browns.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "classic",
+      "keyGarments": [
+        {
+          "category": "outerwear",
+          "description": "brown suede or leather jacket"
+        },
+        {
+          "category": "top",
+          "description": "chocolate knit"
+        },
+        {
+          "category": "shoes",
+          "description": "brown loafers or boots"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#8b6a55",
+          "name": "mocha"
+        },
+        {
+          "hex": "#3f2a1d",
+          "name": "chocolate"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pantone Color of the Year 2025: Mocha Mousse",
+          "url": "https://www.pantone.com/color-of-the-year/2025"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "burgundy",
+      "name": "Burgundy everything",
+      "description": "Deep wine red as an accent or a full look, from bags to coats.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "classic",
+      "keyGarments": [
+        {
+          "category": "accessory",
+          "description": "burgundy bag"
+        },
+        {
+          "category": "outerwear",
+          "description": "burgundy coat"
+        },
+        {
+          "category": "top",
+          "description": "wine knit"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#6d1a2a",
+          "name": "burgundy"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "quiet-luxury",
+      "name": "Quiet luxury / old money",
+      "description": "Understated tailoring, fine knits and neutral colours with no logos.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "old-money",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "cashmere-style crew neck"
+        },
+        {
+          "category": "bottom",
+          "description": "tailored trousers"
+        },
+        {
+          "category": "shoes",
+          "description": "loafers"
+        },
+        {
+          "category": "outerwear",
+          "description": "camel coat"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#c19a6b",
+          "name": "camel"
+        },
+        {
+          "hex": "#1f2a44",
+          "name": "navy"
+        },
+        {
+          "hex": "#efe3c8",
+          "name": "cream"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Business of Fashion",
+          "url": "https://www.businessoffashion.com/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "boho-revival",
+      "name": "Boho revival",
+      "description": "Flowing skirts, suede, fringe and lace with a 70s feel.",
+      "stage": "mainstream",
+      "longevity": "microtrend",
+      "aesthetic": "boho",
+      "keyGarments": [
+        {
+          "category": "dress",
+          "description": "flowing maxi or lace-trim dress"
+        },
+        {
+          "category": "outerwear",
+          "description": "suede fringe jacket"
+        },
+        {
+          "category": "shoes",
+          "description": "western or suede boots"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#c46a4a",
+          "name": "terracotta"
+        },
+        {
+          "hex": "#efe3c8",
+          "name": "cream"
+        },
+        {
+          "hex": "#b5895a",
+          "name": "tan"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "Harper's Bazaar: fashion trends coverage",
+          "url": "https://www.harpersbazaar.com/fashion/trends/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "barrel-jeans",
+      "name": "Barrel-leg and wide jeans",
+      "description": "Curved, relaxed denim replaces skinny and straight cuts.",
+      "stage": "rising",
+      "longevity": "lasting",
+      "aesthetic": "streetwear",
+      "keyGarments": [
+        {
+          "category": "bottom",
+          "description": "barrel-leg or wide jeans"
+        },
+        {
+          "category": "top",
+          "description": "fitted tee or tank"
+        },
+        {
+          "category": "shoes",
+          "description": "ballet flats or trainers"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#4a6b8f",
+          "name": "denim blue"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "leopard",
+      "name": "Leopard print",
+      "description": "Animal print treated as a neutral: coats, skirts, shoes.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "edgy",
+      "keyGarments": [
+        {
+          "category": "bottom",
+          "description": "leopard midi skirt"
+        },
+        {
+          "category": "outerwear",
+          "description": "leopard coat"
+        },
+        {
+          "category": "shoes",
+          "description": "leopard flats"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#b5895a",
+          "name": "tan"
+        },
+        {
+          "hex": "#3f2a1d",
+          "name": "chocolate"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "polka-dots",
+      "name": "Polka dots",
+      "description": "Playful dots on dresses, blouses and scarves.",
+      "stage": "rising",
+      "longevity": "microtrend",
+      "aesthetic": "romantic",
+      "keyGarments": [
+        {
+          "category": "dress",
+          "description": "polka-dot dress"
+        },
+        {
+          "category": "top",
+          "description": "dotted blouse"
+        },
+        {
+          "category": "accessory",
+          "description": "dotted scarf"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#111111",
+          "name": "black"
+        },
+        {
+          "hex": "#f8f8f6",
+          "name": "white"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Harper's Bazaar: fashion trends coverage",
+          "url": "https://www.harpersbazaar.com/fashion/trends/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "butter-yellow",
+      "name": "Butter yellow",
+      "description": "Soft pastel yellow on knits, dresses and bags.",
+      "stage": "fading",
+      "longevity": "microtrend",
+      "aesthetic": "romantic",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "butter-yellow knit"
+        },
+        {
+          "category": "dress",
+          "description": "pale yellow slip dress"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#f3e3a0",
+          "name": "butter yellow"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "Pinterest Predicts (annual trend report)",
+          "url": "https://business.pinterest.com/pinterest-predicts/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "gorpcore",
+      "name": "Gorpcore",
+      "description": "Outdoor gear worn in the city: shells, fleeces, technical trainers.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "gorpcore",
+      "keyGarments": [
+        {
+          "category": "outerwear",
+          "description": "technical shell or fleece"
+        },
+        {
+          "category": "shoes",
+          "description": "trail trainers"
+        },
+        {
+          "category": "bottom",
+          "description": "cargo trousers"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#6b6b2f",
+          "name": "olive"
+        },
+        {
+          "hex": "#36454f",
+          "name": "charcoal"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Business of Fashion",
+          "url": "https://www.businessoffashion.com/"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "western",
+      "name": "Western details",
+      "description": "Cowboy boots, suede and denim-on-denim.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "western",
+      "keyGarments": [
+        {
+          "category": "shoes",
+          "description": "cowboy boots"
+        },
+        {
+          "category": "top",
+          "description": "western denim shirt"
+        },
+        {
+          "category": "accessory",
+          "description": "statement belt"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#b5895a",
+          "name": "tan"
+        },
+        {
+          "hex": "#4a6b8f",
+          "name": "denim blue"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "Harper's Bazaar: fashion trends coverage",
+          "url": "https://www.harpersbazaar.com/fashion/trends/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "sheer-layers",
+      "name": "Sheer layers",
+      "description": "Mesh and chiffon tops layered over slips or bralettes.",
+      "stage": "rising",
+      "longevity": "microtrend",
+      "aesthetic": "romantic",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "sheer blouse or mesh top"
+        },
+        {
+          "category": "dress",
+          "description": "slip dress"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#111111",
+          "name": "black"
+        },
+        {
+          "hex": "#f2c4c8",
+          "name": "blush"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "British Vogue: fashion coverage",
+          "url": "https://www.vogue.co.uk/fashion"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "drop-waist",
+      "name": "Drop-waist dresses",
+      "description": "Low-waisted dresses with full skirts.",
+      "stage": "rising",
+      "longevity": "microtrend",
+      "aesthetic": "romantic",
+      "keyGarments": [
+        {
+          "category": "dress",
+          "description": "drop-waist dress"
+        },
+        {
+          "category": "shoes",
+          "description": "ballet flats"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#efe3c8",
+          "name": "cream"
+        },
+        {
+          "hex": "#1f2a44",
+          "name": "navy"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Harper's Bazaar: fashion trends coverage",
+          "url": "https://www.harpersbazaar.com/fashion/trends/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "oversized-tailoring",
+      "name": "Oversized tailoring",
+      "description": "Borrowed-from-the-boys blazers and roomy suit trousers.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "classic",
+      "keyGarments": [
+        {
+          "category": "outerwear",
+          "description": "oversized blazer"
+        },
+        {
+          "category": "bottom",
+          "description": "wide tailored trousers"
+        },
+        {
+          "category": "shoes",
+          "description": "loafers"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#36454f",
+          "name": "charcoal"
+        },
+        {
+          "hex": "#8a8a8a",
+          "name": "grey"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Business of Fashion",
+          "url": "https://www.businessoffashion.com/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "trench",
+      "name": "The trench coat",
+      "description": "A classic in new lengths and colours; always on the radar.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "classic",
+      "keyGarments": [
+        {
+          "category": "outerwear",
+          "description": "trench coat"
+        },
+        {
+          "category": "top",
+          "description": "striped top"
+        },
+        {
+          "category": "bottom",
+          "description": "straight jeans"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#c19a6b",
+          "name": "camel"
+        },
+        {
+          "hex": "#d8c3a0",
+          "name": "beige"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "British Vogue: fashion coverage",
+          "url": "https://www.vogue.co.uk/fashion"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "geek-chic",
+      "name": "Geek chic",
+      "description": "Cardigans, polo collars, statement glasses and pleated skirts.",
+      "stage": "rising",
+      "longevity": "microtrend",
+      "aesthetic": "preppy",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "cardigan or polo"
+        },
+        {
+          "category": "bottom",
+          "description": "pleated skirt or chinos"
+        },
+        {
+          "category": "accessory",
+          "description": "statement glasses"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#2e5a3a",
+          "name": "forest green"
+        },
+        {
+          "hex": "#6d1a2a",
+          "name": "burgundy"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "Pinterest Predicts (annual trend report)",
+          "url": "https://business.pinterest.com/pinterest-predicts/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "boat-shoes",
+      "name": "Boat shoes and loafers",
+      "description": "Preppy flat shoes as the everyday choice.",
+      "stage": "rising",
+      "longevity": "lasting",
+      "aesthetic": "preppy",
+      "keyGarments": [
+        {
+          "category": "shoes",
+          "description": "boat shoes or loafers"
+        },
+        {
+          "category": "bottom",
+          "description": "chinos or shorts"
+        },
+        {
+          "category": "top",
+          "description": "Oxford shirt"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#6f4a2f",
+          "name": "brown"
+        },
+        {
+          "hex": "#1f2a44",
+          "name": "navy"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "fringe",
+      "name": "Fringe",
+      "description": "Fringed bags, skirts and jackets with movement.",
+      "stage": "mainstream",
+      "longevity": "microtrend",
+      "aesthetic": "boho",
+      "keyGarments": [
+        {
+          "category": "accessory",
+          "description": "fringed bag"
+        },
+        {
+          "category": "outerwear",
+          "description": "fringed jacket"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#b5895a",
+          "name": "tan"
+        },
+        {
+          "hex": "#111111",
+          "name": "black"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Harper's Bazaar: fashion trends coverage",
+          "url": "https://www.harpersbazaar.com/fashion/trends/"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "sporty-jerseys",
+      "name": "Football jerseys (blokecore)",
+      "description": "Retro football shirts styled with jeans or skirts.",
+      "stage": "fading",
+      "longevity": "microtrend",
+      "aesthetic": "sporty",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "retro football jersey"
+        },
+        {
+          "category": "bottom",
+          "description": "baggy jeans"
+        },
+        {
+          "category": "shoes",
+          "description": "retro trainers"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#c8102e",
+          "name": "red"
+        },
+        {
+          "hex": "#1f4fbf",
+          "name": "cobalt"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        },
+        {
+          "title": "The Business of Fashion",
+          "url": "https://www.businessoffashion.com/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "capri",
+      "name": "Capri pants",
+      "description": "Cropped trousers back in the warmer months.",
+      "stage": "rising",
+      "longevity": "microtrend",
+      "aesthetic": "classic",
+      "keyGarments": [
+        {
+          "category": "bottom",
+          "description": "capri trousers"
+        },
+        {
+          "category": "shoes",
+          "description": "ballet flats"
+        },
+        {
+          "category": "top",
+          "description": "fitted knit"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#f8f8f6",
+          "name": "white"
+        },
+        {
+          "hex": "#111111",
+          "name": "black"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "Harper's Bazaar: fashion trends coverage",
+          "url": "https://www.harpersbazaar.com/fashion/trends/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "scarf-styling",
+      "name": "Skinny scarves and scarf tops",
+      "description": "Scarves tied at the neck, hip or worn as tops.",
+      "stage": "rising",
+      "longevity": "microtrend",
+      "aesthetic": "y2k",
+      "keyGarments": [
+        {
+          "category": "accessory",
+          "description": "skinny scarf"
+        },
+        {
+          "category": "top",
+          "description": "scarf-style top"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#c2187a",
+          "name": "fuchsia"
+        },
+        {
+          "hex": "#c46a4a",
+          "name": "terracotta"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "Pinterest Predicts (annual trend report)",
+          "url": "https://business.pinterest.com/pinterest-predicts/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "low-rise",
+      "name": "Low-rise Y2K",
+      "description": "Low-rise jeans, baby tees and shine from the early 2000s.",
+      "stage": "fading",
+      "longevity": "microtrend",
+      "aesthetic": "y2k",
+      "keyGarments": [
+        {
+          "category": "bottom",
+          "description": "low-rise jeans"
+        },
+        {
+          "category": "top",
+          "description": "baby tee"
+        },
+        {
+          "category": "accessory",
+          "description": "shoulder bag"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#c0c0c8",
+          "name": "silver"
+        },
+        {
+          "hex": "#e88ab0",
+          "name": "pink"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "athleisure-polish",
+      "name": "Polished athleisure",
+      "description": "Track jackets and sporty knits worn with tailoring.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "sporty",
+      "keyGarments": [
+        {
+          "category": "outerwear",
+          "description": "track jacket"
+        },
+        {
+          "category": "bottom",
+          "description": "tailored trousers"
+        },
+        {
+          "category": "shoes",
+          "description": "retro trainers"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#1f2a44",
+          "name": "navy"
+        },
+        {
+          "hex": "#f8f8f6",
+          "name": "white"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Business of Fashion",
+          "url": "https://www.businessoffashion.com/"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "olive-khaki",
+      "name": "Olive and khaki utility",
+      "description": "Workwear pockets and military greens.",
+      "stage": "mainstream",
+      "longevity": "lasting",
+      "aesthetic": "streetwear",
+      "keyGarments": [
+        {
+          "category": "outerwear",
+          "description": "utility jacket"
+        },
+        {
+          "category": "bottom",
+          "description": "cargo trousers"
+        },
+        {
+          "category": "shoes",
+          "description": "boots"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#6b6b2f",
+          "name": "olive"
+        },
+        {
+          "hex": "#b9a66b",
+          "name": "khaki"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "ballet-flats",
+      "name": "Ballet and mesh flats",
+      "description": "Delicate flats, from classic leather to mesh.",
+      "stage": "fading",
+      "longevity": "microtrend",
+      "aesthetic": "romantic",
+      "keyGarments": [
+        {
+          "category": "shoes",
+          "description": "ballet flats"
+        },
+        {
+          "category": "bottom",
+          "description": "midi skirt"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#f2c4c8",
+          "name": "blush"
+        },
+        {
+          "hex": "#111111",
+          "name": "black"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Lyst Index (quarterly fashion search data)",
+          "url": "https://www.lyst.com/data/the-lyst-index/"
+        },
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt blue",
+      "description": "Saturated blue as the bold colour accent.",
+      "stage": "emerging",
+      "longevity": "microtrend",
+      "aesthetic": "edgy",
+      "keyGarments": [
+        {
+          "category": "top",
+          "description": "cobalt knit or shirt"
+        },
+        {
+          "category": "accessory",
+          "description": "cobalt bag"
+        }
+      ],
+      "colors": [
+        {
+          "hex": "#1f4fbf",
+          "name": "cobalt"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vogue: fashion trends coverage",
+          "url": "https://www.vogue.com/fashion/trends"
+        },
+        {
+          "title": "British Vogue: fashion coverage",
+          "url": "https://www.vogue.co.uk/fashion"
+        }
+      ],
+      "updatedAt": "2026-12-15"
+    }
+  ]
+}
