@@ -1,4 +1,4 @@
-# Closetry
+# FitCheck Studio
 
 *Your closet, tried on.*
 

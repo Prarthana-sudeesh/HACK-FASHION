@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 import type { z } from "zod";
 
 export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
-export const PASSCODE_HEADER = "x-closetry-passcode";
+export const PASSCODE_HEADER = "x-fitcheck-passcode";
 
 export function json<T>(data: T, status = 200): NextResponse {
   return NextResponse.json(data, { status, headers: { "cache-control": "no-store" } });

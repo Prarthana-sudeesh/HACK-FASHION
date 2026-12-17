@@ -25,8 +25,8 @@ export function Nav() {
   return (
     <header className="site-header">
       <div className="header-row">
-        <Link href="/" className="brand" aria-label="Closetry home">
-          Closetry<span className="brand-tag">your closet, tried on</span>
+        <Link href="/" className="brand" aria-label="FitCheck Studio home">
+          FitCheck Studio<span className="brand-tag">your closet, tried on</span>
         </Link>
         <div className="modes" aria-label="Feature status">
           {status && (

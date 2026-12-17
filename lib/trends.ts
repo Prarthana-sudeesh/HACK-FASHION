@@ -19,7 +19,7 @@ interface TrendFile {
 
 export class JsonTrendProvider implements TrendProvider {
   readonly id = "curated-json";
-  readonly label = "Curated by the Closetry team (editorial)";
+  readonly label = "Curated by the FitCheck Studio team (editorial)";
   async list(): Promise<Trend[]> {
     return (trendsData as TrendFile).trends;
   }

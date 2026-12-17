@@ -6,7 +6,7 @@ import { createStore, get, set, del } from "idb-keyval";
 import { DEFAULT_PROFILE, SCHEMA_VERSION, migrateCloset, migrateProfile } from "./migrate";
 import type { Garment, InspirationBreakdown, LookbookEntry, StyleProfile } from "./types";
 
-const store = typeof indexedDB !== "undefined" ? createStore("closetry", "kv") : undefined;
+const store = typeof indexedDB !== "undefined" ? createStore("fitcheck-studio", "kv") : undefined;
 
 const K = {
   schema: "schemaVersion",

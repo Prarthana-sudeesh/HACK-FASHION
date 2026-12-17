@@ -1,4 +1,4 @@
-# Closetry: HackTheFashion Global'26 submission
+# FitCheck Studio: HackTheFashion Global'26 submission
 
 **Track:** Styling & Wardrobe
 **Built on:** Clothsy AI virtual try-on API (`clothsy-ai` SDK), with Claude for vision and text analysis
@@ -6,11 +6,11 @@
 
 ## One-line pitch
 
-*Your closet, tried on.* Closetry answers the three questions people ask in front of their wardrobe: *"How do I get that look?"*, *"Should I buy this?"* and *"Can I find it second-hand?"*. Each answer comes from your own closet and ends with you wearing it, through Clothsy try-on.
+*Your closet, tried on.* FitCheck Studio answers the three questions people ask in front of their wardrobe: *"How do I get that look?"*, *"Should I buy this?"* and *"Can I find it second-hand?"*. Each answer comes from your own closet and ends with you wearing it, through Clothsy try-on.
 
 ## Description
 
-Closetry is a styling app built around one digital closet. You add a photo and AI tags it (category, colour, pattern, style, occasion and warmth, all editable). From there:
+FitCheck Studio is a styling app built around one digital closet. You add a photo and AI tags it (category, colour, pattern, style, occasion and warmth, all editable). From there:
 
 - **Pinterest to Reality** breaks down an inspiration screenshot, matches each piece to the closest item you own with a match score, lists what's missing (with budget and second-hand searches), and lets you try the recreated outfit on yourself. The Aesthetic Translator re-expresses the look as minimalist, Y2K, old money, streetwear and more. Make It Mine adapts it to your style and palette.
 - **Should I buy this?** scores a product photo against your wardrobe: how many new outfits it unlocks, which pieces it pairs with, near-duplicates you already own, and the expected cost per wear. You can try it on with your own pieces before you pay.
@@ -50,7 +50,7 @@ Captured in mock mode (`docs/screenshots/`). Retake 03 with a live `CLOTHSY_API_
 Record with live keys, your own photo already saved (consent ticked), and the sample closet loaded. Pre-run each try-on once so the takes use cached layers (0 credits) and load instantly. Total live spend while rehearsing: about 8–10 credits.
 
 **0:00–0:15 · Hook (Start here page)**
-"Most of us own clothes we never wear, and buy things that don't go with anything. Closetry styles what you already own and shows it on you before you spend a penny." Point to the three flows.
+"Most of us own clothes we never wear, and buy things that don't go with anything. FitCheck Studio styles what you already own and shows it on you before you spend a penny." Point to the three flows.
 
 **0:15–1:05 · Flow 1: inspiration → my closet → try-on (Inspire)**
 - Upload a saved inspiration screenshot. "Claude breaks the outfit down: camel coat, cream knit, straight jeans, dark boots."
@@ -70,7 +70,7 @@ Record with live keys, your own photo already saved (consent ticked), and the sa
 - Open *How we calculated this*: "Buying a jacket second-hand saves up to an estimated 13,500 litres of water and 56 kg of CO₂e. Here's exactly how we get there, from WWF and Levi's lifecycle data, and I can lower the displacement assumption."
 
 **2:20–2:30 · Close**
-"Your palette and trends feed the same closet. Everything scores with a reason, and every flow ends with you, wearing it. That's Closetry."
+"Your palette and trends feed the same closet. Everything scores with a reason, and every flow ends with you, wearing it. That's FitCheck Studio."
 
 ## Credits and data
 
