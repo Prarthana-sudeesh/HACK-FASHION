@@ -1,4 +1,6 @@
-# Glamsquad
+# Closetry
+
+*Your closet, tried on.*
 
 **An AI stylist and smart closet built on the Clothsy AI virtual try-on API.**
 HackTheFashion Global'26 · Styling & Wardrobe track.

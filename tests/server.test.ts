@@ -21,7 +21,7 @@ describe("guard", () => {
   it("enforces the passcode when one is set", () => {
     process.env.DEMO_PASSCODE = "secret";
     expect(guard(new Request("http://x"))?.status).toBe(401);
-    expect(guard(new Request("http://x", { headers: { "x-glamsquad-passcode": "secret" } }))).toBeNull();
+    expect(guard(new Request("http://x", { headers: { "x-closetry-passcode": "secret" } }))).toBeNull();
   });
 
   it("rate-limits paid buckets per IP", () => {

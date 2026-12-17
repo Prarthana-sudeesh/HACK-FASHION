@@ -1,5 +1,7 @@
 # Brief: extend Glamsquad for HackTheFashion Global'26
 
+> The app has since been renamed **Closetry**. This file keeps the original brief as written.
+
 Stack: Next.js 15, React 19, TypeScript, Clothsy AI SDK (`clothsy-ai`), IndexedDB via `idb-keyval`, Vitest.
 
 ## Context

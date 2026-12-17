@@ -1,4 +1,4 @@
-/* Glamsquad visual language: warm ivory paper, plum-ink text, wine accent, editorial serif headings. */
+/* Closetry visual language: warm ivory paper, plum-ink text, wine accent, editorial serif headings. */
 :root {
   --bg: #faf7f2;
   --surface: #ffffff;
@@ -44,6 +44,7 @@ main.container { padding-top: 24px; padding-bottom: 48px; min-height: 70vh; }
 .site-header { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 5; }
 .header-row { max-width: 1120px; margin: 0 auto; padding: 12px 20px 6px; display: flex; align-items: center; gap: 12px; }
 .brand { font-family: var(--serif); font-size: 1.5rem; color: #fff; text-decoration: none; letter-spacing: 0.02em; }
+.brand-tag { display: block; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #bfaab2; margin-top: -2px; }
 .modes { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 .mode { font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.35); color: #f2e9ec; }
 .mode-live { background: #2f6b45; border-color: #2f6b45; }

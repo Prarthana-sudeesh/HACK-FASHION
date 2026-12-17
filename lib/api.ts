@@ -5,7 +5,7 @@ import type { ColourAnalysis, Translation, TrendExplanation } from "./mocks";
 import type { ShoppingQuery, ShoppingResult } from "./shopping";
 import type { Aesthetic, GarmentTags, InspirationBreakdown, InspirationPiece } from "./types";
 
-const PASS_KEY = "glamsquad-passcode";
+const PASS_KEY = "closetry-passcode";
 
 export function getPasscode(): string {
   if (typeof localStorage === "undefined") return "";
@@ -30,7 +30,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(path, {
       ...init,
-      headers: { "content-type": "application/json", "x-glamsquad-passcode": getPasscode(), ...(init.headers ?? {}) },
+      headers: { "content-type": "application/json", "x-closetry-passcode": getPasscode(), ...(init.headers ?? {}) },
     });
   } catch {
     throw new ApiError("Can't reach the server. Check your connection.", 0, "NETWORK");

@@ -8,12 +8,12 @@
 
 ## Original plan
 
-> **Blocker found first:** this repository is empty. None of the "existing" Glamsquad files
+> **Blocker found first:** this repository is empty. None of the "existing" Closetry files
 > (`lib/stylist.ts`, `lib/api.ts`, `lib/colors.ts`, `app/api/*`, `app/globals.css`,
 > `scripts/draw_samples.py`, `README.md`, `SUBMISSION.md`) are here, and no other repository
 > on the account contains them. Two ways forward:
 >
-> - **A (preferred):** push the existing Glamsquad code to `main`, and the plan below applies as written.
+> - **A (preferred):** push the existing Closetry code to `main`, and the plan below applies as written.
 > - **B:** rebuild the base app from scratch as Phase 0 (closet, planner, layered try-on, lookbook,
 >   insights, passcode, rate limit, consent), then add the modules. Costs roughly one extra phase.
 

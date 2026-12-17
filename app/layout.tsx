@@ -6,7 +6,7 @@ import { StoreProvider } from "@/components/Store";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Glamsquad: your AI stylist and smart closet",
+  title: "Closetry: your closet, tried on",
   description: "Recreate inspiration from your own closet, check a purchase before you buy, and see it on you with Clothsy AI try-on.",
 };
 
