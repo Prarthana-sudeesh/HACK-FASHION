@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# secrets: keep real keys here, never in git
+.env
+.env.local
+.env.*.local
+!.env.example
