@@ -51,7 +51,7 @@ export default function InsightsPage() {
 
   return (
     <div>
-      <PageIntro title="Insights">How hard your wardrobe works: what you wear, what you forget, and what each piece really costs.</PageIntro>
+      <PageIntro title="Insights">What you wear, what you forget, what it costs.</PageIntro>
 
       <div className="grid grid-2">
         <Section title="Utilisation" kicker="Last 30 days">

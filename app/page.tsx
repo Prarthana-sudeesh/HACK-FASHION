@@ -14,27 +14,27 @@ const PATHS = [
     href: "/inspire",
     step: "Flow 1 · about 60 s",
     title: "Recreate a look you love",
-    body: "Upload an inspiration screenshot. We break it down, rebuild it from your closet, list what's missing, and you see it on you.",
+    body: "Rebuild a saved look from your closet.",
     cta: "Start with inspiration",
   },
   {
     href: "/closet/buy",
     step: "Flow 2 · about 45 s",
     title: "Should I buy this?",
-    body: "Snap a product photo. See how many new outfits it unlocks, what you already own like it, its cost per wear, then try it on with your own pieces.",
+    body: "Check it against your closet first.",
     cta: "Check a purchase",
   },
   {
     href: "/thrift",
     step: "Flow 3 · about 30 s",
     title: "Find it second-hand",
-    body: "Turn any piece into targeted Vinted, Depop, eBay and Oxfam searches, check it fits your closet, and see the water and CO₂e you save.",
+    body: "Search pre-loved and see what you save.",
     cta: "Thrift it",
   },
 ];
 
 export default function Home() {
-  const { ready, closet, profile, status } = useStore();
+  const { ready, closet, profile } = useStore();
   const [look, setLook] = useStudioSettings();
   if (!ready) return <Spinner label="Opening your closet" />;
   const checks = [
@@ -50,20 +50,7 @@ export default function Home() {
           <span>FitCheck</span>
           <span>Studio</span>
         </h1>
-        <p className="cover-sub">Your closet, tried on. Style what you own. See it on you first.</p>
-        <div className="cover-columns">
-          <p>
-            FitCheck Studio is a styling house built around one closet: yours. Recreate a look you saved, check a piece before you pay, and find it
-            second-hand.
-          </p>
-          <div className="cover-prop">
-            <PropArt prop="heel" size={110} />
-          </div>
-          <p>
-            Five rooms work together, each with its own colour and print. Every flow ends the same way, with you wearing it through a Clothsy AI
-            try-on.
-          </p>
-        </div>
+        <p className="cover-sub">Your closet, tried on.</p>
       </section>
 
       <div className="section-title">
@@ -82,7 +69,6 @@ export default function Home() {
             <span className="room-card-body">
               <span className="room-card-num">Room {r.number}</span>
               <h2>{r.name}</h2>
-              <span className="muted small">{r.blurb}</span>
               <span className="room-card-go">{r.links.map((l) => l.label).join(" · ")} →</span>
             </span>
           </Link>
@@ -105,7 +91,7 @@ export default function Home() {
           </Link>
         ))}
       </div>
-      <div className="grid grid-2">
+      <div className="grid">
         <section className="card">
           <h2>Set up in a minute</h2>
           <ul className="checklist">
@@ -120,28 +106,16 @@ export default function Home() {
             ))}
           </ul>
         </section>
-        <section className="card">
-          <h2>How it works</h2>
-          <ul className="small">
-            <li>Each garment is one Clothsy try-on; its result becomes the next layer. Layers are cached for 23 h, so repeats are free.</li>
-            <li>You always see the credit cost before a try-on runs.</li>
-            <li>Scores come from a transparent stylist (occasion, weather, colour harmony, freshness, palette), so every pick is explained.</li>
-            <li>
-              Running in {status?.tryon === "live" ? "live" : "mock"} try-on mode and {status?.ai === "live" ? "live" : "mock"} AI mode
-              {status?.tryon !== "live" || status?.ai !== "live" ? ": add keys in .env.local to go live." : "."}
-            </li>
-          </ul>
-        </section>
       </div>
       <div className="section-title">
         <h2>The print room</h2>
-        <span>Pick a backdrop for the whole studio</span>
+        <span>Pick a backdrop</span>
       </div>
       <PrintPicker label="Studio backdrop print" value={look.backdrop === "room" || look.backdrop === "none" ? null : look.backdrop} onPick={(id) => setLook({ backdrop: id })} />
       <p className="muted small" style={{ marginTop: 8 }}>
-        {look.backdrop === "room" ? "Each room uses its own print right now." : (
-          <button type="button" className="btn btn-small" onClick={() => setLook({ backdrop: "room" })}>
-            Back to each room&apos;s own print
+        {look.backdrop === "none" ? null : (
+          <button type="button" className="btn btn-small" onClick={() => setLook({ backdrop: "none" })}>
+            Plain backdrop
           </button>
         )}
       </p>

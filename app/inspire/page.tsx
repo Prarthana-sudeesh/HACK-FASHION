@@ -6,7 +6,7 @@ import { SAMPLE_BREAKDOWNS, SAMPLE_INSPIRATION } from "@/data/sampleCloset";
 import { ImagePicker, type PickedImage } from "@/components/ImagePicker";
 import { RecreatePanel } from "@/components/RecreatePanel";
 import { useStore } from "@/components/Store";
-import { EmptyState, ErrorNote, Notice, PageIntro, Section, SourceTag, Spinner, Swatch } from "@/components/ui";
+import { EmptyState, ErrorNote, PageIntro, Section, SourceTag, Spinner, Swatch, Info } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
 import { detectPalette, thumbnail } from "@/lib/image";
 import { type Translation, mockBreakdown, mockTranslate } from "@/lib/mocks";
@@ -72,14 +72,14 @@ export default function InspirePage() {
   return (
     <div>
       <PageIntro title="Pinterest to reality">
-        Upload an inspiration screenshot. We break the outfit down, rebuild it from your closet, list what&apos;s missing, and you try the result on yourself.
+        Rebuild a saved look from your own closet.
       </PageIntro>
 
       <Section title="1. Your inspiration" kicker="Upload">
-        <Notice>
+        <Info label="Privacy">
           Upload images you saved yourself (we never scrape any site). We only analyse the clothes: the person in an inspiration image is never used for
           try-on, and the image stays on this device.
-        </Notice>
+        </Info>
         <ImagePicker label="Upload an inspiration screenshot" samples={SAMPLE_INSPIRATION} onPick={(p) => void analyse(p)} />
         {busy && <Spinner label="Breaking down the outfit" />}
         {error && <ErrorNote>{error}</ErrorNote>}

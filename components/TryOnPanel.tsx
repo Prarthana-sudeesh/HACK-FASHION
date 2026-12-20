@@ -8,6 +8,7 @@ import { CACHE_TTL_MS, hashString, planTryOn, stepKey } from "@/lib/tryon";
 import type { Garment, LookbookEntry } from "@/lib/types";
 import { ImagePicker } from "./ImagePicker";
 import { useStore } from "./Store";
+import { AvatarControls, DressUpAvatar } from "./DressUpAvatar";
 import { PoseTips, TryOnStudio } from "./TryOnStudio";
 import { ErrorNote, Notice, OutfitStrip, Spinner } from "./ui";
 
@@ -36,6 +37,7 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
   const [result, setResult] = useState<{ url: string | null; mock: boolean } | null>(null);
   const [credits, setCredits] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
+  const [replay, setReplay] = useState(0);
 
   const mock = status?.tryon !== "live";
   const sequence = useMemo(() => tryOnSequence(garments), [garments]);
@@ -133,7 +135,7 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
       <h3 className="tryon-title">See it on me</h3>
       {!photo ? (
         <div className="stack">
-          <ImagePicker label="Add a photo of yourself" help="Full body, facing the camera, plain background, good light." onPick={(p) => setDraftPhoto(p.dataUrl)}>
+          <ImagePicker label="Add a photo of yourself" help="Full body, facing the camera." onPick={(p) => setDraftPhoto(p.dataUrl)}>
             {draftPhoto && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={draftPhoto} alt="Your photo preview" className="preview" />
@@ -143,8 +145,7 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
           <label htmlFor={consentId} className="consent">
             <input id={consentId} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>
-              I am 18 or over, this is a photo of me, and I agree to it being processed by Clothsy AI to create try-on images. Never upload photos of
-              children or of other people.
+              I&apos;m 18+, this is me, and I agree to Clothsy AI processing it for try-on.
             </span>
           </label>
           <div className="row">
@@ -153,11 +154,10 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
             </button>
             {mock && (
               <button type="button" className="btn" onClick={() => void useMannequin()}>
-                Use the sample mannequin (mock mode)
+                Use the dress-up character
               </button>
             )}
           </div>
-          <p className="muted small">Your photo stays on this device and is only sent when you start a try-on.</p>
         </div>
       ) : (
         <div className="stack">
@@ -201,19 +201,17 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
                 />
               ) : (
                 <TryOnStudio
-                  src={photo}
-                  alt="Your photo"
-                  overlay={
-                    <div className="mock-layers">
-                      {sequence.map((g) => (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img key={g.id} src={g.image} alt={g.name} />
-                      ))}
-                    </div>
+                  art={<DressUpAvatar garments={sequence} label={label} play={replay} key={replay} />}
+                  alt={`Dress-up preview: ${label}`}
+                  extra={
+                    <>
+                      <p className="label-mono">Character</p>
+                      <AvatarControls onReplay={() => setReplay((r) => r + 1)} />
+                    </>
                   }
                   caption={
                     <>
-                      <span className="tag tag-mock">Mock preview</span> Add CLOTHSY_API_KEY for a real AI-generated try-on.
+                      <span className="tag tag-mock">Mock preview</span> Real try-on uses your photo once a key is added.
                     </>
                   }
                 />

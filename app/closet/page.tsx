@@ -75,7 +75,7 @@ export default function ClosetPage() {
   return (
     <div>
       <PageIntro title="My wardrobe">
-        Add a photo and we tag it for you (category, colour, pattern, style, occasion, warmth). Check any piece&apos;s versatility, colour fit and cost per wear.
+        Add a photo. We tag it for you.
       </PageIntro>
       <div className="row" style={{ marginBottom: 16 }}>
         <Link href="/closet/buy" className="btn btn-primary">

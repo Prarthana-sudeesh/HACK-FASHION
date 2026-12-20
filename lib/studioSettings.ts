@@ -16,7 +16,7 @@ export interface StudioSettings {
   cursor: boolean;
 }
 
-export const DEFAULT_SETTINGS: StudioSettings = { theme: "system", backdrop: "room", motion: true, cursor: true };
+export const DEFAULT_SETTINGS: StudioSettings = { theme: "system", backdrop: "none", motion: true, cursor: true };
 const KEY = "fitcheck-studio-look";
 const EVENT = "fitcheck-look-change";
 

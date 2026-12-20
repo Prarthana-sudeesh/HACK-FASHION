@@ -72,7 +72,6 @@ export function LookPanel() {
             Cursor trail
             <input type="checkbox" checked={s.cursor} onChange={(e) => update({ cursor: e.target.checked })} />
           </label>
-          <p className="muted small">Motion also switches off if your device asks for reduced motion.</p>
         </div>
       )}
     </>

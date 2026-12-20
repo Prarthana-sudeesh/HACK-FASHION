@@ -91,8 +91,7 @@ export default function BuyPage() {
   return (
     <div>
       <PageIntro title="Should I buy this?">
-        Upload a product photo. We check it against everything you own: new outfits it unlocks, what it pairs with, what you already have like it, and the
-        cost per wear. Then try it on with your own pieces before you pay.
+        Check a piece against your closet, then try it on.
       </PageIntro>
 
       <Section title="1. The piece you're considering" kicker="Wardrobe Compatibility Score">
@@ -110,7 +109,7 @@ export default function BuyPage() {
             </div>
             <div className="stack">
               <p className="row">
-                <SourceTag source={cand.source} fallback={cand.fallback} /> <span className="muted small">Fix any tag and the score updates instantly.</span>
+                <SourceTag source={cand.source} fallback={cand.fallback} />
               </p>
               <TagEditor tags={cand.tags} onChange={(tags) => setCand({ ...cand, tags })} />
               <div className="form-grid">

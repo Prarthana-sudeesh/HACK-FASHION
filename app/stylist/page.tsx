@@ -28,8 +28,7 @@ export default function StylistPage() {
   return (
     <div>
       <PageIntro title="Today's stylist">
-        Pick the occasion and the weather. Every outfit is scored on occasion, weather, colour harmony and freshness (plus your palette, if you turn it on), and
-        each score is explained.
+        Pick the occasion and weather. Get scored outfits.
       </PageIntro>
 
       <Section title="Plan an outfit">

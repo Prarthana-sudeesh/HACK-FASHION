@@ -65,22 +65,6 @@ function CursorTrail() {
   );
 }
 
-function RingText({ text }: { text: string }) {
-  const full = (text.repeat(Math.max(1, Math.ceil(64 / text.length)))).toUpperCase();
-  return (
-    <svg className="ring-text" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
-      <defs>
-        <path id="ring-path" d="M110 110 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0" />
-      </defs>
-      <text>
-        <textPath href="#ring-path" textLength="600" lengthAdjust="spacing">
-          {full}
-        </textPath>
-      </text>
-    </svg>
-  );
-}
-
 export function StudioDecor() {
   const path = usePathname();
   const room = roomForPath(path);
@@ -107,20 +91,13 @@ export function StudioDecor() {
   }, [motion]);
 
   const backdrop = settings.backdrop === "room" ? (room?.print ?? "pinstripe") : settings.backdrop;
-  const props: Prop[] = room ? [room.prop === "heel" ? "sunglasses" : "heel", room.prop] : ["heel", "hanger"];
+  const props: Prop[] = room ? ["heel", room.prop] : ["heel", "heel"];
 
   return (
     <>
       <div className="studio-set" aria-hidden="true">
         {backdrop !== "none" && <Print id={backdrop} className="studio-backdrop" />}
-        <div className="blob blob-1" />
-        <div className="blob blob-2" />
-        <div className="blob blob-3" />
-        <div className="float-prop float-left" key={`l-${props[0]}`}>
-          <PropArt prop={props[0]} size={130} />
-        </div>
         <div className="float-prop float-right" key={`r-${props[1]}`}>
-          <RingText text={room ? `${room.name} · Room ${room.number} · ` : "FitCheck Studio · Try it on · "} />
           <PropArt prop={props[1]} size={150} />
         </div>
       </div>

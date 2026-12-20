@@ -26,18 +26,35 @@ export const LIGHTS = [
 export type FilterId = (typeof FILTERS)[number]["id"];
 export type LightId = (typeof LIGHTS)[number]["id"];
 
-function Frame({ src, alt, filter, light, overlay, className = "" }: { src: string; alt: string; filter: FilterId; light: LightId; overlay?: ReactNode; className?: string }) {
+function Frame({ src, art, alt, filter, light, overlay, className = "" }: { src?: string; art?: ReactNode; alt: string; filter: FilterId; light: LightId; overlay?: ReactNode; className?: string }) {
   return (
-    <div className={`look-frame fx-${filter} light-${light} ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} />
+    <div className={`look-frame fx-${filter} light-${light} ${art ? "look-art" : ""} ${className}`}>
+      {art ?? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={alt} />
+      )}
       <span className="look-light" aria-hidden="true" />
       {overlay}
     </div>
   );
 }
 
-export function TryOnStudio({ src, alt, overlay, caption }: { src: string; alt: string; overlay?: ReactNode; caption: ReactNode }) {
+export function TryOnStudio({
+  src,
+  art,
+  alt,
+  overlay,
+  caption,
+  extra,
+}: {
+  src?: string;
+  /** Drawn content (the dress-up character) used instead of an image. */
+  art?: ReactNode;
+  alt: string;
+  overlay?: ReactNode;
+  caption: ReactNode;
+  extra?: ReactNode;
+}) {
   const [filter, setFilter] = useState<FilterId>("original");
   const [light, setLight] = useState<LightId>("studio");
   const booth = filter === "photobooth";
@@ -48,7 +65,7 @@ export function TryOnStudio({ src, alt, overlay, caption }: { src: string; alt: 
         <figure className="booth">
           <div className="booth-strip">
             {(["a", "b", "c", "d"] as const).map((k, i) => (
-              <Frame key={k} src={src} alt={i === 0 ? alt : ""} filter="photobooth" light={light} className={`booth-${k}`} />
+              <Frame key={k} src={src} art={art} alt={i === 0 ? alt : ""} filter="photobooth" light={light} className={`booth-${k}`} />
             ))}
             <p className="booth-foot">FitCheck Studio · {new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</p>
           </div>
@@ -56,11 +73,12 @@ export function TryOnStudio({ src, alt, overlay, caption }: { src: string; alt: 
         </figure>
       ) : (
         <figure className="result-figure">
-          <Frame src={src} alt={alt} filter={filter} light={light} overlay={overlay} />
+          <Frame src={src} art={art} alt={alt} filter={filter} light={light} overlay={overlay} />
           <figcaption>{caption}</figcaption>
         </figure>
       )}
       <div className="look-controls">
+        {extra}
         <p className="label-mono">Filter</p>
         <div className="chips" role="group" aria-label="Filter">
           {FILTERS.map((f) => (
@@ -77,7 +95,7 @@ export function TryOnStudio({ src, alt, overlay, caption }: { src: string; alt: 
             </button>
           ))}
         </div>
-        <p className="muted small">Filters and lighting change how the result looks on screen. They don&apos;t use credits.</p>
+        <p className="muted small">On-screen only. No credits used.</p>
       </div>
     </div>
   );
