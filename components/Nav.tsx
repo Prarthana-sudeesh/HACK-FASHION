@@ -18,7 +18,6 @@ export function Nav() {
     [ready, closet, profile.aesthetics, palette, seenTrends],
   );
   const here = roomForPath(path);
-  const active = (href: string) => here !== null && path === href;
 
   return (
     <header className="site-header">
@@ -40,27 +39,23 @@ export function Nav() {
         </button>
       </div>
       <nav id="main-nav" className={`nav ${open ? "nav-open" : ""}`} aria-label="Main">
-        <Link href="/" className={`nav-start ${path === "/" ? "active" : ""}`} onClick={() => setOpen(false)}>
-          Studio map
+        <Link href="/" className={path === "/" ? "active" : ""} aria-current={path === "/" ? "page" : undefined} onClick={() => setOpen(false)}>
+          Home
         </Link>
-        {ROOMS.map((g) => (
-          <div key={g.id} className="nav-group">
-            <span className="nav-group-label">
-              <span className={`room-dot room-dot-${g.id}`} aria-hidden="true" />
-              <span className="nav-group-text">{g.name.replace(/^The /, "")}</span>
-            </span>
-            {g.links.map((l) => (
-              <Link key={l.href} href={l.href} className={active(l.href) ? "active" : ""} aria-current={active(l.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-                {l.label.replace("Pinterest to Reality", "Inspire").replace("Should I buy this?", "Buy?")}
-                {l.href === "/trends" && alerts > 0 && (
-                  <span className="badge" aria-label={`${alerts} new trend alerts`}>
-                    {alerts}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
-        ))}
+        {ROOMS.map((r) => {
+          const on = here?.id === r.id;
+          return (
+            <Link key={r.id} href={r.links[0].href} className={on ? "active" : ""} aria-current={on ? "page" : undefined} onClick={() => setOpen(false)}>
+              <span className={`room-dot room-dot-${r.id}`} aria-hidden="true" />
+              {r.short}
+              {r.id === "trends" && alerts > 0 && (
+                <span className="badge" aria-label={`${alerts} new trend alerts`}>
+                  {alerts}
+                </span>
+              )}
+            </Link>
+          );
+        })}
       </nav>
     </header>
   );

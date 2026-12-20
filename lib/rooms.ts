@@ -10,6 +10,8 @@ export interface Room {
   id: RoomId;
   number: number;
   name: string;
+  /** Short label for the main menu. */
+  short: string;
   blurb: string;
   print: PrintId;
   prop: Prop;
@@ -22,6 +24,7 @@ export const ROOMS: Room[] = [
     id: "wardrobe",
     number: 1,
     name: "The Wardrobe",
+    short: "Wardrobe",
     blurb: "Your digital closet, auto-tagged, plus insights on what you actually wear.",
     print: "tartan",
     prop: "hanger",
@@ -35,6 +38,7 @@ export const ROOMS: Room[] = [
     id: "styling",
     number: 2,
     name: "The Styling Suite",
+    short: "Styling",
     blurb: "Build outfits, recreate a Pinterest look, check a purchase and try it all on.",
     print: "leopard",
     prop: "heel",
@@ -49,6 +53,7 @@ export const ROOMS: Room[] = [
     id: "colour",
     number: 3,
     name: "The Colour Lab",
+    short: "Colour",
     blurb: "Find your seasonal palette and see the colour gaps in your closet.",
     print: "polka",
     prop: "lipstick",
@@ -59,6 +64,7 @@ export const ROOMS: Room[] = [
     id: "trends",
     number: 4,
     name: "The Trend Runway",
+    short: "Trends",
     blurb: "Trends ranked by how well they suit what you already own.",
     print: "houndstooth",
     prop: "sunglasses",
@@ -69,6 +75,7 @@ export const ROOMS: Room[] = [
     id: "thrift",
     number: 5,
     name: "The Thrift Corner",
+    short: "Thrift",
     blurb: "Second-hand searches, thrift compatibility and the water and CO₂ you save.",
     print: "denim",
     prop: "tag",

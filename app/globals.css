@@ -474,3 +474,9 @@ html[data-motion="on"] .cover-prop svg { animation: bob-r 6s ease-in-out infinit
 .nav-group-label { font-size: 0.62rem; }
 .site-header .look-btn:hover, .site-header .look-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); color: #fff; }
 @media (min-width: 761px) and (max-width: 1400px) { .nav-group-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* Simple menu: Home plus one link per room */
+.nav { gap: 4px; }
+.nav a { gap: 8px; }
+.site-header .modes .mode { opacity: 0.75; }
+.site-header .badge { background: #ff3d8b; color: #fff; }
