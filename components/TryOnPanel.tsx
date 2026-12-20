@@ -8,6 +8,7 @@ import { CACHE_TTL_MS, hashString, planTryOn, stepKey } from "@/lib/tryon";
 import type { Garment, LookbookEntry } from "@/lib/types";
 import { ImagePicker } from "./ImagePicker";
 import { useStore } from "./Store";
+import { PoseTips, TryOnStudio } from "./TryOnStudio";
 import { ErrorNote, Notice, OutfitStrip, Spinner } from "./ui";
 
 const personImageIds = new Map<string, { id: string; expires: number }>();
@@ -138,6 +139,7 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
               <img src={draftPhoto} alt="Your photo preview" className="preview" />
             )}
           </ImagePicker>
+          <PoseTips />
           <label htmlFor={consentId} className="consent">
             <input id={consentId} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>
@@ -188,27 +190,33 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
           {phase === "done" && result && (
             <div className="result">
               {result.url ? (
-                <figure className="result-figure">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={result.url} alt={`AI-generated try-on: ${label}`} />
-                  <figcaption>
-                    <span className="tag tag-ai">AI-generated</span> Result link expires in 24 h.
-                  </figcaption>
-                </figure>
+                <TryOnStudio
+                  src={result.url}
+                  alt={`AI-generated try-on: ${label}`}
+                  caption={
+                    <>
+                      <span className="tag tag-ai">AI-generated</span> Result link expires in 24 h.
+                    </>
+                  }
+                />
               ) : (
-                <figure className="result-figure mock-composite">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo} alt="Your photo" />
-                  <div className="mock-layers">
-                    {sequence.map((g) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={g.id} src={g.image} alt={g.name} />
-                    ))}
-                  </div>
-                  <figcaption>
-                    <span className="tag tag-mock">Mock preview</span> Add CLOTHSY_API_KEY for a real AI-generated try-on.
-                  </figcaption>
-                </figure>
+                <TryOnStudio
+                  src={photo}
+                  alt="Your photo"
+                  overlay={
+                    <div className="mock-layers">
+                      {sequence.map((g) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img key={g.id} src={g.image} alt={g.name} />
+                      ))}
+                    </div>
+                  }
+                  caption={
+                    <>
+                      <span className="tag tag-mock">Mock preview</span> Add CLOTHSY_API_KEY for a real AI-generated try-on.
+                    </>
+                  }
+                />
               )}
               <div className="row">
                 <button type="button" className="btn" disabled={saved} onClick={() => void save()}>

@@ -1,27 +1,42 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Archivo, Instrument_Serif, Space_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { PasscodeGate } from "@/components/PasscodeGate";
+import { RoomBanner } from "@/components/RoomBanner";
+import { StudioDecor } from "@/components/StudioDecor";
+import { Ticker } from "@/components/Ticker";
+import { THEME_BOOT_SCRIPT } from "@/lib/studioSettings";
 import { StoreProvider } from "@/components/Store";
 import "./globals.css";
+
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "FitCheck Studio: your closet, tried on",
   description: "Recreate inspiration from your own closet, check a purchase before you buy, and see it on you with Clothsy AI try-on.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#2b1d24" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#111111" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${display.variable} ${serif.variable} ${mono.variable}`} data-room="studio" data-motion="on" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <StoreProvider>
+          <StudioDecor />
           <Nav />
+          <Ticker />
           <PasscodeGate />
+          <RoomBanner />
           <main id="main" className="container">
             {children}
           </main>
