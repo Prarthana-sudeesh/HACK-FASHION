@@ -29,7 +29,8 @@ export function Avatar3D({ garments, label, play = 0 }: { garments: Garment[]; l
       try {
         const THREE = await import("three");
         const { OrbitControls } = await import("three/examples/jsm/controls/OrbitControls.js");
-        const { buildAvatarScene, makeCamera } = await import("@/lib/avatar3d");
+        const { buildAvatarScene, makeCamera, loadBody } = await import("@/lib/avatar3d");
+        const data = await loadBody();
         if (stop) return;
         const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
         const w = el.clientWidth || 360;
@@ -42,10 +43,10 @@ export function Avatar3D({ garments, label, play = 0 }: { garments: Garment[]; l
         renderer.domElement.setAttribute("aria-label", `3D mannequin wearing ${label}. Drag to turn it.`);
         el.appendChild(renderer.domElement);
 
-        const built = buildAvatarScene(garments, { skin: SKIN[look.skin], hair: HAIR_COLOURS[look.hair], style: look.style }, cssVar("--surface-2", "#e9e7e1"));
+        const built = buildAvatarScene(data, garments, { skin: SKIN[look.skin], hair: HAIR_COLOURS[look.hair], style: look.style }, cssVar("--surface-2", "#e9e7e1"));
         const cam = makeCamera(w / h);
         const controls = new OrbitControls(cam, renderer.domElement);
-        controls.target.set(0, 0.93, 0);
+        controls.target.set(0, 0.9, 0);
         controls.enablePan = false;
         controls.enableDamping = true;
         controls.minDistance = 1.8;

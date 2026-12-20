@@ -97,6 +97,9 @@ export function StudioDecor() {
     <>
       <div className="studio-set" aria-hidden="true">
         {backdrop !== "none" && <Print id={backdrop} className="studio-backdrop" />}
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
         <div className="float-prop float-right" key={`r-${props[1]}`}>
           <PropArt prop={props[1]} size={150} />
         </div>

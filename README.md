@@ -118,3 +118,7 @@ tests/                  Vitest suites
 ## Accessibility
 
 Labelled controls, visible focus rings, a skip link, `aria-pressed` toggles, `aria-live` try-on progress, meters with values, reduced-motion support, mobile navigation, and clear empty, loading and error states with retry.
+
+## Credits
+
+- 3D body: the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh, released under CC0 1.0 (see `public/models/LICENSE.txt`).

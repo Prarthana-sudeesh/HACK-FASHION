@@ -1,0 +1,6 @@
+body.bin / body.json: the MakeHuman base mesh and its tights, skirt, eye and
+hair helper meshes, converted to a compact binary format (metres, Y up).
+
+Source: https://github.com/makehumancommunity/makehuman (makehuman/data/3dobjs/base.obj)
+License: CC0 1.0 Universal, per MakeHuman's LICENSE.md ("The base mesh and
+proxies ... have been released under CC0 1.0 Universal").
