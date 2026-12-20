@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { ApiError, api } from "@/lib/api";
 import { toSendable } from "@/lib/image";
 import { tryOnSequence } from "@/lib/stylist";
@@ -8,7 +8,8 @@ import { CACHE_TTL_MS, hashString, planTryOn, stepKey } from "@/lib/tryon";
 import type { Garment, LookbookEntry } from "@/lib/types";
 import { ImagePicker } from "./ImagePicker";
 import { useStore } from "./Store";
-import { AvatarControls, DressUpAvatar } from "./DressUpAvatar";
+import { avatarBoothShots, Avatar3D } from "./Avatar3D";
+import { AvatarControls, useLook } from "./DressUpAvatar";
 import { PoseTips, TryOnStudio } from "./TryOnStudio";
 import { ErrorNote, Notice, OutfitStrip, Spinner } from "./ui";
 
@@ -38,9 +39,11 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
   const [credits, setCredits] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
   const [replay, setReplay] = useState(0);
+  const [avatarLook] = useLook();
 
   const mock = status?.tryon !== "live";
   const sequence = useMemo(() => tryOnSequence(garments), [garments]);
+  const boothShots = useCallback(() => avatarBoothShots(sequence, avatarLook), [sequence, avatarLook]);
   const skipped = garments.filter((g) => !sequence.includes(g));
   const photo = profile.personPhoto;
   const personKey = useMemo(() => (photo ? hashString(photo) : ""), [photo]);
@@ -201,7 +204,8 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
                 />
               ) : (
                 <TryOnStudio
-                  art={<DressUpAvatar garments={sequence} label={label} play={replay} key={replay} />}
+                  art={<Avatar3D garments={sequence} label={label} play={replay} />}
+                  boothShots={boothShots}
                   alt={`Dress-up preview: ${label}`}
                   extra={
                     <>

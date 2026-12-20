@@ -3,7 +3,7 @@
 // Post-try-on styling: filters, lighting and a photobooth strip. These are
 // looks applied on screen to the finished image, so they cost no credits.
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export const FILTERS = [
   { id: "original", name: "Original" },
@@ -46,6 +46,7 @@ export function TryOnStudio({
   overlay,
   caption,
   extra,
+  boothShots,
 }: {
   src?: string;
   /** Drawn content (the dress-up character) used instead of an image. */
@@ -54,10 +55,21 @@ export function TryOnStudio({
   overlay?: ReactNode;
   caption: ReactNode;
   extra?: ReactNode;
+  /** Stills for the photobooth strip when the subject is drawn, not a photo. */
+  boothShots?: () => Promise<string[]>;
 }) {
   const [filter, setFilter] = useState<FilterId>("original");
   const [light, setLight] = useState<LightId>("studio");
   const booth = filter === "photobooth";
+  const [shots, setShots] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (!booth || !boothShots) return;
+    let live = true;
+    boothShots().then((s) => live && setShots(s), () => live && setShots(null));
+    return () => {
+      live = false;
+    };
+  }, [booth, boothShots]);
 
   return (
     <div className="tryon-studio">
@@ -65,7 +77,15 @@ export function TryOnStudio({
         <figure className="booth">
           <div className="booth-strip">
             {(["a", "b", "c", "d"] as const).map((k, i) => (
-              <Frame key={k} src={src} art={art} alt={i === 0 ? alt : ""} filter="photobooth" light={light} className={`booth-${k}`} />
+              <Frame
+                key={k}
+                src={boothShots ? shots?.[i] : src}
+                art={boothShots ? (shots ? undefined : <span className="booth-wait" />) : art}
+                alt={i === 0 ? alt : ""}
+                filter="photobooth"
+                light={light}
+                className={boothShots ? "" : `booth-${k}`}
+              />
             ))}
             <p className="booth-foot">FitCheck Studio · {new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</p>
           </div>

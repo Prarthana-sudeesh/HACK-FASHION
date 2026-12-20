@@ -572,3 +572,23 @@ html[data-motion="on"] .avatar-eyes { animation: blink 4.5s infinite; transform-
 .info summary::-webkit-details-marker { display: none; }
 .info summary span { width: 16px; height: 16px; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; text-transform: none; }
 .info-body { padding: 6px 0 0 22px; max-width: 640px; }
+
+/* 3D mannequin */
+.avatar3d { position: relative; }
+.avatar3d-stage { width: 100%; aspect-ratio: 4 / 5; cursor: grab; touch-action: none; }
+.avatar3d-stage:active { cursor: grabbing; }
+.avatar3d-stage canvas { display: block; width: 100% !important; height: 100% !important; transition: filter 0.3s ease; }
+.avatar3d-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.avatar3d-bar button { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 5px 9px; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--ink); cursor: pointer; }
+.avatar3d-bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.fx-noir canvas { filter: grayscale(1) contrast(1.25); }
+.fx-photobooth canvas { filter: grayscale(1) contrast(1.35) brightness(0.95); }
+.fx-film canvas { filter: contrast(1.05) saturate(1.15) sepia(0.12); }
+.fx-vintage canvas { filter: sepia(0.55) contrast(0.95); }
+.fx-editorial canvas { filter: contrast(1.3) saturate(0.8); }
+.fx-glow canvas { filter: brightness(1.08) saturate(1.1); }
+.booth-wait { display: block; width: 100%; height: 100%; background: #ddd; }
+.look-light { z-index: 1; }
+.avatar3d-bar { z-index: 2; }
+.avatar3d-bar { position: static; padding: 8px; background: var(--surface-2); border-top: 1px solid var(--line); }
+.booth figcaption { margin-top: 22px; }

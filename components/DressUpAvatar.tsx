@@ -7,8 +7,8 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import type { Garment, Pattern } from "@/lib/types";
 
-const SKIN = ["#f6d6bd", "#e9b994", "#c98d64", "#8d5a3b", "#5a3823"];
-const HAIR_COLOURS = ["#1b1411", "#5b3a24", "#b77b3f", "#e6c27a", "#c0392b"];
+export const SKIN = ["#f6d6bd", "#e9b994", "#c98d64", "#8d5a3b", "#5a3823"];
+export const HAIR_COLOURS = ["#1b1411", "#5b3a24", "#b77b3f", "#e6c27a", "#c0392b"];
 const HAIR_STYLES = ["bob", "long", "bun"] as const;
 type HairStyle = (typeof HAIR_STYLES)[number];
 
@@ -117,7 +117,7 @@ function garmentShape(g: Garment): Shape | null {
 
 const LAYER_ORDER: Garment["category"][] = ["bottom", "dress", "top", "shoes", "outerwear"];
 
-function useLook(): [Look, (patch: Partial<Look>) => void] {
+export function useLook(): [Look, (patch: Partial<Look>) => void] {
   const [look, setLook] = useState<Look>(DEFAULT_LOOK);
   useEffect(() => {
     const on = () => setLook(loadLook());
