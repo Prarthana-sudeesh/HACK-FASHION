@@ -5,7 +5,7 @@ import { useId, useMemo, useState } from "react";
 import { PALETTES } from "@/data/palettes";
 import { ImagePicker } from "@/components/ImagePicker";
 import { useStore } from "@/components/Store";
-import { EmptyState, ErrorNote, Notice, OutfitStrip, PageIntro, ScoreBar, Section, SourceTag, Spinner, Swatch } from "@/components/ui";
+import { EmptyState, ErrorNote, Notice, OutfitStrip, PageIntro, ScoreBar, Section, SourceTag, Spinner, Swatch, Info } from "@/components/ui";
 import { api } from "@/lib/api";
 import { closetColourCompatibility, closetColourMap, colourAlternatives, colourFamily, paletteFit } from "@/lib/colors";
 import { analysePhoto } from "@/lib/image";
@@ -58,7 +58,7 @@ export default function ColourPage() {
   return (
     <div>
       <PageIntro title="Colour intelligence">
-        Find a palette that suits you, see your wardrobe&apos;s colour map and gaps, and check how any piece works with the rest of your closet.
+        Find your palette and your colour gaps.
       </PageIntro>
 
       <Section title="Your palette" kicker="Personal colour analysis">
@@ -78,7 +78,7 @@ export default function ColourPage() {
             )}
             <label htmlFor={consentId} className="consent">
               <input id={consentId} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              <span>I am 18 or over, this is a photo of me, and I agree to it being analysed by AI to suggest a colour palette.</span>
+              <span>I&apos;m 18+, this is me, and I agree to AI analysing it.</span>
             </label>
             <button type="button" className="btn btn-primary" disabled={!photo || !consent || busy} onClick={() => void analyse()}>
               Suggest my palette
@@ -105,10 +105,10 @@ export default function ColourPage() {
                 </button>
               </div>
             )}
-            <p className="muted small">
-              Limits: colour analysis is a styling convention, not science. Camera, light, screen and make-up all shift colours, so treat the result as a
+            <Info label="Limits">
+              Colour analysis is a styling convention, not science. Camera, light, screen and make-up all shift colours, so treat the result as a
               suggestion and choose what you love. Your photo isn&apos;t stored on our server.
-            </p>
+            </Info>
           </div>
           <div className="stack">
             <h3>Option B: pick one yourself</h3>
@@ -137,7 +137,6 @@ export default function ColourPage() {
       <section className="card" id="styles">
         <p className="kicker">Style preferences</p>
         <h2>Your aesthetics</h2>
-        <p className="muted small">Used by Make It Mine and to rank trends for you.</p>
         <div className="chips" role="group" aria-label="Your aesthetics">
           {AESTHETICS.map((a) => (
             <button

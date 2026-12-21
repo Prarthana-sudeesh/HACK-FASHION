@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
+import { ROOMS, roomForPath } from "@/lib/rooms";
 import { newAlerts, rankTrends, curatedTrends } from "@/lib/trends";
+import { LookPanel } from "./LookPanel";
 import { useStore } from "./Store";
 
-const GROUPS: { label: string; links: { href: string; label: string }[] }[] = [
-  { label: "Style", links: [{ href: "/stylist", label: "Stylist" }, { href: "/inspire", label: "Inspire" }] },
-  { label: "Wardrobe", links: [{ href: "/closet", label: "Closet" }, { href: "/colour", label: "Colour" }, { href: "/insights", label: "Insights" }] },
-  { label: "Discover", links: [{ href: "/trends", label: "Trends" }, { href: "/thrift", label: "Thrift" }] },
-];
 
 export function Nav() {
   const path = usePathname();
@@ -20,13 +17,13 @@ export function Nav() {
     () => (ready ? newAlerts(rankTrends(curatedTrends(), closet, { aesthetics: profile.aesthetics, palette }), seenTrends).length : 0),
     [ready, closet, profile.aesthetics, palette, seenTrends],
   );
-  const active = (href: string) => path === href || path.startsWith(`${href}/`);
+  const here = roomForPath(path);
 
   return (
     <header className="site-header">
       <div className="header-row">
         <Link href="/" className="brand" aria-label="FitCheck Studio home">
-          FitCheck Studio<span className="brand-tag">your closet, tried on</span>
+          <b>FitCheck</b> Studio<span className="brand-tag">your closet, tried on</span>
         </Link>
         <div className="modes" aria-label="Feature status">
           {status && (
@@ -36,29 +33,29 @@ export function Nav() {
             </>
           )}
         </div>
+        <LookPanel />
         <button type="button" className="btn btn-ghost menu-btn" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
           Menu
         </button>
       </div>
       <nav id="main-nav" className={`nav ${open ? "nav-open" : ""}`} aria-label="Main">
-        <Link href="/" className={`nav-start ${path === "/" ? "active" : ""}`} onClick={() => setOpen(false)}>
-          Start here
+        <Link href="/" className={path === "/" ? "active" : ""} aria-current={path === "/" ? "page" : undefined} onClick={() => setOpen(false)}>
+          Home
         </Link>
-        {GROUPS.map((g) => (
-          <div key={g.label} className="nav-group">
-            <span className="nav-group-label">{g.label}</span>
-            {g.links.map((l) => (
-              <Link key={l.href} href={l.href} className={active(l.href) ? "active" : ""} aria-current={active(l.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-                {l.label}
-                {l.href === "/trends" && alerts > 0 && (
-                  <span className="badge" aria-label={`${alerts} new trend alerts`}>
-                    {alerts}
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
-        ))}
+        {ROOMS.map((r) => {
+          const on = here?.id === r.id;
+          return (
+            <Link key={r.id} href={r.links[0].href} className={on ? "active" : ""} aria-current={on ? "page" : undefined} onClick={() => setOpen(false)}>
+              <span className={`room-dot room-dot-${r.id}`} aria-hidden="true" />
+              {r.short}
+              {r.id === "trends" && alerts > 0 && (
+                <span className="badge" aria-label={`${alerts} new trend alerts`}>
+                  {alerts}
+                </span>
+              )}
+            </Link>
+          );
+        })}
       </nav>
     </header>
   );

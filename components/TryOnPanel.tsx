@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { ApiError, api } from "@/lib/api";
 import { toSendable } from "@/lib/image";
 import { tryOnSequence } from "@/lib/stylist";
@@ -8,6 +8,9 @@ import { CACHE_TTL_MS, hashString, planTryOn, stepKey } from "@/lib/tryon";
 import type { Garment, LookbookEntry } from "@/lib/types";
 import { ImagePicker } from "./ImagePicker";
 import { useStore } from "./Store";
+import { avatarBoothShots, Avatar3D } from "./Avatar3D";
+import { AvatarControls, useLook } from "./DressUpAvatar";
+import { PoseTips, TryOnStudio } from "./TryOnStudio";
 import { ErrorNote, Notice, OutfitStrip, Spinner } from "./ui";
 
 const personImageIds = new Map<string, { id: string; expires: number }>();
@@ -35,9 +38,12 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
   const [result, setResult] = useState<{ url: string | null; mock: boolean } | null>(null);
   const [credits, setCredits] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
+  const [replay, setReplay] = useState(0);
+  const [avatarLook] = useLook();
 
   const mock = status?.tryon !== "live";
   const sequence = useMemo(() => tryOnSequence(garments), [garments]);
+  const boothShots = useCallback(() => avatarBoothShots(sequence, avatarLook), [sequence, avatarLook]);
   const skipped = garments.filter((g) => !sequence.includes(g));
   const photo = profile.personPhoto;
   const personKey = useMemo(() => (photo ? hashString(photo) : ""), [photo]);
@@ -132,17 +138,17 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
       <h3 className="tryon-title">See it on me</h3>
       {!photo ? (
         <div className="stack">
-          <ImagePicker label="Add a photo of yourself" help="Full body, facing the camera, plain background, good light." onPick={(p) => setDraftPhoto(p.dataUrl)}>
+          <ImagePicker label="Add a photo of yourself" help="Full body, facing the camera." onPick={(p) => setDraftPhoto(p.dataUrl)}>
             {draftPhoto && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={draftPhoto} alt="Your photo preview" className="preview" />
             )}
           </ImagePicker>
+          <PoseTips />
           <label htmlFor={consentId} className="consent">
             <input id={consentId} type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>
-              I am 18 or over, this is a photo of me, and I agree to it being processed by Clothsy AI to create try-on images. Never upload photos of
-              children or of other people.
+              I&apos;m 18+, this is me, and I agree to Clothsy AI processing it for try-on.
             </span>
           </label>
           <div className="row">
@@ -151,11 +157,10 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
             </button>
             {mock && (
               <button type="button" className="btn" onClick={() => void useMannequin()}>
-                Use the sample mannequin (mock mode)
+                Use the dress-up character
               </button>
             )}
           </div>
-          <p className="muted small">Your photo stays on this device and is only sent when you start a try-on.</p>
         </div>
       ) : (
         <div className="stack">
@@ -188,27 +193,32 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
           {phase === "done" && result && (
             <div className="result">
               {result.url ? (
-                <figure className="result-figure">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={result.url} alt={`AI-generated try-on: ${label}`} />
-                  <figcaption>
-                    <span className="tag tag-ai">AI-generated</span> Result link expires in 24 h.
-                  </figcaption>
-                </figure>
+                <TryOnStudio
+                  src={result.url}
+                  alt={`AI-generated try-on: ${label}`}
+                  caption={
+                    <>
+                      <span className="tag tag-ai">AI-generated</span> Result link expires in 24 h.
+                    </>
+                  }
+                />
               ) : (
-                <figure className="result-figure mock-composite">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo} alt="Your photo" />
-                  <div className="mock-layers">
-                    {sequence.map((g) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={g.id} src={g.image} alt={g.name} />
-                    ))}
-                  </div>
-                  <figcaption>
-                    <span className="tag tag-mock">Mock preview</span> Add CLOTHSY_API_KEY for a real AI-generated try-on.
-                  </figcaption>
-                </figure>
+                <TryOnStudio
+                  art={<Avatar3D garments={sequence} label={label} play={replay} />}
+                  boothShots={boothShots}
+                  alt={`Dress-up preview: ${label}`}
+                  extra={
+                    <>
+                      <p className="label-mono">Character</p>
+                      <AvatarControls onReplay={() => setReplay((r) => r + 1)} />
+                    </>
+                  }
+                  caption={
+                    <>
+                      <span className="tag tag-mock">Mock preview</span> Real try-on uses your photo once a key is added.
+                    </>
+                  }
+                />
               )}
               <div className="row">
                 <button type="button" className="btn" disabled={saved} onClick={() => void save()}>

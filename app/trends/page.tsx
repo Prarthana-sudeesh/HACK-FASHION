@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { RecreatePanel } from "@/components/RecreatePanel";
 import { useStore } from "@/components/Store";
-import { PageIntro, Section, SourceTag, Spinner, Swatch } from "@/components/ui";
+import { PageIntro, Section, SourceTag, Spinner, Swatch, Info } from "@/components/ui";
 import { api } from "@/lib/api";
 import { matchPieces } from "@/lib/matching";
 import { type TrendExplanation, mockTrendExplanation } from "@/lib/mocks";
@@ -51,13 +51,12 @@ export default function TrendsPage() {
   return (
     <div>
       <PageIntro title="Trend radar">
-        What&apos;s emerging, rising, mainstream and fading, ranked by how well each trend fits your closet and style, and how to wear it with what you
-        already own.
+        Trends ranked by how well they suit your closet.
       </PageIntro>
-      <p className="muted small">
+      <Info label="About this data">
         Source: {provider.label}. Last updated {new Date(trendsUpdatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Stage and
         longevity are editorial estimates, not measured statistics. Each trend lists publications to read more.
-      </p>
+      </Info>
 
       {alerts.length > 0 && (
         <div className="alert-banner" role="status">
