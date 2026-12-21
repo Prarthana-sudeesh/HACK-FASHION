@@ -1,124 +1,153 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Avatar3D } from "@/components/Avatar3D";
+import { OPEN_SIGN_IN, nameFromEmail, useAccount } from "@/components/SignIn";
 import { useStore } from "@/components/Store";
-import { Print } from "@/components/Print";
-import { PrintPicker } from "@/components/PrintPicker";
-import { PropArt } from "@/components/Props";
-import { Spinner } from "@/components/ui";
-import { ROOMS } from "@/lib/rooms";
-import { useStudioSettings } from "@/lib/studioSettings";
+import { StoryScene, TagBurst, type ScenePrint } from "@/components/StoryScene";
+import { garmentsOf, planOutfits } from "@/lib/stylist";
+import type { Occasion } from "@/lib/types";
 
-const PATHS = [
+type Answers = { occasion?: Occasion; temp?: number; print?: ScenePrint; route?: "closet" | "buy" | "thrift" };
+
+const STEPS = [
   {
-    href: "/inspire",
-    step: "Flow 1 · about 60 s",
-    title: "Recreate a look you love",
-    body: "Rebuild a saved look from your closet.",
-    cta: "Start with inspiration",
+    q: "I'm getting dressed for…",
+    key: "occasion",
+    options: [
+      { label: "Work", value: "work" },
+      { label: "A night out", value: "party" },
+      { label: "The weekend", value: "casual" },
+    ],
   },
   {
-    href: "/closet/buy",
-    step: "Flow 2 · about 45 s",
-    title: "Should I buy this?",
-    body: "Check it against your closet first.",
-    cta: "Check a purchase",
+    q: "Outside, it's…",
+    key: "temp",
+    options: [
+      { label: "Freezing", value: 4 },
+      { label: "Mild", value: 14 },
+      { label: "Sunny", value: 24 },
+    ],
   },
   {
-    href: "/thrift",
-    step: "Flow 3 · about 30 s",
-    title: "Find it second-hand",
-    body: "Search pre-loved and see what you save.",
-    cta: "Thrift it",
+    q: "My print is…",
+    key: "print",
+    options: [
+      { label: "Leopard", value: "leopard" },
+      { label: "Polka dot", value: "polka" },
+      { label: "Tartan", value: "tartan" },
+      { label: "Breton stripe", value: "breton" },
+    ],
   },
-];
+  {
+    q: "I'd rather…",
+    key: "route",
+    options: [
+      { label: "Wear what I own", value: "closet" },
+      { label: "Buy something new", value: "buy" },
+      { label: "Go second-hand", value: "thrift" },
+    ],
+  },
+] as const;
+
+const NEXT = {
+  closet: { href: "/stylist", label: "Try it on me" },
+  buy: { href: "/closet/buy", label: "Check a new piece" },
+  thrift: { href: "/thrift", label: "Find it second-hand" },
+};
 
 export default function Home() {
-  const { ready, closet, profile } = useStore();
-  const [look, setLook] = useStudioSettings();
-  if (!ready) return <Spinner label="Opening your closet" />;
-  const checks = [
-    { done: closet.length > 0, label: `Closet: ${closet.length} pieces${closet.some((g) => g.sample) ? " (sample closet loaded)" : ""}`, href: "/closet" },
-    { done: Boolean(profile.personPhoto), label: "Add a photo of yourself for try-on (with consent)", href: "/stylist" },
-    { done: Boolean(profile.paletteId), label: "Find or pick your colour palette", href: "/colour" },
-    { done: profile.aesthetics.length > 0, label: "Choose your style preferences", href: "/colour#styles" },
-  ];
+  const { closet } = useStore();
+  const [account] = useAccount();
+  const [step, setStep] = useState(0); // 0 = cover, 1..4 = questions, 5 = your look
+  const [answers, setAnswers] = useState<Answers>({});
+  const [burst, setBurst] = useState(0);
+
+  const go = (n: number) => {
+    setBurst((b) => b + 1);
+    setStep(n);
+  };
+
+  const look = useMemo(() => {
+    if (step < 5 || closet.length === 0) return [];
+    const best = planOutfits(closet, { occasion: answers.occasion ?? "casual", tempC: answers.temp ?? 14 }, 1)[0];
+    return best ? garmentsOf(best.outfit, closet) : [];
+  }, [step, closet, answers.occasion, answers.temp]);
+
+  const q = step >= 1 && step <= 4 ? STEPS[step - 1] : null;
+  const next = NEXT[answers.route ?? "closet"];
+
   return (
-    <div>
-      <section className="cover" aria-labelledby="cover-title">
-        <h1 id="cover-title" className="cover-split">
-          <span>FitCheck</span>
-          <span>Studio</span>
-        </h1>
-        <p className="cover-sub">Your closet, tried on.</p>
-      </section>
+    <section className={`story story-step-${step}`} aria-label="Your fitting">
+      <StoryScene stage={step} print={answers.print ?? null} />
+      <TagBurst run={burst} />
 
-      <div className="section-title">
-        <h2>The rooms</h2>
-        <span>Five rooms · one closet</span>
-      </div>
-      <div className="rooms">
-        {ROOMS.map((r) => (
-          <Link key={r.id} href={r.links[0].href} className={`room-card theme-${r.id}`}>
-            <span className="room-card-print">
-              <Print id={r.print} />
-              <span className="room-card-prop">
-                <PropArt prop={r.prop} size={70} />
-              </span>
-            </span>
-            <span className="room-card-body">
-              <span className="room-card-num">Room {r.number}</span>
-              <h2>{r.name}</h2>
-              <span className="room-card-go">{r.links.map((l) => l.label).join(" · ")} →</span>
-            </span>
-          </Link>
-        ))}
-      </div>
+      {step === 0 && (
+        <div className="story-cover story-in">
+          <p className="story-kicker">FitCheck Studio</p>
+          <h1 className="story-title">
+            <small>The</small> Fitting <em>Room</em>
+          </h1>
+          <div className="story-foot">
+            <button type="button" className="story-cta" onClick={() => go(1)}>
+              {account ? `Get dressed, ${nameFromEmail(account.email)}` : "Get dressed"}
+            </button>
+            {!account && (
+              <button type="button" className="story-link" onClick={() => window.dispatchEvent(new Event(OPEN_SIGN_IN))}>
+                or sign in with email
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
-      <div className="section-title">
-        <h2>Start with a flow</h2>
-        <span>Three demos · under 3 minutes</span>
-      </div>
-      <div className="paths">
-        {PATHS.map((p) => (
-          <Link key={p.href} href={p.href} className="path">
-            <span className="path-step">{p.step}</span>
-            <h2>{p.title}</h2>
-            <p className="muted">{p.body}</p>
-            <span className="btn btn-primary" aria-hidden="true">
-              {p.cta} →
-            </span>
-          </Link>
-        ))}
-      </div>
-      <div className="grid">
-        <section className="card">
-          <h2>Set up in a minute</h2>
-          <ul className="checklist">
-            {checks.map((c) => (
-              <li key={c.label}>
-                <span className={`check ${c.done ? "check-done" : ""}`} aria-hidden="true">
-                  {c.done ? "✓" : ""}
-                </span>
-                <Link href={c.href}>{c.label}</Link>
-                <span className="visually-hidden">{c.done ? "(done)" : "(to do)"}</span>
-              </li>
+      {q && (
+        <div className="story-q story-in" key={step}>
+          <p className="story-count">
+            {step}/{STEPS.length}
+          </p>
+          <h2 className="story-question">{q.q}</h2>
+          <div className="story-options">
+            {q.options.map((o) => (
+              <button
+                key={o.label}
+                type="button"
+                className={answers[q.key] === o.value ? "on" : ""}
+                onClick={() => {
+                  setAnswers((a) => ({ ...a, [q.key]: o.value }));
+                  go(step + 1);
+                }}
+              >
+                {o.label}
+              </button>
             ))}
-          </ul>
-        </section>
-      </div>
-      <div className="section-title">
-        <h2>The print room</h2>
-        <span>Pick a backdrop</span>
-      </div>
-      <PrintPicker label="Studio backdrop print" value={look.backdrop === "room" || look.backdrop === "none" ? null : look.backdrop} onPick={(id) => setLook({ backdrop: id })} />
-      <p className="muted small" style={{ marginTop: 8 }}>
-        {look.backdrop === "none" ? null : (
-          <button type="button" className="btn btn-small" onClick={() => setLook({ backdrop: "none" })}>
-            Plain backdrop
+          </div>
+          <button type="button" className="story-back" onClick={() => go(step - 1)}>
+            ← Back
           </button>
-        )}
-      </p>
-    </div>
+        </div>
+      )}
+
+      {step === 5 && (
+        <div className="story-final story-in">
+          <div className="story-final-text">
+            <p className="story-count">Your look</p>
+            <h2 className="story-question">Ready.</h2>
+            <div className="story-final-actions">
+              <Link href={next.href} className="story-cta">
+                {next.label}
+              </Link>
+              <button type="button" className="story-link" onClick={() => go(1)}>
+                Start again
+              </button>
+            </div>
+          </div>
+          <div className="story-final-avatar">
+            {look.length ? <Avatar3D garments={look} label={look.map((g) => g.name).join(", ")} /> : <Link href="/closet">Add clothes to your closet</Link>}
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

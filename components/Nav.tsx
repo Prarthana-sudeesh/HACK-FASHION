@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { ROOMS, roomForPath } from "@/lib/rooms";
 import { newAlerts, rankTrends, curatedTrends } from "@/lib/trends";
 import { LookPanel } from "./LookPanel";
+import { SignInButton } from "./SignIn";
 import { useStore } from "./Store";
 
 
@@ -34,6 +35,7 @@ export function Nav() {
           )}
         </div>
         <LookPanel />
+        <SignInButton />
         <button type="button" className="btn btn-ghost menu-btn" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
           Menu
         </button>
