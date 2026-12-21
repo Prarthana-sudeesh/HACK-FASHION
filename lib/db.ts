@@ -4,6 +4,7 @@
 
 import { createStore, get, set, del } from "idb-keyval";
 import { DEFAULT_PROFILE, SCHEMA_VERSION, migrateCloset, migrateProfile } from "./migrate";
+import type { SavedEvent } from "./events";
 import type { Garment, InspirationBreakdown, LookbookEntry, StyleProfile } from "./types";
 
 const store = typeof indexedDB !== "undefined" ? createStore("fitcheck-studio", "kv") : undefined;
@@ -17,6 +18,7 @@ const K = {
   seenTrends: "seenTrends",
   tryonCache: "tryonCache",
   seeded: "seeded",
+  events: "events",
 } as const;
 
 export interface SavedInspiration {
@@ -42,6 +44,7 @@ export interface AppState {
   seenTrends: string[];
   tryonCache: Record<string, CachedStep>;
   seeded: boolean;
+  events: SavedEvent[];
 }
 
 async function read<T>(key: string, fallback: T): Promise<T> {
@@ -80,6 +83,7 @@ export async function loadState(): Promise<AppState> {
     seenTrends: await read<string[]>(K.seenTrends, []),
     tryonCache: freshCache,
     seeded: await read<boolean>(K.seeded, false),
+    events: await read<SavedEvent[]>(K.events, []),
   };
 }
 

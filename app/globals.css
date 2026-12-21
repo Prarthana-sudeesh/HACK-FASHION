@@ -597,3 +597,13 @@ html[data-motion="on"] .avatar-eyes { animation: blink 4.5s infinite; transform-
 .blob { opacity: 0.45; }
 html[data-theme="dark"] .blob { opacity: 0.6; }
 html[data-room="styling"] { --blob-1: #ffc4dc; --blob-2: #ffe1b8; --blob-3: #f7a8c8; }
+
+/* Event stylist */
+.event-form { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
+.event-form label, .event-form > div { display: flex; flex-direction: column; gap: 4px; }
+.field-label { font-weight: 500; }
+.event-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.event-list li { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 6px 4px 4px; background: var(--surface); }
+.event-list li.event-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.event-open { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; flex: 1; display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; }
+.event-open:hover { background: var(--accent-soft); }

@@ -45,6 +45,7 @@ export const ROOMS: Room[] = [
     ticker: ["See it on you before you buy.", "Pinterest to reality.", "Your closet, tried on.", "Outfits with a reason."],
     links: [
       { href: "/stylist", label: "Stylist" },
+      { href: "/events", label: "Event stylist" },
       { href: "/inspire", label: "Pinterest to Reality" },
       { href: "/closet/buy", label: "Should I buy this?" },
     ],
