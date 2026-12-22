@@ -12,6 +12,26 @@ import { forgetObservation, loadObservation, requestObservation, saveObservation
 import { analysePhoto } from "@/lib/image";
 
 type Step = "welcome" | "consent" | "photo" | "reading" | "report";
+const JOURNEY: { id: Step; label: string }[] = [
+  { id: "consent", label: "Consent" },
+  { id: "photo", label: "Portrait" },
+  { id: "reading", label: "Analysis" },
+  { id: "report", label: "Report" },
+];
+
+function Journey({ step }: { step: Step }) {
+  const current = JOURNEY.findIndex((j) => j.id === step);
+  return (
+    <ol className="pc-journey" aria-label="Consultation progress">
+      {JOURNEY.map((j, i) => (
+        <li key={j.id} className={i < current ? "done" : i === current ? "now" : ""} aria-current={i === current ? "step" : undefined}>
+          <span>{String(i + 1).padStart(2, "0")}</span>
+          {j.label}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 const READING = ["Checking the light", "Reading your undertone", "Measuring depth and clarity", "Matching one of twelve seasons", "Building your palette"];
 const MIN_SIDE = 480;
@@ -122,6 +142,7 @@ export default function ConsultationPage() {
         <span className="pc-brand">Color Analysis</span>
         <AudioToggle />
       </div>
+      {step !== "welcome" && <Journey step={step} />}
       {step === "welcome" && (
         <section className="pc-hero">
           <Sparkles />
@@ -155,8 +176,8 @@ export default function ConsultationPage() {
       )}
 
       {step === "consent" && (
-        <section className="pc-panel">
-          <span className="pc-eyebrow">Before your photo</span>
+        <section className="pc-panel pc-atelier">
+          <span className="pc-eyebrow">The appointment · privacy</span>
           <h2>Privacy and consent</h2>
           <ul className="pc-terms">
             <li><strong>AI analysis.</strong> Your photograph is analysed by AI. It is sent through our server to Anthropic, our AI provider, to observe your colouring.</li>
@@ -185,9 +206,10 @@ export default function ConsultationPage() {
       )}
 
       {step === "photo" && consent && adult && (
-        <section className="pc-panel">
-          <span className="pc-eyebrow">Your portrait</span>
+        <section className="pc-panel pc-atelier">
+          <span className="pc-eyebrow">The portrait</span>
           <h2>Sit by a window</h2>
+          <p className="pc-lead pc-lead-sm">Soft daylight, a plain background and a relaxed face give the most faithful reading.</p>
           <ul className="pc-guide">
             <li>Soft daylight</li>
             <li>No filter</li>
@@ -220,7 +242,7 @@ export default function ConsultationPage() {
       )}
 
       {step === "reading" && (
-        <section className="pc-hero pc-reading" role="status" aria-live="polite">
+        <section className="pc-hero pc-reading pc-atelier" role="status" aria-live="polite">
           {photo && (
             <div className="pc-scan" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 import { ambientPlaying, startAmbient, stopAmbient } from "@/lib/consultation/ambient";
 
-/** Opt-in ambient sound. Off by default; the visitor must press it. */
+/** Discreet sound control: a speaker icon with a tooltip. Off by default. */
 export function AudioToggle() {
   const [on, setOn] = useState(false);
-  const [error, setError] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => () => stopAmbient(), []);
 
   async function toggle() {
-    setError(false);
+    setFailed(false);
     if (on || ambientPlaying()) {
       stopAmbient();
       setOn(false);
@@ -21,16 +21,25 @@ export function AudioToggle() {
       await startAmbient();
       setOn(true);
     } catch {
-      setError(true);
+      setFailed(true);
     }
   }
 
+  const label = failed ? "Sound isn't available in this browser" : on ? "Sound on. Click to mute" : "Sound off. Click for ambient music";
+
   return (
-    <button type="button" className="pc-audio" aria-pressed={on} onClick={() => void toggle()} title={on ? "Turn sound off" : "Turn ambient sound on"}>
-      <span className={`pc-audio-bars ${on ? "pc-audio-on" : ""}`} aria-hidden="true">
-        <i /><i /><i /><i />
-      </span>
-      <span>{error ? "Sound unavailable" : on ? "Sound on" : "Sound off"}</span>
+    <button type="button" className="pc-sound" aria-pressed={on} aria-label={label} data-tip={label} onClick={() => void toggle()}>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+        {on ? (
+          <>
+            <path className="pc-wave pc-wave-1" d="M15.2 9.2a4 4 0 0 1 0 5.6" />
+            <path className="pc-wave pc-wave-2" d="M17.8 6.8a7.5 7.5 0 0 1 0 10.4" />
+          </>
+        ) : (
+          <path d="M16 9.5l5 5m0-5l-5 5" />
+        )}
+      </svg>
     </button>
   );
 }
