@@ -7,13 +7,13 @@ import { ImagePicker } from "@/components/ImagePicker";
 import { ApiError } from "@/lib/api";
 import { classify, type Consultation } from "@/lib/consultation/classify";
 import { forgetObservation, loadObservation, requestObservation, saveObservation } from "@/lib/consultation/client";
-import { QUESTIONS, observeFromAnswers } from "@/lib/consultation/selfAssessment";
 import { analysePhoto } from "@/lib/image";
 
-type Step = "welcome" | "consent" | "photo" | "reading" | "questions" | "report";
+type Step = "welcome" | "consent" | "photo" | "reading" | "report";
 
-const READING = ["Checking the light", "Reading your undertone", "Measuring depth and clarity", "Comparing twelve seasons"];
+const READING = ["Checking the light", "Reading your undertone", "Measuring depth and clarity", "Matching one of twelve seasons", "Building your palette"];
 const MIN_SIDE = 480;
+const RIBBON = ["#f3e3a0", "#f08070", "#9fd3a8", "#5cc4c4", "#4a6b8f", "#c8b6e2", "#36454f", "#c8102e", "#6d1a2a", "#c19a6b"];
 
 const LIGHT_WARNING = {
   "too-dark": "This photo looks quite dark. Daylight by a window will be more accurate.",
@@ -37,7 +37,6 @@ export default function ConsultationPage() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
   const [error, setError] = useState<{ message: string; code: string } | null>(null);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<Consultation | null>(null);
   const [saved, setSaved] = useState<Consultation | null>(null);
   const [stage, setStage] = useState(0);
@@ -57,7 +56,7 @@ export default function ConsultationPage() {
   useEffect(() => {
     if (step !== "reading") return;
     setStage(0);
-    const t = setInterval(() => setStage((s) => Math.min(READING.length - 1, s + 1)), 2200);
+    const t = setInterval(() => setStage((s) => Math.min(READING.length - 1, s + 1)), 2000);
     return () => clearInterval(t);
   }, [step]);
 
@@ -88,17 +87,9 @@ export default function ConsultationPage() {
       setStep("report");
     } catch (e) {
       if (abort.current.signal.aborted) return;
-      setError(e instanceof ApiError ? { message: e.message, code: e.code } : { message: "Something went wrong.", code: "ERROR" });
+      setError(e instanceof ApiError ? { message: e.message, code: e.code } : { message: "Something went wrong. Please try again.", code: "ERROR" });
       setStep("photo");
     }
-  }
-
-  function finishQuestions() {
-    const observation = observeFromAnswers(answers);
-    if (!observation) return;
-    saveObservation(observation);
-    setResult(classify(observation));
-    setStep("report");
   }
 
   function restart() {
@@ -107,7 +98,6 @@ export default function ConsultationPage() {
     setSaved(null);
     setResult(null);
     setPhoto(null);
-    setAnswers({});
     setConsent(false);
     setAdult(false);
     setError(null);
@@ -124,37 +114,29 @@ export default function ConsultationPage() {
     setStep("welcome");
   }
 
-  const answered = Object.keys(answers).length;
-  const errorNote = error && (
-    <div className="pc-note pc-note-error" role="alert">
-      <p>{error.message}</p>
-      {error.code === "UNAVAILABLE" && (
-        <>
-          <p>We won&apos;t guess your colours. You can retry, or answer a consultant&apos;s questions yourself.</p>
-          <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { setError(null); setStep("questions"); }}>
-            Take the self-assessment
-          </button>
-        </>
-      )}
-    </div>
-  );
-
   return (
-    <div ref={top}>
+    <div ref={top} className="pc-stage">
       {step === "welcome" && (
         <section className="pc-hero">
-          <Alpaca size={150} />
-          <span className="pc-eyebrow">The Colour Atelier</span>
+          <div className="pc-hero-art">
+            <Alpaca size={170} className="pc-float" />
+            <div className="pc-ribbon" aria-hidden="true">
+              <div>
+                {[...RIBBON, ...RIBBON].map((hex, i) => (
+                  <span key={i} style={{ background: hex }} />
+                ))}
+              </div>
+            </div>
+          </div>
+          <span className="pc-eyebrow">Personal colour consultation · AI</span>
           <h1>
-            Your colours, <em>gently</em> discovered
+            Know your colours.
+            <em>Dress like it.</em>
           </h1>
-          <p className="pc-lead">A personal colour consultation inspired by Korean studios: undertone, depth, clarity and contrast, a drape test, and a wardrobe plan you can shop from.</p>
+          <p className="pc-lead">Upload one daylight portrait. Our AI reads your undertone, depth, clarity and contrast, then builds your season, palette, jewellery and make-up in one report.</p>
           <div className="pc-actions">
             <button type="button" className="pc-btn" onClick={() => setStep("consent")}>
-              Begin with a photo
-            </button>
-            <button type="button" className="pc-btn pc-btn-quiet" onClick={() => setStep("questions")}>
-              Answer questions instead
+              Start with a photo
             </button>
             {saved && (
               <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { setResult(saved); setStep("report"); }}>
@@ -170,11 +152,11 @@ export default function ConsultationPage() {
           <span className="pc-eyebrow">Before your photo</span>
           <h2>Privacy and consent</h2>
           <ul className="pc-terms">
-            <li><strong>AI analysis.</strong> Your photograph will be analysed by AI: it is sent through our server to Anthropic, our AI provider, to observe your colouring.</li>
-            <li><strong>Your choice.</strong> Providing a photo is voluntary. You can use the self-assessment instead.</li>
-            <li><strong>No storage by us.</strong> We don&apos;t save your photo or reuse it. It stays in this page for the drape preview and is gone when you leave. Anthropic handles it under its own API data terms.</li>
+            <li><strong>AI analysis.</strong> Your photograph is analysed by AI. It is sent through our server to Anthropic, our AI provider, to observe your colouring.</li>
+            <li><strong>Voluntary.</strong> Providing a photo is your choice. Nothing is analysed until you press the button below.</li>
+            <li><strong>Not stored by us.</strong> We don&apos;t save or reuse your photo. It stays on this page for the drape preview and is cleared when you leave. Anthropic processes it under its own API data terms.</li>
             <li><strong>What we keep.</strong> Only your colour results, on this device, until you delete them.</li>
-            <li><strong>Try-on is separate.</strong> If you later use try-on, you&apos;ll be asked again for that photo.</li>
+            <li><strong>Try-on is separate.</strong> Using try-on later asks for your photo again.</li>
           </ul>
           <label className="pc-check">
             <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
@@ -198,7 +180,7 @@ export default function ConsultationPage() {
       {step === "photo" && consent && adult && (
         <section className="pc-panel">
           <span className="pc-eyebrow">Your portrait</span>
-          <h2>Sit by the window</h2>
+          <h2>Sit by a window</h2>
           <ul className="pc-guide">
             <li>Soft daylight</li>
             <li>No filter</li>
@@ -214,10 +196,14 @@ export default function ConsultationPage() {
             )}
           </ImagePicker>
           {warning && <p className="pc-note" role="status">{warning}</p>}
-          {errorNote}
+          {error && (
+            <div className="pc-note pc-note-error" role="alert">
+              <p>{error.message}</p>
+            </div>
+          )}
           <div className="pc-actions">
             <button type="button" className="pc-btn" disabled={!photo} onClick={() => void analyse()}>
-              Read my colours
+              Analyse my colouring
             </button>
             <button type="button" className="pc-btn pc-btn-quiet" onClick={withdraw}>
               Withdraw consent
@@ -234,39 +220,6 @@ export default function ConsultationPage() {
           <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { abort.current?.abort(); setStep("photo"); }}>
             Cancel
           </button>
-        </section>
-      )}
-
-      {step === "questions" && (
-        <section className="pc-panel">
-          <span className="pc-eyebrow">Self-assessment · no photo, no AI</span>
-          <h2>In the consultant&apos;s chair</h2>
-          <p>Use a mirror by a window. Skip anything you&apos;re unsure of; we need at least 7 answers.</p>
-          {QUESTIONS.map((q, n) => (
-            <fieldset key={q.id} className="pc-question">
-              <legend>
-                <span className="pc-eyebrow">{n + 1} of {QUESTIONS.length}</span>
-                {q.prompt}
-              </legend>
-              {q.help && <p className="pc-fine">{q.help}</p>}
-              <div className="pc-options">
-                {q.options.map((option, i) => (
-                  <label key={option.label}>
-                    <input type="radio" name={q.id} checked={answers[q.id] === i} onChange={() => setAnswers((a) => ({ ...a, [q.id]: i }))} />
-                    <span>{option.label}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-          <div className="pc-actions">
-            <button type="button" className="pc-btn" disabled={!observeFromAnswers(answers)} onClick={finishQuestions}>
-              See my season ({answered}/{QUESTIONS.length})
-            </button>
-            <button type="button" className="pc-btn pc-btn-quiet" onClick={() => setStep("welcome")}>
-              Back
-            </button>
-          </div>
         </section>
       )}
 

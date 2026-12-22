@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import { POST } from "@/app/api/ai/consultation/route";
 import { classify, rankSeasons, type Observation } from "@/lib/consultation/classify";
 import { SEASONS } from "@/lib/consultation/seasons";
-import { QUESTIONS, observeFromAnswers } from "@/lib/consultation/selfAssessment";
 import { toResult } from "@/lib/server/consultation";
 import { resetRateLimits } from "@/lib/server/guard";
 
@@ -53,17 +52,6 @@ describe("classify", () => {
   it("does not let skin depth decide undertone", () => {
     const deepCool = classify(observation({ skinDepth: "very deep", axes: { temperature: -0.6, value: -0.9, chroma: 0.3, contrast: 0.7 } }));
     expect(deepCool).toMatchObject({ undertone: "cool", season: { family: "winter" } });
-  });
-});
-
-describe("self-assessment", () => {
-  it("needs enough answers, and never reads undertone from skin depth", () => {
-    expect(observeFromAnswers({ veins: 0 })).toBeNull();
-    const all = Object.fromEntries(QUESTIONS.map((q) => [q.id, 0]));
-    const light = observeFromAnswers(all)!;
-    const deep = observeFromAnswers({ ...all, skin: 5 })!;
-    expect(deep.axes.temperature).toBe(light.axes.temperature);
-    expect(deep.axes.value).toBeLessThan(light.axes.value);
   });
 });
 
