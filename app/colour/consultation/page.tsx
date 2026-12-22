@@ -205,13 +205,7 @@ export default function ConsultationPage() {
             <li><strong>AI analysis.</strong> Your photograph is sent through our server to Google Gemini, a third-party AI service, to observe your colouring.</li>
             <li><strong>Voluntary.</strong> Providing a photo is your choice. Nothing is analysed until you press the button below.</li>
             <li><strong>Not stored by us.</strong> We don&apos;t save or reuse your photo. It stays on this page for the drape preview and is cleared when you leave.</li>
-            <li>
-              <strong>Google&apos;s handling.</strong> Google processes it under its{" "}
-              <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini API terms</a>. On Google&apos;s free tier, your photo may be used to improve Google&apos;s products and may be seen by human reviewers.
-              If you aren&apos;t comfortable with that, please don&apos;t upload it.
-            </li>
             <li><strong>What we keep.</strong> Only your colour results, on this device, until you delete them.</li>
-            <li><strong>Try-on is separate.</strong> Using try-on later asks for your photo again.</li>
           </ul>
           <label className="pc-check">
             <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
