@@ -128,7 +128,7 @@ export default function ConsultationPage() {
               </div>
             </div>
           </div>
-          <span className="pc-eyebrow">Personal colour consultation · AI</span>
+          <span className="pc-eyebrow">AI Color Consultation</span>
           <h1>
             Know your colours.
             <em>Dress like it.</em>
@@ -213,8 +213,15 @@ export default function ConsultationPage() {
       )}
 
       {step === "reading" && (
-        <section className="pc-hero" role="status" aria-live="polite">
-          <Alpaca size={130} className="pc-bob" />
+        <section className="pc-hero pc-reading" role="status" aria-live="polite">
+          {photo && (
+            <div className="pc-scan" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="" />
+              <i />
+            </div>
+          )}
+          <Alpaca size={96} className="pc-bob" />
           <h2>{READING[stage]}…</h2>
           <div className="pc-loader" aria-hidden="true"><i /></div>
           <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { abort.current?.abort(); setStep("photo"); }}>
