@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Alpaca } from "@/components/consultation/Alpaca";
+import { AudioToggle } from "@/components/consultation/AudioToggle";
 import { Report } from "@/components/consultation/Report";
+import { Sparkles } from "@/components/consultation/Sparkles";
 import { ImagePicker } from "@/components/ImagePicker";
 import { ApiError } from "@/lib/api";
 import { classify, type Consultation } from "@/lib/consultation/classify";
@@ -116,8 +118,13 @@ export default function ConsultationPage() {
 
   return (
     <div ref={top} className="pc-stage">
+      <div className="pc-topbar">
+        <span className="pc-brand">Color Analysis</span>
+        <AudioToggle />
+      </div>
       {step === "welcome" && (
         <section className="pc-hero">
+          <Sparkles />
           <div className="pc-hero-art">
             <Alpaca size={170} className="pc-float" />
             <div className="pc-ribbon" aria-hidden="true">
@@ -129,9 +136,9 @@ export default function ConsultationPage() {
             </div>
           </div>
           <span className="pc-eyebrow">AI Color Consultation</span>
-          <h1>
-            Know your colours.
-            <em>Dress like it.</em>
+          <h1 className="pc-reveal">
+            <span style={{ animationDelay: "0.1s" }}>Know your colours.</span>
+            <em style={{ animationDelay: "0.45s" }}>Dress like it.</em>
           </h1>
           <p className="pc-lead">Upload one daylight portrait. Our AI reads your undertone, depth, clarity and contrast, then builds your season, palette, jewellery and make-up in one report.</p>
           <div className="pc-actions">
