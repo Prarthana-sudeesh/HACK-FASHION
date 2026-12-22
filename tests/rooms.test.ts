@@ -6,7 +6,7 @@ describe("roomForPath", () => {
     expect(roomForPath("/closet")?.id).toBe("wardrobe");
     expect(roomForPath("/closet/buy")?.id).toBe("styling");
     expect(roomForPath("/inspire")?.id).toBe("styling");
-    expect(roomForPath("/colour")?.id).toBe("colour");
+    expect(roomForPath("/colour/consultation")?.id).toBe("colour");
     expect(roomForPath("/trends")?.id).toBe("trends");
     expect(roomForPath("/thrift")?.id).toBe("thrift");
     expect(roomForPath("/")).toBeNull();

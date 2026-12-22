@@ -19,6 +19,7 @@ const STEPS = [
       { label: "Work", value: "work" },
       { label: "A night out", value: "party" },
       { label: "The weekend", value: "casual" },
+      { label: "A big event", value: "formal" },
     ],
   },
   {
@@ -76,7 +77,7 @@ export default function Home() {
   }, [step, closet, answers.occasion, answers.temp]);
 
   const q = step >= 1 && step <= 4 ? STEPS[step - 1] : null;
-  const next = NEXT[answers.route ?? "closet"];
+  const next = answers.occasion === "formal" ? { href: "/events", label: "Plan my event outfit" } : NEXT[answers.route ?? "closet"];
 
   return (
     <section className={`story story-step-${step}`} aria-label="Your fitting">

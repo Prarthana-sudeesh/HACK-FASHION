@@ -15,11 +15,23 @@ One closet powers five modules. Each one ends with "see it on me", a layered Clo
 | **Trend Radar** | 26 curated trends with stage and longevity (editorial estimates), personalised ranking, in-app alerts | Wear a trend with pieces you own |
 | **Conscious Finds** | Second-hand search links (eBay, Vinted, Depop, Oxfam, Etsy vintage), thrift compatibility, sustainability estimate with full working | Try the thrifted find on |
 
+The **Event Stylist** (`/events`) dresses you for a specific life event: about 55 events in 8 categories (Christmas dinner, New Year's Eve, a baptism, weddings, funerals, job interviews, galas, festivals and more), with venue and time of day. It reads the dress code from the invite, or infers one, and explains why. It applies event rules (no white at weddings, modest cover at religious venues, muted plain colours at funerals, flats on grass and sand) and builds outfits from your closet. If nothing fits, it says sorry and lists exactly the missing pieces, each with new and second-hand search links. Events can be saved with a date, so you can plan ahead (`lib/events.ts`, tested in `tests/events.test.ts`).
+
 The **Stylist** (daily outfit planner and Occasion Switcher) and **Insights** (utilisation, forgotten pieces with a "bring it back" outfit, cost per wear, lookbook) tie it together.
 
 ![Should I buy this?](docs/screenshots/02-should-i-buy.jpg)
 
 ---
+
+## Personal colour consultation (`/colour/consultation`)
+
+A guided, 12-season colour consultation: consent, portrait, report, virtual draping, palette with HEX codes, jewellery, make-up, outfits, closet matches, second-hand gap searches and a Clothsy try-on in a chosen shade. Original storybook scenery and a swatch-card page turn; music and two button chimes are synthesised in the browser and can be muted.
+
+- **AI describes, code decides.** `POST /api/ai/consultation` asks Google Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`) only for observations. `lib/consultation/classify.ts` picks the season, reports confidence and the runner-up, and declines to name one when evidence is weak.
+- **No mock results.** Without a key, or if the call fails, the user is told why.
+- **Privacy.** Explicit 18+ and AI-processing consent before upload (also enforced server-side). This app does not store the photo; only colour observations are kept on the device.
+- **Before a public launch.** Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google's products and be read by human reviewers, and apps offered to users in the EEA, Switzerland or the UK must use paid services. Enable billing on the key's Google Cloud project.
+- **Limits.** Palettes and season profiles are editorial styling choices, not validated science.
 
 ## Quick start
 
@@ -50,7 +62,7 @@ Everything you need to enter is a blank line in [`.env.example`](.env.example). 
 ### Checks
 
 ```bash
-npm test            # Vitest: 59 tests
+npm test            # Vitest: 69 tests
 npx tsc --noEmit    # strict TypeScript
 npm run build       # production build
 ```

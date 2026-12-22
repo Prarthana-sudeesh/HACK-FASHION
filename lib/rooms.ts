@@ -45,6 +45,7 @@ export const ROOMS: Room[] = [
     ticker: ["See it on you before you buy.", "Pinterest to reality.", "Your closet, tried on.", "Outfits with a reason."],
     links: [
       { href: "/stylist", label: "Stylist" },
+      { href: "/events", label: "Event stylist" },
       { href: "/inspire", label: "Pinterest to Reality" },
       { href: "/closet/buy", label: "Should I buy this?" },
     ],
@@ -53,12 +54,12 @@ export const ROOMS: Room[] = [
     id: "colour",
     number: 3,
     name: "The Colour Lab",
-    short: "Colour",
+    short: "Color Analysis",
     blurb: "Find your seasonal palette and see the colour gaps in your closet.",
     print: "polka",
     prop: "lipstick",
     ticker: ["Know your palette.", "Colour is a feeling.", "Mind the gaps.", "Wear what makes you glow."],
-    links: [{ href: "/colour", label: "Colour" }],
+    links: [{ href: "/colour/consultation", label: "Consultation" }],
   },
   {
     id: "trends",
