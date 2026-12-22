@@ -179,10 +179,10 @@ export default function ConsultationPage() {
           <div className="pc-title">
             <span className="pc-eyebrow">AI Color Consultation</span>
             <h1 className="pc-reveal">
-              <span style={{ animationDelay: "0.15s" }}>Know your colours.</span>
-              <em style={{ animationDelay: "0.6s" }}>Dress like it.</em>
+              <span style={{ animationDelay: "0.15s" }}>Find your colours.</span>
+              <em style={{ animationDelay: "0.6s" }}>Serve the look.</em>
             </h1>
-            <p className="pc-lead">One daylight portrait. Your season, palette, drapes, jewellery and make-up.</p>
+            <p className="pc-lead">Korean-inspired personal colour analysis, powered by AI. Upload one daylight portrait to find your season out of 12, with your palette, virtual drapes, jewellery and make-up shades.</p>
           </div>
           <div className="pc-begin">
             <button type="button" className="pc-btn pc-pill" onClick={() => void begin()}>
