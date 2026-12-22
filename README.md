@@ -23,11 +23,12 @@ The **Stylist** (daily outfit planner and Occasion Switcher) and **Insights** (u
 
 ## Personal colour consultation (`/colour/consultation`)
 
-A guided, 12-season colour consultation in the Colour Lab: consent, portrait, report, virtual draping, palette with HEX codes, jewellery, make-up, outfits, closet matches, second-hand gap searches and a Clothsy try-on in a chosen shade.
+A guided, 12-season colour consultation: consent, portrait, report, virtual draping, palette with HEX codes, jewellery, make-up, outfits, closet matches, second-hand gap searches and a Clothsy try-on in a chosen shade. Original storybook scenery and a swatch-card page turn; music and button chimes are synthesised in the browser and can be muted.
 
-- **AI describes, code decides.** `POST /api/ai/consultation` asks Claude only for observations (undertone, value, chroma, contrast, skin depth, hair, eyes, photo suitability). `lib/consultation/classify.ts` picks the nearest of twelve seasons, reports confidence and the runner-up, and declines to name one season when evidence is weak.
-- **No mock results.** Without `ANTHROPIC_API_KEY`, or if the call fails, the user is told and offered a clearly labelled self-assessment instead.
-- **Privacy.** Explicit 18+ and AI-processing consent before the upload control appears (also enforced server-side). The photo is not written to disk or browser storage by this feature; only colour observations are kept on the device, deletable by the user.
+- **AI describes, code decides.** `POST /api/ai/consultation` asks Google Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`) only for observations. `lib/consultation/classify.ts` picks the season, reports confidence and the runner-up, and declines to name one when evidence is weak.
+- **No mock results.** Without a key, or if the call fails, the user is told why.
+- **Privacy.** Explicit 18+ and AI-processing consent before upload (also enforced server-side). This app does not store the photo; only colour observations are kept on the device.
+- **Before a public launch.** Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), unpaid-tier content may be used to improve Google's products and be read by human reviewers, and apps offered to users in the EEA, Switzerland or the UK must use paid services. Enable billing on the key's Google Cloud project.
 - **Limits.** Palettes and season profiles are editorial styling choices, not validated science.
 
 ## Quick start
