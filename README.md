@@ -15,6 +15,8 @@ One closet powers five modules. Each one ends with "see it on me", a layered Clo
 | **Trend Radar** | 26 curated trends with stage and longevity (editorial estimates), personalised ranking, in-app alerts | Wear a trend with pieces you own |
 | **Conscious Finds** | Second-hand search links (eBay, Vinted, Depop, Oxfam, Etsy vintage), thrift compatibility, sustainability estimate with full working | Try the thrifted find on |
 
+The **Event Stylist** (`/events`) dresses you for a specific life event: about 55 events in 8 categories (Christmas dinner, New Year's Eve, a baptism, weddings, funerals, job interviews, galas, festivals and more), with venue and time of day. It reads the dress code from the invite, or infers one, and explains why. It applies event rules (no white at weddings, modest cover at religious venues, muted plain colours at funerals, flats on grass and sand) and builds outfits from your closet. If nothing fits, it says sorry and lists exactly the missing pieces, each with new and second-hand search links. Events can be saved with a date, so you can plan ahead (`lib/events.ts`, tested in `tests/events.test.ts`).
+
 The **Stylist** (daily outfit planner and Occasion Switcher) and **Insights** (utilisation, forgotten pieces with a "bring it back" outfit, cost per wear, lookbook) tie it together.
 
 ![Should I buy this?](docs/screenshots/02-should-i-buy.jpg)

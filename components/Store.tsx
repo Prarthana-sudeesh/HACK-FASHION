@@ -6,6 +6,7 @@ import { paletteById } from "@/data/palettes";
 import { api, type Status } from "@/lib/api";
 import { type AppState, type CachedStep, type SavedInspiration, clearAll, loadState, write } from "@/lib/db";
 import { DEFAULT_PROFILE } from "@/lib/migrate";
+import type { SavedEvent } from "@/lib/events";
 import type { Garment, LookbookEntry, Palette, StyleProfile } from "@/lib/types";
 
 interface StoreValue extends AppState {
@@ -22,6 +23,8 @@ interface StoreValue extends AppState {
   saveInspiration: (s: SavedInspiration) => Promise<void>;
   markTrendsSeen: (ids: string[]) => Promise<void>;
   putCache: (key: string, entry: CachedStep) => Promise<void>;
+  saveEvent: (e: SavedEvent) => Promise<void>;
+  removeEvent: (id: string) => Promise<void>;
   loadSamples: () => Promise<void>;
   removeSamples: () => Promise<void>;
   resetAll: () => Promise<void>;
@@ -30,7 +33,7 @@ interface StoreValue extends AppState {
 
 const Ctx = createContext<StoreValue | null>(null);
 
-const EMPTY: AppState = { closet: [], profile: DEFAULT_PROFILE, lookbook: [], inspirations: [], seenTrends: [], tryonCache: {}, seeded: false };
+const EMPTY: AppState = { closet: [], profile: DEFAULT_PROFILE, lookbook: [], inspirations: [], seenTrends: [], tryonCache: {}, seeded: false, events: [] };
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(EMPTY);
@@ -96,6 +99,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       saveInspiration: (s) => update("inspirations", (l) => [s, ...l.filter((x) => x.id !== s.id)].slice(0, 20)),
       markTrendsSeen: (ids) => update("seenTrends", (l) => [...new Set([...l, ...ids])]),
       putCache: (key, entry) => update("tryonCache", (c) => ({ ...c, [key]: entry })),
+      saveEvent: (e) => update("events", (l) => [e, ...l.filter((x) => x.id !== e.id)].slice(0, 50)),
+      removeEvent: (id) => update("events", (l) => l.filter((x) => x.id !== id)),
       loadSamples: () => update("closet", (c) => [...c.filter((g) => !g.sample), ...sampleCloset()]),
       removeSamples: () => update("closet", (c) => c.filter((g) => !g.sample)),
       resetAll: async () => {

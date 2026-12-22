@@ -11,6 +11,13 @@ import { useStudioSettings } from "@/lib/studioSettings";
 
 const PATHS = [
   {
+    href: "/events",
+    step: "New · about 30 s",
+    title: "Dress me for an event",
+    body: "Christmas dinner, a baptism, a wedding: we work out the dress code.",
+    cta: "Plan an event outfit",
+  },
+  {
     href: "/inspire",
     step: "Flow 1 · about 60 s",
     title: "Recreate a look you love",
@@ -77,7 +84,7 @@ export default function Home() {
 
       <div className="section-title">
         <h2>Start with a flow</h2>
-        <span>Three demos · under 3 minutes</span>
+        <span>Four flows · under 3 minutes</span>
       </div>
       <div className="paths">
         {PATHS.map((p) => (
