@@ -302,7 +302,6 @@ html[data-motion="off"] .pc-root * { animation: none !important; }
 .pc-root .pc-title h1 em { color: var(--pc-ink); font-family: var(--pc-serif); font-weight: 300; }
 .pc-title .pc-lead { text-align: center; font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
 .pc-begin { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.pc-begin .pc-fine { margin: 2px 0 0; background: rgba(248, 245, 239, 0.8); padding: 2px 12px; border-radius: 99px; }
 .pc-root .pc-pill { border-radius: 99px; background: rgba(253, 251, 246, 0.95); color: var(--pc-ink); border: 1px solid #ded2bd; box-shadow: 0 14px 30px -18px rgba(66, 58, 51, 0.6); text-transform: none; letter-spacing: 0.02em; font-size: 1.02rem; min-height: 50px; padding: 12px 32px; }
 .pc-root .pc-pill:hover { color: var(--pc-ivory); }
 .pc-root .pc-pill::after { background: var(--pc-ink); }
