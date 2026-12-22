@@ -24,6 +24,7 @@ const post = (body: unknown) => POST(new Request("http://x/api/ai/consultation",
 const raw = {
   usable: true, issues: [] as never[], temperature: 3, value: 0, chroma: 0, contrast: 0.5, skinDepth: "deep" as const,
   hair: "black", eyes: "dark brown", reliability: 0.8, undertoneReason: "a", valueReason: "b", chromaReason: "c", contrastReason: "d",
+  signature: [{ name: "warm brown", hex: "#8a5a3c" }, { name: "ivory", hex: "#f3e6d0" }, { name: "deep brown", hex: "#3b2a20" }, { name: "rose", hex: "#c7796a" }],
 };
 
 afterEach(() => resetRateLimits());
@@ -71,11 +72,11 @@ describe("AI observation", () => {
   });
 
   it("never invents a result when AI is unavailable", async () => {
-    const key = process.env.ANTHROPIC_API_KEY;
-    delete process.env.ANTHROPIC_API_KEY;
+    const key = process.env.GEMINI_API_KEY;
+    delete process.env.GEMINI_API_KEY;
     const res = await post({ image: PNG, consent: true, lighting: "ok" });
     expect(res.status).toBe(503);
     expect(await res.json()).toMatchObject({ code: "UNAVAILABLE" });
-    if (key) process.env.ANTHROPIC_API_KEY = key;
+    if (key) process.env.GEMINI_API_KEY = key;
   });
 });

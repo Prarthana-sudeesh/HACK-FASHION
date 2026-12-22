@@ -53,7 +53,7 @@ export const ROOMS: Room[] = [
     id: "colour",
     number: 3,
     name: "The Colour Lab",
-    short: "Palette",
+    short: "Color Analysis",
     blurb: "Find your seasonal palette and see the colour gaps in your closet.",
     print: "polka",
     prop: "lipstick",

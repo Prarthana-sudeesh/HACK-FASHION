@@ -17,6 +17,8 @@ export interface Observation {
   reasoning: { undertone: string; value: string; chroma: string; contrast: string };
   /** Things that may have affected the result. */
   caveats: string[];
+  /** The person's own colours sampled from the photo (personalised, not from a fixed palette). */
+  signature?: { name: string; hex: string }[];
 }
 
 export interface Ranked {

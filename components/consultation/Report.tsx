@@ -126,7 +126,7 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
           ))}
         </div>
         <p className="pc-fine">
-          {ai ? "AI photo observation" : "Self-assessment (no AI)"} · confidence {Math.round(result.confidence * 100)}% · closest alternative: {other.name}
+          {ai ? "AI photo observation (Google Gemini)" : "Self-assessment (no AI)"} · confidence {Math.round(result.confidence * 100)}% · closest alternative: {other.name}
         </p>
         {!result.conclusive && (
           <div className="pc-note" role="status">
@@ -168,6 +168,23 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
           </ul>
         )}
       </Chapter>
+
+      {o.signature && o.signature.length > 0 && (
+        <Chapter n="I·b" title="Your signature colours">
+          <p>Sampled from your own photo: the tones that echo your hair, eyes and skin, not a fixed palette.</p>
+          <ul className="pc-signature">
+            {o.signature.map((c, i) => (
+              <li key={`${c.hex}-${i}`} style={{ ["--d" as string]: `${i * 90}ms` }}>
+                <button type="button" title={`Copy ${c.hex}`} onClick={() => void navigator.clipboard?.writeText(c.hex)}>
+                  <span style={{ background: c.hex }} />
+                  <strong>{c.name}</strong>
+                  <code>{c.hex}</code>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Chapter>
+      )}
 
       <Chapter n="II" title="The draping">
         <Draping key={season.id} season={season} photo={photo} />
