@@ -80,17 +80,10 @@ export default function ConsultationPage() {
     turns.current = [window.setTimeout(() => setStep(next), 1000), window.setTimeout(() => setTurning(false), 2150)];
   }
 
-  // Every button press gets a soft chime (silent while sound is off).
-  function onPress(e: React.MouseEvent) {
-    const hit = (e.target as HTMLElement).closest("button, a, input[type=checkbox], .dropzone");
-    if (hit && !hit.hasAttribute("data-quiet") && !(hit as HTMLButtonElement).disabled) chime();
-  }
-
-  async function begin(withSound: boolean) {
-    if (withSound) {
-      await startSound();
-      chime();
-    }
+  // "Start with a photo" switches the music on; the speaker icon mutes it.
+  async function begin() {
+    await startSound();
+    chime();
     go("consent");
   }
 
@@ -130,6 +123,7 @@ export default function ConsultationPage() {
 
   async function analyse() {
     if (!photo || !consent || !adult) return;
+    chime();
     setError(null);
     go("reading");
     abort.current = new AbortController();
@@ -170,7 +164,7 @@ export default function ConsultationPage() {
   }
 
   return (
-    <div ref={top} className={`pc-stage pc-step-${step}`} onClick={onPress}>
+    <div ref={top} className={`pc-stage pc-step-${step}`}>
       <Scenery variant={step === "welcome" ? "cover" : "quiet"} />
       {turning && <SwatchCascade />}
       <div className="pc-topbar">
@@ -191,7 +185,7 @@ export default function ConsultationPage() {
             <p className="pc-lead">One daylight portrait. Your season, palette, drapes, jewellery and make-up.</p>
           </div>
           <div className="pc-begin">
-            <button type="button" className="pc-btn pc-pill" data-quiet onClick={() => void begin(true)}>
+            <button type="button" className="pc-btn pc-pill" onClick={() => void begin()}>
               Start with a photo
             </button>
             {saved && (
@@ -199,10 +193,6 @@ export default function ConsultationPage() {
                 Open my last report
               </button>
             )}
-            <button type="button" className="pc-link" onClick={() => void begin(false)}>
-              Continue without sound
-            </button>
-            <p className="pc-fine">Sound on for a more immersive visit.</p>
           </div>
         </section>
       )}

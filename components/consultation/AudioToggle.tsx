@@ -23,10 +23,10 @@ export function AudioToggle() {
     if (!(await startSound())) setFailed(true);
   }
 
-  const label = failed ? "Sound isn't available in this browser" : on ? "Sound on. Click to mute" : "Sound off. Click for music and chimes";
+  const label = failed ? "Sound isn't available in this browser" : on ? "Sound on. Click to mute" : "Sound off. Click for music";
 
   return (
-    <button type="button" className="pc-sound" aria-pressed={on} aria-label={label} data-tip={label} data-quiet onClick={() => void toggle()}>
+    <button type="button" className="pc-sound" aria-pressed={on} aria-label={label} data-tip={label} onClick={() => void toggle()}>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
         {on ? (
