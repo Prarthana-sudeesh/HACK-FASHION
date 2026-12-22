@@ -3,7 +3,8 @@
 
 import type { ColourAnalysis, Translation, TrendExplanation } from "./mocks";
 import type { ShoppingQuery, ShoppingResult } from "./shopping";
-import type { Aesthetic, GarmentTags, InspirationBreakdown, InspirationPiece } from "./types";
+import type { CompletionResult } from "./sourcing";
+import type { Aesthetic, FitProfile, Garment, GarmentTags, InspirationBreakdown, InspirationPiece } from "./types";
 
 const PASS_KEY = "fitcheck-passcode";
 
@@ -78,5 +79,7 @@ export const api = {
   translate: (pieces: InspirationPiece[], target: Aesthetic, paletteColours: string[], personal: Aesthetic[]) =>
     post<AiResult<Translation>>("/api/ai/translate", { pieces, target, paletteColours, personal }),
   trend: (trendId: string, ownedNames: string[]) => post<AiResult<TrendExplanation>>("/api/ai/trend", { trendId, ownedNames }),
+  complete: (outfit: Pick<Garment, "category" | "name" | "colorHex" | "pattern" | "styles">[], aesthetics: Aesthetic[], paletteColours: string[], fit: FitProfile) =>
+    post<AiResult<CompletionResult>>("/api/ai/complete", { outfit, aesthetics, paletteColours, fit }),
   shopping: (q: ShoppingQuery) => post<ShoppingResult>("/api/shopping", q),
 };

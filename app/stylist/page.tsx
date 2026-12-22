@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStore } from "@/components/Store";
 import { TryOnPanel } from "@/components/TryOnPanel";
@@ -96,7 +97,15 @@ export default function StylistPage() {
       )}
 
       {activeGarments.length > 0 && (
-        <Section title="Restyle or try it on" kicker="Occasion switcher">
+        <Section
+          title="Restyle or try it on"
+          kicker="Occasion switcher"
+          actions={
+            <Link className="btn btn-small" href={`/complete?ids=${(switched ? switched.garments : activeGarments).map((g) => g.id).join(",")}`}>
+              Complete this look <span className="arrow">→</span>
+            </Link>
+          }
+        >
           <div className="chips" role="group" aria-label="Restyle for">
             <span className="muted small">Restyle for:</span>
             {SWITCH_TARGETS.map((o) => (

@@ -5,7 +5,7 @@
 **An AI stylist and smart closet built on the Clothsy AI virtual try-on API.**
 HackTheFashion Global'26 · Styling & Wardrobe track.
 
-One closet powers five modules. Each one ends with "see it on me", a layered Clothsy try-on on the user's own photo:
+One closet powers six modules. Five of them end with "see it on me", a layered Clothsy try-on on the user's own photo:
 
 | Module | What it does | Try-on moment |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ One closet powers five modules. Each one ends with "see it on me", a layered Clo
 | **Pinterest to Reality** | Outfit breakdown, recreate from your closet with match scores, shopping list, Aesthetic Translator, Make It Mine | Try the recreated outfit |
 | **Colour Intelligence** | Palette suggestion from a photo (with lighting check) or manual pick, closet colour map and gaps, compatibility, alternatives, palette visualiser, palette-aware planner | Planner and recreations use your palette |
 | **Trend Radar** | 26 curated trends with stage and longevity (editorial estimates), personalised ranking, in-app alerts | Wear a trend with pieces you own |
+| **Complete the Look** | AI suggests 3–4 pieces that would finish an outfit you own; each is sourced in your saved sizes and fit preference, second-hand (Depop, Vinted) or new (ASOS, Aelfric Eden) | None: a suggestion has no garment photo to try on until you upload one in Conscious Finds |
 | **Conscious Finds** | Second-hand search links (eBay, Vinted, Depop, Oxfam, Etsy vintage), thrift compatibility, sustainability estimate with full working | Try the thrifted find on |
 
 The **Stylist** (daily outfit planner and Occasion Switcher) and **Insights** (utilisation, forgotten pieces with a "bring it back" outfit, cost per wear, lookbook) tie it together.
@@ -50,7 +51,7 @@ Everything you need to enter is a blank line in [`.env.example`](.env.example). 
 ### Checks
 
 ```bash
-npm test            # Vitest: 59 tests
+npm test            # Vitest: 66 tests
 npx tsc --noEmit    # strict TypeScript
 npm run build       # production build
 ```

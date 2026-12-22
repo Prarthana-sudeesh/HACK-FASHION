@@ -25,6 +25,19 @@ export const AESTHETICS = [
 ] as const;
 export type Aesthetic = (typeof AESTHETICS)[number];
 
+export const FITS = ["oversized", "relaxed", "regular", "slim", "cropped"] as const;
+export type Fit = (typeof FITS)[number];
+
+export const DEPARTMENTS = ["womenswear", "menswear", "any"] as const;
+export type Department = (typeof DEPARTMENTS)[number];
+
+/** Sizes and fit used to target sourcing searches. Free text, e.g. "M", "W30", "UK 10". */
+export interface FitProfile {
+  department: Department;
+  fit: Fit;
+  sizes: { top?: string; bottom?: string; dress?: string; shoes?: string };
+}
+
 /** 1 = very light (vest top) … 5 = very warm (wool coat). */
 export type Warmth = 1 | 2 | 3 | 4 | 5;
 
@@ -98,6 +111,8 @@ export interface StyleProfile {
   /** ISO timestamp of the consent given for personPhoto. */
   personConsentAt?: string;
   currency: string;
+  /** Sizes and fit preference for sourcing (optional: older profiles have none). */
+  fitProfile?: FitProfile;
 }
 
 export interface LookbookEntry {
