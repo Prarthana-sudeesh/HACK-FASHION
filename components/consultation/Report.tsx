@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useStore } from "@/components/Store";
 import type { Consultation } from "@/lib/consultation/classify";
-import type { Season, Shade } from "@/lib/consultation/seasons";
+import { HAIR_EYEWEAR, type Season, type Shade } from "@/lib/consultation/seasons";
 import { paletteFit } from "@/lib/colors";
 import type { Palette } from "@/lib/types";
 import { Alpaca } from "./Alpaca";
@@ -14,7 +14,7 @@ import { GarmentTryOn } from "./GarmentTryOn";
 function Chapter({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
     <section className="pc-chapter">
-      <header>
+      <header data-n={n}>
         <span className="pc-eyebrow">Chapter {n}</span>
         <h2>{title}</h2>
       </header>
@@ -198,6 +198,12 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
         <Shades shades={season.makeup.eyes} />
         <h3>Foundation</h3>
         <p>{season.makeup.foundation} Swatch on your jaw in daylight before buying.</p>
+        <h3>Hair and eyewear</h3>
+        <dl className="pc-facts pc-facts-wide">
+          <div><dt>Hair colour</dt><dd>{HAIR_EYEWEAR[season.family].hair}</dd></div>
+          <div><dt>Frames</dt><dd>{HAIR_EYEWEAR[season.family].eyewear}</dd></div>
+          <div><dt>Avoid</dt><dd>{HAIR_EYEWEAR[season.family].avoid}</dd></div>
+        </dl>
       </Chapter>
 
       <Chapter n="V" title="Dressing in your colours">

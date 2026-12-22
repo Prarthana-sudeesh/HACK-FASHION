@@ -319,3 +319,11 @@ export const SEASONS: Season[] = [
 ];
 
 export const seasonById = (id: string | undefined): Season | undefined => SEASONS.find((x) => x.id === id);
+
+/** Hair and eyewear guidance by family: the rest of an in-person draping. */
+export const HAIR_EYEWEAR: Record<Family, { hair: string; eyewear: string; avoid: string }> = {
+  spring: { hair: "Golden caramel, warm honey or soft strawberry tones lift your colouring. Keep highlights warm and sun-kissed.", eyewear: "Tortoiseshell, gold or light warm-tinted frames.", avoid: "Ashy or blue-black dye, which can drain warmth from your face." },
+  summer: { hair: "Cool ash blonde, soft mousy brown or cool chestnut suit you. Keep tones blended and soft.", eyewear: "Silver, rose-gold or soft grey-toned frames.", avoid: "Warm copper or very golden shades, which can look brassy." },
+  autumn: { hair: "Rich chestnut, auburn, copper or warm walnut frame your depth and warmth.", eyewear: "Brushed gold, bronze or tortoiseshell frames.", avoid: "Icy platinum or blue-black, which can look harsh on you." },
+  winter: { hair: "Deep espresso, true black or cool jet tones give the contrast you carry naturally.", eyewear: "Black, silver or clear crisp frames.", avoid: "Warm golden highlights, which can look muddy against your contrast." },
+};

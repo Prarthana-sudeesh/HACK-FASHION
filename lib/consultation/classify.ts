@@ -7,7 +7,7 @@ export type SkinDepth = "very light" | "light" | "medium" | "tan" | "deep" | "ve
 export const SKIN_DEPTHS: SkinDepth[] = ["very light", "light", "medium", "tan", "deep", "very deep"];
 
 export interface Observation {
-  source: "ai" | "self";
+  source: "ai";
   axes: Axes;
   skinDepth: SkinDepth;
   hair: string;

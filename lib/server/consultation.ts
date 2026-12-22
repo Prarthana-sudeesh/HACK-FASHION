@@ -102,7 +102,7 @@ const unavailable = (message: string): ObserveResult => ({ ok: false, code: "UNA
 const WITH_FALLBACK = /^claude-(opus-5|sonnet-5-[56]|fable-5-[12])/;
 
 export async function observeColouring(image: ParsedImage, deviceNote: string): Promise<ObserveResult> {
-  if (!aiConfigured()) return unavailable("AI analysis isn't switched on for this site.");
+  if (!aiConfigured()) return unavailable("AI analysis needs an Anthropic API key on the server (ANTHROPIC_API_KEY). Nothing has been analysed.");
   const model = aiModel();
   const format = zodOutputFormat(ObservationZ);
   try {

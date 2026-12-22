@@ -53,15 +53,12 @@ export const ROOMS: Room[] = [
     id: "colour",
     number: 3,
     name: "The Colour Lab",
-    short: "Colour",
+    short: "Palette",
     blurb: "Find your seasonal palette and see the colour gaps in your closet.",
     print: "polka",
     prop: "lipstick",
     ticker: ["Know your palette.", "Colour is a feeling.", "Mind the gaps.", "Wear what makes you glow."],
-    links: [
-      { href: "/colour", label: "Colour" },
-      { href: "/colour/consultation", label: "Consultation" },
-    ],
+    links: [{ href: "/colour/consultation", label: "Consultation" }],
   },
   {
     id: "trends",
