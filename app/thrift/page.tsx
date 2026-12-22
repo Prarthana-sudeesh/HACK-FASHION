@@ -7,7 +7,7 @@ import { ShopLinks } from "@/components/ShopLinks";
 import { useStore } from "@/components/Store";
 import { SustainabilityPanel } from "@/components/SustainabilityPanel";
 import { TryOnPanel } from "@/components/TryOnPanel";
-import { Notice, OutfitStrip, PageIntro, Section, Spinner, Swatch } from "@/components/ui";
+import { OutfitStrip, PageIntro, Section, Spinner, Swatch, Info } from "@/components/ui";
 import { normaliseHex, paletteFit } from "@/lib/colors";
 import { compatibilityReport } from "@/lib/compatibility";
 import { detectColour } from "@/lib/image";
@@ -76,7 +76,7 @@ function Thrift() {
   return (
     <div>
       <PageIntro title="Conscious finds">
-        Get targeted second-hand searches for any piece, check it fits your closet before you buy, and see what buying pre-loved saves.
+        Find it second-hand. See what you save.
       </PageIntro>
 
       <Section title="What are you looking for?" kicker="Thrift discovery">
@@ -135,7 +135,7 @@ function Thrift() {
             <Swatch hex={submitted.colorHex ?? "#808080"} name={submitted.description} />
           </p>
           <ShopLinks query={submitted} />
-          <Notice>We never scrape these sites or show prices we didn&apos;t fetch from an official API: compare on site.</Notice>
+          <Info>We never scrape these sites or show prices we didn&apos;t fetch from an official API: compare on site.</Info>
         </Section>
 
         <Section title="Thrift compatibility" kicker="Before you buy">
@@ -159,9 +159,7 @@ function Thrift() {
       </div>
 
       <Section title="Found one? See it on you" kicker="Try-on">
-        <p className="muted small">
-          Listing photos belong to the seller, so we don&apos;t fetch them. Save the listing&apos;s product photo (or take one in the shop) and upload it here.
-        </p>
+        <Info>Listing photos belong to the seller, so we don&apos;t fetch them. Save the listing&apos;s product photo (or take one in the shop) and upload it here.</Info>
         {!found ? (
           <ImagePicker label="Upload the item's photo" onPick={(p) => void onFound(p)} />
         ) : (
@@ -194,7 +192,7 @@ function Thrift() {
         ) : (
           <div className="card">
             <h3>Your second-hand total</h3>
-            <p className="muted small">Mark pieces as second-hand when you add them, and your running savings appear here and in Insights.</p>
+            <p className="muted small">Mark pieces as second-hand to track savings.</p>
           </div>
         )}
       </div>

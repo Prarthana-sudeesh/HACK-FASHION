@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { Print } from "@/components/Print";
 import { useStore } from "@/components/Store";
+import { ROOMS, STUDIO_TICKER } from "@/lib/rooms";
 import { Spinner } from "@/components/ui";
 
 const CHAPTERS = [
@@ -20,6 +22,13 @@ const CHAPTERS = [
     cta: "Finish an outfit",
   },
   {
+    href: "/events",
+    image: "/samples/black-slip-dress.png",
+    title: "Dress me for an event",
+    body: "Christmas dinner, a baptism, a wedding: the event stylist works out the dress code, applies the event's rules and builds the outfit from your closet.",
+    cta: "Plan an event outfit",
+  },
+  {
     href: "/closet/buy",
     image: "/samples/shop-burgundy-coat.png",
     title: "Should I buy this?",
@@ -35,7 +44,6 @@ const CHAPTERS = [
   },
 ];
 
-const MARQUEE = ["Style what you own", "Complete the look", "Buy less, better", "Thrift in your size", "See it on you first"];
 
 export default function Home() {
   const { ready, closet, profile, status } = useStore();
@@ -95,7 +103,7 @@ export default function Home() {
 
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
-          {[...MARQUEE, ...MARQUEE].map((m, i) => (
+          {[...STUDIO_TICKER, ...STUDIO_TICKER].map((m, i) => (
             <span key={`${m}-${i}`}>{m}</span>
           ))}
         </div>
@@ -124,6 +132,30 @@ export default function Home() {
         <p>&ldquo;The most sustainable piece is the one you already own. The next best is the one that finishes it.&rdquo;</p>
         <cite>The FitCheck approach</cite>
       </blockquote>
+
+      <section className="rooms-section" aria-labelledby="rooms-title">
+        <div className="section-title">
+          <h2 id="rooms-title">The rooms</h2>
+          <span>Five rooms · one closet</span>
+        </div>
+        <div className="rooms">
+          {ROOMS.map((r) => (
+            <Link key={r.id} href={r.links[0].href} className={`room-card theme-${r.id}`}>
+              <span className="room-card-print">
+                <Print id={r.print} />
+              </span>
+              <span className="room-card-body">
+                <span className="room-card-num">Room {String(r.number).padStart(2, "0")}</span>
+                <h3>{r.name}</h3>
+                <span className="room-card-blurb">{r.blurb}</span>
+                <span className="room-card-go">
+                  {r.links.map((l) => l.label).join(" · ")} <span className="arrow">→</span>
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="grid grid-2">
         <section className="card">

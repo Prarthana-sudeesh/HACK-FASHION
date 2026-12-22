@@ -122,3 +122,15 @@ export function PageIntro({ title, children }: { title: string; children: ReactN
 }
 
 export const money = (n: number | null | undefined, currency = "£") => (n === null || n === undefined ? "–" : `${currency}${n.toFixed(2)}`);
+
+/** Fine print, folded away behind a small "i" so pages stay short. */
+export function Info({ children, label = "Details" }: { children: ReactNode; label?: string }) {
+  return (
+    <details className="info">
+      <summary>
+        <span aria-hidden="true">i</span> {label}
+      </summary>
+      <div className="info-body small muted">{children}</div>
+    </details>
+  );
+}
