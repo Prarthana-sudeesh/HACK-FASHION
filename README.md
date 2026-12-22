@@ -21,6 +21,15 @@ The **Stylist** (daily outfit planner and Occasion Switcher) and **Insights** (u
 
 ---
 
+## Personal colour consultation (`/colour/consultation`)
+
+A guided, 12-season colour consultation in the Colour Lab: consent, portrait, report, virtual draping, palette with HEX codes, jewellery, make-up, outfits, closet matches, second-hand gap searches and a Clothsy try-on in a chosen shade.
+
+- **AI describes, code decides.** `POST /api/ai/consultation` asks Claude only for observations (undertone, value, chroma, contrast, skin depth, hair, eyes, photo suitability). `lib/consultation/classify.ts` picks the nearest of twelve seasons, reports confidence and the runner-up, and declines to name one season when evidence is weak.
+- **No mock results.** Without `ANTHROPIC_API_KEY`, or if the call fails, the user is told and offered a clearly labelled self-assessment instead.
+- **Privacy.** Explicit 18+ and AI-processing consent before the upload control appears (also enforced server-side). The photo is not written to disk or browser storage by this feature; only colour observations are kept on the device, deletable by the user.
+- **Limits.** Palettes and season profiles are editorial styling choices, not validated science.
+
 ## Quick start
 
 ```bash
@@ -50,7 +59,7 @@ Everything you need to enter is a blank line in [`.env.example`](.env.example). 
 ### Checks
 
 ```bash
-npm test            # Vitest: 59 tests
+npm test            # Vitest: 69 tests
 npx tsc --noEmit    # strict TypeScript
 npm run build       # production build
 ```

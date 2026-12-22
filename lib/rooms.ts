@@ -58,7 +58,10 @@ export const ROOMS: Room[] = [
     print: "polka",
     prop: "lipstick",
     ticker: ["Know your palette.", "Colour is a feeling.", "Mind the gaps.", "Wear what makes you glow."],
-    links: [{ href: "/colour", label: "Colour" }],
+    links: [
+      { href: "/colour", label: "Colour" },
+      { href: "/colour/consultation", label: "Consultation" },
+    ],
   },
   {
     id: "trends",
