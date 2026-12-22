@@ -61,7 +61,14 @@ export default function ColourPage() {
         Find your palette and your colour gaps.
       </PageIntro>
 
-      <Section title="Your palette" kicker="Personal colour analysis">
+      <Section title="Personal colour consultation" kicker="12 seasons · draping · try-on">
+        <p>Your undertone, season, palette, jewellery, make-up and outfits, in one guided report.</p>
+        <Link href="/colour/consultation" className="btn btn-primary">
+          Start your consultation
+        </Link>
+      </Section>
+
+      <Section title="Your palette" kicker="Quick suggestion">
         <div className="grid grid-2">
           <div className="stack">
             <h3>Option A: suggest one from a photo</h3>
