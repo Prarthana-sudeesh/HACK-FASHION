@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useStore } from "@/components/Store";
 import type { Consultation } from "@/lib/consultation/classify";
 import { HAIR_EYEWEAR, type Season, type Shade } from "@/lib/consultation/seasons";
@@ -112,8 +112,24 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
   const gaps = season.best.filter((c) => !closet.some((g) => paletteFit(g.colorHex, { ...palette, colors: [c] }).distance < 20)).slice(0, 4);
   const applied = profile.paletteId === season.family && profile.usePaletteInPlanner;
 
+  // Chapters rise into view as you scroll. They stay visible if this never runs.
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!root.current || !("IntersectionObserver" in window)) return;
+    const chapters = root.current.querySelectorAll<HTMLElement>(".pc-chapter");
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.setAttribute("data-reveal", "in"), seen.unobserve(e.target))),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    chapters.forEach((c) => {
+      c.setAttribute("data-reveal", "wait");
+      seen.observe(c);
+    });
+    return () => seen.disconnect();
+  }, []);
+
   return (
-    <article className="pc-report">
+    <article className="pc-report" ref={root}>
       <header className="pc-cover">
         <Alpaca scarf={season.best[0].hex} size={110} />
         <span className="pc-eyebrow">{result.conclusive ? "Your colour season" : "Two seasons to compare"}</span>

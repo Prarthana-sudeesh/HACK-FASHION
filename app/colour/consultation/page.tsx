@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Alpaca } from "@/components/consultation/Alpaca";
 import { AudioToggle } from "@/components/consultation/AudioToggle";
 import { Report } from "@/components/consultation/Report";
-import { Sparkles } from "@/components/consultation/Sparkles";
+import { Scenery } from "@/components/consultation/Scenery";
+import { SwatchCascade } from "@/components/consultation/SwatchCascade";
 import { ImagePicker } from "@/components/ImagePicker";
 import { ApiError } from "@/lib/api";
+import { chime, startSound } from "@/lib/consultation/ambient";
 import { classify, type Consultation } from "@/lib/consultation/classify";
 import { forgetObservation, loadObservation, requestObservation, saveObservation } from "@/lib/consultation/client";
 import { analysePhoto } from "@/lib/image";
@@ -35,7 +37,6 @@ function Journey({ step }: { step: Step }) {
 
 const READING = ["Checking the light", "Reading your undertone", "Measuring depth and clarity", "Matching one of twelve seasons", "Building your palette"];
 const MIN_SIDE = 480;
-const RIBBON = ["#f3e3a0", "#f08070", "#9fd3a8", "#5cc4c4", "#4a6b8f", "#c8b6e2", "#36454f", "#c8102e", "#6d1a2a", "#c19a6b"];
 
 const LIGHT_WARNING = {
   "too-dark": "This photo looks quite dark. Daylight by a window will be more accurate.",
@@ -64,11 +65,43 @@ export default function ConsultationPage() {
   const [stage, setStage] = useState(0);
   const abort = useRef<AbortController | null>(null);
   const top = useRef<HTMLDivElement>(null);
+  const [turning, setTurning] = useState(false);
+  const turns = useRef<number[]>([]);
+
+  // Change scene behind a cascade of swatch cards. A newer request wins.
+  function go(next: Step) {
+    turns.current.forEach(clearTimeout);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTurning(false);
+      setStep(next);
+      return;
+    }
+    setTurning(true);
+    turns.current = [window.setTimeout(() => setStep(next), 1000), window.setTimeout(() => setTurning(false), 2150)];
+  }
+
+  // Every button press gets a soft chime (silent while sound is off).
+  function onPress(e: React.MouseEvent) {
+    const hit = (e.target as HTMLElement).closest("button, a, input[type=checkbox], .dropzone");
+    if (hit && !hit.hasAttribute("data-quiet") && !(hit as HTMLButtonElement).disabled) chime();
+  }
+
+  async function begin(withSound: boolean) {
+    if (withSound) {
+      await startSound();
+      chime();
+    }
+    go("consent");
+  }
 
   useEffect(() => {
     const o = loadObservation();
     if (o) setSaved(classify(o));
-    return () => abort.current?.abort();
+    const pending = turns;
+    return () => {
+      abort.current?.abort();
+      pending.current.forEach(clearTimeout);
+    };
   }, []);
 
   useEffect(() => {
@@ -98,7 +131,7 @@ export default function ConsultationPage() {
   async function analyse() {
     if (!photo || !consent || !adult) return;
     setError(null);
-    setStep("reading");
+    go("reading");
     abort.current = new AbortController();
     try {
       const { verdict } = await analysePhoto(photo);
@@ -106,11 +139,11 @@ export default function ConsultationPage() {
       if (abort.current.signal.aborted) return;
       saveObservation(observation);
       setResult(classify(observation));
-      setStep("report");
+      go("report");
     } catch (e) {
       if (abort.current.signal.aborted) return;
       setError(e instanceof ApiError ? { message: e.message, code: e.code } : { message: "Something went wrong. Please try again.", code: "ERROR" });
-      setStep("photo");
+      go("photo");
     }
   }
 
@@ -124,7 +157,7 @@ export default function ConsultationPage() {
     setAdult(false);
     setError(null);
     setWarning(null);
-    setStep("welcome");
+    go("welcome");
   }
 
   function withdraw() {
@@ -133,44 +166,43 @@ export default function ConsultationPage() {
     setAdult(false);
     setError(null);
     setWarning(null);
-    setStep("welcome");
+    go("welcome");
   }
 
   return (
-    <div ref={top} className="pc-stage">
+    <div ref={top} className={`pc-stage pc-step-${step}`} onClick={onPress}>
+      <Scenery variant={step === "welcome" ? "cover" : "quiet"} />
+      {turning && <SwatchCascade />}
       <div className="pc-topbar">
-        <span className="pc-brand">Color Analysis</span>
+        <span className="pc-brand">
+          <b>FitCheck</b> Atelier
+        </span>
         <AudioToggle />
       </div>
       {step !== "welcome" && <Journey step={step} />}
       {step === "welcome" && (
         <section className="pc-hero">
-          <Sparkles />
-          <div className="pc-hero-art">
-            <Alpaca size={170} className="pc-float" />
-            <div className="pc-ribbon" aria-hidden="true">
-              <div>
-                {[...RIBBON, ...RIBBON].map((hex, i) => (
-                  <span key={i} style={{ background: hex }} />
-                ))}
-              </div>
-            </div>
+          <div className="pc-title">
+            <span className="pc-eyebrow">AI Color Consultation</span>
+            <h1 className="pc-reveal">
+              <span style={{ animationDelay: "0.15s" }}>Know your colours.</span>
+              <em style={{ animationDelay: "0.6s" }}>Dress like it.</em>
+            </h1>
+            <p className="pc-lead">One daylight portrait. Your season, palette, drapes, jewellery and make-up.</p>
           </div>
-          <span className="pc-eyebrow">AI Color Consultation</span>
-          <h1 className="pc-reveal">
-            <span style={{ animationDelay: "0.1s" }}>Know your colours.</span>
-            <em style={{ animationDelay: "0.45s" }}>Dress like it.</em>
-          </h1>
-          <p className="pc-lead">Upload one daylight portrait. Our AI reads your undertone, depth, clarity and contrast, then builds your season, palette, jewellery and make-up in one report.</p>
-          <div className="pc-actions">
-            <button type="button" className="pc-btn" onClick={() => setStep("consent")}>
+          <div className="pc-begin">
+            <button type="button" className="pc-btn pc-pill" data-quiet onClick={() => void begin(true)}>
               Start with a photo
             </button>
             {saved && (
-              <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { setResult(saved); setStep("report"); }}>
+              <button type="button" className="pc-link" onClick={() => { setResult(saved); go("report"); }}>
                 Open my last report
               </button>
             )}
+            <button type="button" className="pc-link" onClick={() => void begin(false)}>
+              Continue without sound
+            </button>
+            <p className="pc-fine">Sound on for a more immersive visit.</p>
           </div>
         </section>
       )}
@@ -180,9 +212,14 @@ export default function ConsultationPage() {
           <span className="pc-eyebrow">The appointment · privacy</span>
           <h2>Privacy and consent</h2>
           <ul className="pc-terms">
-            <li><strong>AI analysis.</strong> Your photograph is analysed by AI. It is sent through our server to Anthropic, our AI provider, to observe your colouring.</li>
+            <li><strong>AI analysis.</strong> Your photograph is sent through our server to Google Gemini, a third-party AI service, to observe your colouring.</li>
             <li><strong>Voluntary.</strong> Providing a photo is your choice. Nothing is analysed until you press the button below.</li>
-            <li><strong>Not stored by us.</strong> We don&apos;t save or reuse your photo. It stays on this page for the drape preview and is cleared when you leave. Anthropic processes it under its own API data terms.</li>
+            <li><strong>Not stored by us.</strong> We don&apos;t save or reuse your photo. It stays on this page for the drape preview and is cleared when you leave.</li>
+            <li>
+              <strong>Google&apos;s handling.</strong> Google processes it under its{" "}
+              <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini API terms</a>. On Google&apos;s free tier, your photo may be used to improve Google&apos;s products and may be seen by human reviewers.
+              If you aren&apos;t comfortable with that, please don&apos;t upload it.
+            </li>
             <li><strong>What we keep.</strong> Only your colour results, on this device, until you delete them.</li>
             <li><strong>Try-on is separate.</strong> Using try-on later asks for your photo again.</li>
           </ul>
@@ -195,10 +232,10 @@ export default function ConsultationPage() {
             <span>I consent to my photo being processed by AI for this colour analysis.</span>
           </label>
           <div className="pc-actions">
-            <button type="button" className="pc-btn" disabled={!consent || !adult} onClick={() => setStep("photo")}>
+            <button type="button" className="pc-btn" disabled={!consent || !adult} onClick={() => go("photo")}>
               I agree, continue
             </button>
-            <button type="button" className="pc-btn pc-btn-quiet" onClick={() => setStep("welcome")}>
+            <button type="button" className="pc-btn pc-btn-quiet" onClick={() => go("welcome")}>
               Back
             </button>
           </div>
@@ -253,7 +290,7 @@ export default function ConsultationPage() {
           <Alpaca size={96} className="pc-bob" />
           <h2>{READING[stage]}…</h2>
           <div className="pc-loader" aria-hidden="true"><i /></div>
-          <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { abort.current?.abort(); setStep("photo"); }}>
+          <button type="button" className="pc-btn pc-btn-quiet" onClick={() => { abort.current?.abort(); go("photo"); }}>
             Cancel
           </button>
         </section>
