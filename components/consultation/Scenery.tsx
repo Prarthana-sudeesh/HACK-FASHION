@@ -5,6 +5,7 @@
 // Decorative only.
 
 import { useEffect, useRef } from "react";
+import "./scenery.css";
 
 const GOLD = "#b9944f";
 const INK = "#6d5b47";

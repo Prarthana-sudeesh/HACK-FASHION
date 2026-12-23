@@ -1,6 +1,8 @@
 // The page-turn between scenes: gold-edged fabric swatch cards fall into place,
 // hold for a breath, then drift away. Decorative.
 
+import "./scenery.css";
+
 const CLOTHS = ["#e9dcc3", "#dcc7a6", "#eee6d6", "#d9c2b4", "#cfd0bd", "#e6d3b0"];
 
 // A deterministic scatter: a loose 6 x 5 grid with jitter.
@@ -19,9 +21,9 @@ const CARDS = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
-export function SwatchCascade() {
+export function SwatchCascade({ mark = "FitCheck Atelier", print }: { mark?: string; print?: string }) {
   return (
-    <div className="pc-cascade" aria-hidden="true">
+    <div className={print ? `pc-cascade pc-cascade-${print}` : "pc-cascade"} aria-hidden="true">
       {CARDS.map((c, i) => (
         <span
           key={i}
@@ -47,7 +49,7 @@ export function SwatchCascade() {
           </svg>
         </span>
       ))}
-      <span className="pc-cascade-mark">FitCheck Atelier</span>
+      <span className="pc-cascade-mark">{mark}</span>
     </div>
   );
 }
