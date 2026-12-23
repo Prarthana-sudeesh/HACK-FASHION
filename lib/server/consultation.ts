@@ -146,6 +146,7 @@ export async function observeColouring(image: ParsedImage, deviceNote: string): 
     ],
     responseSchema: RESPONSE_SCHEMA,
     parse: (raw) => ObservationZ.parse(raw),
+    fast: true,
   });
   if (!r.ok) {
     console.warn(`[consultation] Gemini ${r.reason}: ${r.detail}`);

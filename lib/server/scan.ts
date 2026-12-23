@@ -91,6 +91,7 @@ export async function scanPhoto(image: ParsedImage): Promise<ScanResult> {
     responseSchema: SCHEMA,
     parse: normaliseScan,
     maxOutputTokens: 3000,
+    fast: true,
   });
   if (!r.ok) return { ok: false, reason: r.reason, detail: r.detail };
   return { ok: true, items: r.data, model: r.model };
