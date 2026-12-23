@@ -643,7 +643,7 @@ body:has(.story) .ticker, body:has(.story) .site-footer, body:has(.story) .float
 body:has(.story) main.container { max-width: none; padding: 0; min-height: 0; }
 .story {
   --st-ink: #3a322e; --st-gold: #c39a45; --st-wash-1: #e3d6c3; --st-wash-2: #efe5d6; --st-blush: #f3d9c2; --st-camel: #cfae84;
-  position: relative; overflow: hidden; height: calc(100svh - 109px); min-height: 560px; background: #f4efe7; color: var(--st-ink); isolation: isolate;
+  position: relative; overflow: hidden; height: calc(100svh - 135px); min-height: 560px; background: #f4efe7; color: var(--st-ink); isolation: isolate;
 }
 html[data-theme="dark"] .story { --st-ink: #efe6da; --st-gold: #d9b260; --st-wash-1: #2c2622; --st-wash-2: #231e1b; --st-blush: #4a3729; --st-camel: #8a6a45; background: #14110f; }
 .story-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
