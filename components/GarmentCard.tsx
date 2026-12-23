@@ -8,7 +8,9 @@ export function GarmentCard({ g, onClick, pressed, extra }: { g: Garment; onClic
   const body = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={g.image} alt="" loading="lazy" />
+      <span className="garment-media">
+        <img src={g.image} alt="" loading="lazy" />
+      </span>
       <span className="garment-name">{g.name}</span>
       <span className="garment-meta">
         <Swatch hex={g.colorHex} size={12} name={g.colorName} />

@@ -1,7 +1,8 @@
 // Deterministic stand-ins for the AI features, used when ANTHROPIC_API_KEY is
 // not set (or the AI call fails), so every module still demos. Pure functions.
 
-import { colourFamily, hexToHsl, nameColour, normaliseHex } from "./colors";
+import { colourDistance, colourFamily, hexToHsl, nameColour, normaliseHex } from "./colors";
+import type { CompletionResult } from "./sourcing";
 import type { Aesthetic, Category, GarmentTags, InspirationBreakdown, InspirationPiece, Occasion, Pattern, Trend, Warmth } from "./types";
 
 const KEYWORDS: [RegExp, Category][] = [
@@ -180,6 +181,192 @@ export function mockTrendExplanation(trend: Trend, ownedNames: string[]): TrendE
       trend.longevity === "microtrend"
         ? "Editorial estimate: likely a microtrend. Try it with what you own or second-hand before buying new."
         : "Editorial estimate: likely to last, so a considered purchase can earn its place.",
+    source: "mock",
+  };
+}
+
+// ---------- Complete the look ----------
+
+type AddSlot = "outerwear" | "shoes" | "accessory" | "accessory2" | "top" | "bottom" | "dress";
+
+const ADDITION_WORDS: Record<Aesthetic, Record<AddSlot, [string, string]>> = {
+  minimalist: {
+    outerwear: ["longline wool coat", "long, clean-lined"],
+    shoes: ["leather slip-on loafers", "sleek"],
+    accessory: ["structured leather tote", "boxy"],
+    accessory2: ["thin leather belt", "slim"],
+    top: ["fine-knit crew neck jumper", "relaxed"],
+    bottom: ["wide-leg tailored trousers", "high-waisted, wide"],
+    dress: ["column slip dress", "straight, midi"],
+  },
+  classic: {
+    outerwear: ["single-breasted trench coat", "belted, knee-length"],
+    shoes: ["leather penny loafers", "classic"],
+    accessory: ["leather top-handle bag", "structured"],
+    accessory2: ["silk square scarf", "knotted at the neck"],
+    top: ["crisp poplin shirt", "regular"],
+    bottom: ["straight-leg trousers", "mid-rise, straight"],
+    dress: ["wrap midi dress", "fitted waist"],
+  },
+  "old-money": {
+    outerwear: ["double-breasted wool blazer", "tailored"],
+    shoes: ["suede horsebit loafers", "low-profile"],
+    accessory: ["leather shoulder bag", "compact, structured"],
+    accessory2: ["cashmere scarf", "draped"],
+    top: ["cable-knit cashmere jumper", "relaxed"],
+    bottom: ["pleated wool trousers", "high-waisted, pleated"],
+    dress: ["knitted polo dress", "midi, fitted"],
+  },
+  streetwear: {
+    outerwear: ["nylon bomber jacket", "boxy, cropped"],
+    shoes: ["chunky leather trainers", "chunky sole"],
+    accessory: ["nylon crossbody bag", "compact"],
+    accessory2: ["fitted baseball cap", "curved brim"],
+    top: ["heavyweight graphic hoodie", "oversized"],
+    bottom: ["cargo trousers", "baggy, cuffed"],
+    dress: ["oversized t-shirt dress", "loose"],
+  },
+  y2k: {
+    outerwear: ["cropped faux-fur jacket", "cropped"],
+    shoes: ["platform trainers", "platform sole"],
+    accessory: ["mini shoulder bag", "baguette"],
+    accessory2: ["tinted oval sunglasses", "small"],
+    top: ["ruched mesh top", "fitted, cropped"],
+    bottom: ["low-rise flared jeans", "low-rise, flared"],
+    dress: ["satin slip mini dress", "bias-cut"],
+  },
+  boho: {
+    outerwear: ["suede fringe jacket", "relaxed"],
+    shoes: ["suede knee boots", "slouchy"],
+    accessory: ["woven straw bag", "slouchy"],
+    accessory2: ["layered pendant necklace", "layered"],
+    top: ["embroidered peasant blouse", "loose"],
+    bottom: ["tiered maxi skirt", "flowing"],
+    dress: ["floral maxi dress", "flowing, tiered"],
+  },
+  sporty: {
+    outerwear: ["zip-up track jacket", "regular"],
+    shoes: ["retro running trainers", "low-profile"],
+    accessory: ["nylon belt bag", "compact"],
+    accessory2: ["ribbed sports socks", "crew length"],
+    top: ["cotton quarter-zip sweatshirt", "relaxed"],
+    bottom: ["wide-leg track trousers", "straight, relaxed"],
+    dress: ["polo tennis dress", "pleated, short"],
+  },
+  romantic: {
+    outerwear: ["cropped boucle jacket", "cropped"],
+    shoes: ["satin ballet flats", "delicate"],
+    accessory: ["pearl-handle mini bag", "small"],
+    accessory2: ["satin hair bow", "soft"],
+    top: ["lace-trim cami top", "fitted"],
+    bottom: ["satin midi skirt", "bias-cut"],
+    dress: ["puff-sleeve midi dress", "fitted bodice"],
+  },
+  edgy: {
+    outerwear: ["leather biker jacket", "cropped, fitted"],
+    shoes: ["lug-sole chelsea boots", "chunky"],
+    accessory: ["studded leather shoulder bag", "compact"],
+    accessory2: ["silver chain necklace", "chunky"],
+    top: ["distressed band t-shirt", "boxy"],
+    bottom: ["coated skinny jeans", "slim"],
+    dress: ["leather slip dress", "fitted"],
+  },
+  preppy: {
+    outerwear: ["navy wool blazer", "tailored"],
+    shoes: ["leather boat shoes", "classic"],
+    accessory: ["canvas tote bag", "structured"],
+    accessory2: ["striped knitted tie scarf", "slim"],
+    top: ["cable-knit sweater vest", "regular"],
+    bottom: ["pleated mini skirt", "a-line"],
+    dress: ["collared shirt dress", "belted"],
+  },
+  western: {
+    outerwear: ["suede shacket", "boxy"],
+    shoes: ["leather cowboy boots", "pointed toe"],
+    accessory: ["tooled leather crossbody bag", "small"],
+    accessory2: ["western buckle belt", "wide"],
+    top: ["pearl-snap denim shirt", "regular"],
+    bottom: ["bootcut jeans", "mid-rise, bootcut"],
+    dress: ["prairie midi dress", "tiered"],
+  },
+  gorpcore: {
+    outerwear: ["technical shell jacket", "relaxed"],
+    shoes: ["trail running trainers", "chunky sole"],
+    accessory: ["ripstop sling bag", "compact"],
+    accessory2: ["fleece beanie", "fitted"],
+    top: ["half-zip fleece", "relaxed"],
+    bottom: ["convertible hiking trousers", "relaxed, tapered"],
+    dress: ["technical fleece dress", "relaxed"],
+  },
+};
+
+const SLOT_CATEGORY: Record<AddSlot, Category> = {
+  outerwear: "outerwear",
+  shoes: "shoes",
+  accessory: "accessory",
+  accessory2: "accessory",
+  top: "top",
+  bottom: "bottom",
+  dress: "dress",
+};
+
+/** Deterministic "complete the look": fill the gaps, then add accents in a colour that suits the outfit. */
+export function mockCompleteLook(
+  outfit: { category: Category; colorHex: string; styles: Aesthetic[] }[],
+  aesthetics: Aesthetic[],
+  paletteColours: string[] = [],
+): CompletionResult {
+  const counts = new Map<Aesthetic, number>();
+  for (const g of outfit) for (const s of g.styles) counts.set(s, (counts.get(s) ?? 0) + 1);
+  const fromOutfit = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const lead: Aesthetic = aesthetics[0] ?? fromOutfit ?? "classic";
+  const words = ADDITION_WORDS[lead];
+  const have = new Set(outfit.map((g) => g.category));
+
+  const slots: AddSlot[] = [];
+  if (!have.has("dress") && !have.has("top")) slots.push("top");
+  if (!have.has("dress") && !have.has("bottom")) slots.push("bottom");
+  for (const s of ["outerwear", "shoes", "accessory"] as const) if (!have.has(s)) slots.push(s);
+  slots.push("accessory2");
+  // A complete outfit still gets three ideas: a statement layer or shoe in the lead aesthetic.
+  for (const s of ["outerwear", "shoes", "accessory"] as const) if (slots.length < 3 && !slots.includes(s)) slots.unshift(s);
+  const picked = slots.slice(0, 4);
+
+  const hexes = outfit.map((g) => normaliseHex(g.colorHex));
+  const allNeutral = hexes.every((h) => colourFamily(h) === "neutral" || colourFamily(h) === "brown");
+  const paletteAccent = paletteColours.map(normaliseHex).find((h) => colourFamily(h) !== "neutral");
+  const ruleColours = AESTHETIC_RULES[lead].colours;
+  const accent = paletteAccent ?? ruleColours.find((h) => colourFamily(h) !== "neutral") ?? "#6d1a2a";
+  const anchor = paletteColours.map(normaliseHex).find((h) => colourFamily(h) === "neutral" || colourFamily(h) === "brown") ?? ruleColours[0];
+  const leather = "#6b4423";
+
+  const additions = picked.map((slot, i) => {
+    const [noun, silhouette] = words[slot];
+    // One accent piece (the first if the outfit is all neutrals), the rest anchor it.
+    const hex = allNeutral && i === 0 ? accent : slot === "shoes" || slot === "accessory" ? (i % 2 ? leather : anchor) : i === 1 ? accent : anchor;
+    const colourName = nameColour(hex);
+    const why =
+      allNeutral && i === 0
+        ? `A ${colourName} ${noun} gives an all-neutral outfit one point of colour without changing its mood.`
+        : slot === "shoes" || slot === "accessory" || slot === "accessory2"
+          ? hexes.some((h) => colourDistance(h, hex) < 15)
+            ? `A ${noun} finishes the outfit and repeats a colour already in it, so it looks deliberate.`
+            : `A ${colourName} ${noun} finishes the outfit with a ${lead.replace("-", " ")} detail it doesn't have yet.`
+          : `A ${noun} adds a layer with the ${lead.replace("-", " ")} shape this outfit is close to.`;
+    return {
+      category: SLOT_CATEGORY[slot],
+      description: `${colourName} ${noun}`,
+      colorHex: hex,
+      colorName: colourName,
+      pattern: "solid" as Pattern,
+      silhouette,
+      styles: [lead],
+      why,
+    };
+  });
+  return {
+    direction: `Mock suggestions (no AI key set): pushes the outfit towards ${lead.replace("-", " ")}, with ${picked.length} pieces chosen to fill missing roles first. Add ANTHROPIC_API_KEY for styled AI picks.`,
+    additions,
     source: "mock",
   };
 }
