@@ -1,0 +1,45 @@
+/* Storybook landscape and swatch-card page turn, shared by the home story
+   and the colour consultation. */
+.pc-scenery, .pc-cascade { --pc-gold: #b9944f; --pc-ink: #423a33; }
+/* Scenery */
+.pc-scenery { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; --mx: 0; --my: 0; }
+.pc-layer { position: absolute; left: -3%; bottom: -12px; width: 106%; height: 100%; transform: translate3d(calc(var(--mx) * var(--depth) * -1px), calc(var(--my) * var(--depth) * -0.4px), 0); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); animation: pc-fade 2.2s ease both; }
+.pc-scenery-cover { inset: 0; }
+.pc-narrow { display: none; }
+.pc-scenery-quiet { position: fixed; top: 0; z-index: 0; opacity: 0.55; }
+.pc-glint { animation: pc-glint 5s ease-in-out infinite; }
+.pc-lamp { animation: pc-lamp 3.4s ease-in-out infinite; filter: drop-shadow(0 0 7px #f3cf74); }
+.pc-balloon { animation: pc-float 9s ease-in-out infinite; }
+.pc-caravan { animation: pc-caravan 60s -26s linear infinite; }
+.pc-walk { animation: pc-walk 1.4s ease-in-out infinite; }
+@keyframes pc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pc-glint { 0%, 100% { opacity: 0.45; transform: scale(0.82) rotate(0); } 50% { opacity: 1; transform: scale(1.06) rotate(14deg); } }
+@keyframes pc-lamp { 50% { opacity: 0.35; } }
+@keyframes pc-walk { 50% { transform: translateY(-4px); } }
+@keyframes pc-caravan { from { transform: translateX(-640px); } to { transform: translateX(1650px); } }
+
+/* Page turn: swatch cards */
+.pc-cascade { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: auto; }
+.pc-card-fall { position: absolute; width: 24vw; min-width: 150px; aspect-ratio: 4 / 5; border-radius: 8px; box-shadow: 0 14px 30px -12px rgba(66, 58, 51, 0.45); animation: pc-card 2.15s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+.pc-card-fall svg { width: 100%; height: 100%; display: block; }
+.pc-cascade-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--pc-display, var(--font-caslon, Georgia), serif); font-size: clamp(1.1rem, 3vw, 2rem); letter-spacing: 0.3em; text-transform: uppercase; white-space: nowrap; color: var(--pc-ink); background: rgba(253, 251, 246, 0.95); padding: 14px 28px; border: 1px solid var(--pc-gold); animation: pc-mark 2.15s ease both; }
+@keyframes pc-card { 0% { transform: translate(var(--fx), var(--fy)) rotate(calc(var(--tilt) * 3)); opacity: 0; } 32%, 58% { transform: rotate(var(--tilt)); opacity: 1; } 86%, 100% { transform: translate(var(--fx), var(--fy)) rotate(calc(var(--tilt) * -2)); opacity: 0; } }
+@keyframes pc-mark { 0%, 22% { opacity: 0; } 38%, 60% { opacity: 1; } 75%, 100% { opacity: 0; } }
+
+@keyframes pc-float { 50% { transform: translateY(-10px); } }
+
+@media (max-width: 720px) {
+  .pc-narrow { display: inline; }
+  .pc-scenery-cover { top: 40%; }
+  .pc-card-fall { width: 38vw; }
+}
+@media (prefers-reduced-motion: reduce) { .pc-cascade { display: none; } .pc-caravan { transform: translateX(520px); } .pc-scenery * { animation: none !important; } }
+html[data-motion="off"] .pc-scenery *, html[data-motion="off"] .pc-cascade { animation: none !important; }
+html[data-motion="off"] .pc-cascade { display: none; }
+@media print { .pc-scenery, .pc-cascade { display: none !important; } }
+
+/* Print swatches: on the home story, some cards wear the print you picked. */
+.pc-cascade-leopard .pc-card-fall:nth-child(3n) { background: radial-gradient(ellipse 7px 5px, #2b1a0e 70%, transparent 72%) 0 0 / 26px 22px, #e4bf86 !important; }
+.pc-cascade-polka .pc-card-fall:nth-child(3n) { background: radial-gradient(circle, #2b2523 30%, transparent 32%) 0 0 / 18px 18px, #f3e9dc !important; }
+.pc-cascade-tartan .pc-card-fall:nth-child(3n) { background: linear-gradient(90deg, transparent 40%, rgba(31, 59, 45, 0.7) 40% 60%, transparent 60%) 0 0 / 28px 28px, linear-gradient(transparent 40%, rgba(31, 59, 45, 0.7) 40% 60%, transparent 60%) 0 0 / 28px 28px, #8f1f2b !important; }
+.pc-cascade-breton .pc-card-fall:nth-child(3n) { background: linear-gradient(#1d2f57 40%, #f7f3ea 40%) 0 0 / 100% 14px !important; }
