@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ROOMS, roomForPath } from "@/lib/rooms";
 import { newAlerts, rankTrends, curatedTrends } from "@/lib/trends";
 import { LookPanel } from "./LookPanel";
+import { SignInButton } from "./SignIn";
 import { useStore } from "./Store";
 
 export function Nav() {
@@ -70,6 +71,7 @@ export function Nav() {
             )}
           </div>
           <LookPanel />
+          <SignInButton />
         </div>
       </div>
       <nav id="main-nav" className={`nav ${open ? "nav-open" : ""}`} aria-label="Main">
