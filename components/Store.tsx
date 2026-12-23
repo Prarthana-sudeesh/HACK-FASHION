@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { sampleCloset } from "@/data/sampleCloset";
+import { bumpImpact } from "@/lib/impact";
+import { isForgotten } from "@/lib/wardrobe";
 import { paletteById } from "@/data/palettes";
 import { api, type Status } from "@/lib/api";
 import { type AppState, type CachedStep, type SavedInspiration, clearAll, loadState, write } from "@/lib/db";
@@ -90,6 +92,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateGarment: (g) => update("closet", (c) => c.map((x) => (x.id === g.id ? g : x))),
       removeGarment: (id) => update("closet", (c) => c.filter((x) => x.id !== id)),
       logWear: (ids) => {
+        const revived = state.closet.filter((g) => ids.includes(g.id) && isForgotten(g, new Date())).length;
+        if (revived) bumpImpact({ rewears: revived });
         const now = new Date().toISOString();
         return update("closet", (c) => c.map((x) => (ids.includes(x.id) ? { ...x, wears: x.wears + 1, lastWorn: now } : x)));
       },

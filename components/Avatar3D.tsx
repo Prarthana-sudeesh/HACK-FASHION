@@ -137,3 +137,10 @@ export async function avatarBoothShots(garments: Garment[], look: { skin: number
   const { renderAngles } = await import("@/lib/avatar3d");
   return renderAngles(garments, { skin: SKIN[look.skin], hair: HAIR_COLOURS[look.hair], style: look.style }, "#e9e7e1", [0, 35, 90, 180]);
 }
+
+/** A full-size front render of the 3D model, used as the demo try-on photo. It's a CC0 3D body, not a real person. */
+export async function demoModelPhoto(garments: Garment[], look: { skin: number; hair: number; style: "bob" | "long" | "bun" }): Promise<string> {
+  const { renderAngles } = await import("@/lib/avatar3d");
+  const [front] = await renderAngles(garments, { skin: SKIN[look.skin], hair: HAIR_COLOURS[look.hair], style: look.style }, "#ecebe7", [0], 768, 960);
+  return front;
+}

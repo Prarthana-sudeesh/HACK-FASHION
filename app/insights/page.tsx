@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStore } from "@/components/Store";
 import { SustainabilityPanel } from "@/components/SustainabilityPanel";
+import { ImpactStrip } from "@/components/ImpactStrip";
 import { EmptyState, OutfitStrip, PageIntro, ScoreBar, Section, Spinner, money } from "@/components/ui";
 import { costPerWear, versatility } from "@/lib/compatibility";
 import { daysSinceWorn, enumerateOutfits, scoreOutfit } from "@/lib/stylist";
@@ -52,6 +53,7 @@ export default function InsightsPage() {
   return (
     <div>
       <PageIntro title="Insights">What you wear, what you forget, what it costs.</PageIntro>
+      <ImpactStrip />
 
       <div className="grid grid-2">
         <Section title="Utilisation" kicker="Last 30 days">

@@ -770,3 +770,60 @@ body:has(.story) .site-header .modes { visibility: hidden; }
   .nav-group { gap: 10px; flex: none; }
   .nav a { font-size: 1.55rem; }
 }
+
+/* ---------- Story: final try-on ---------- */
+.story-step-5 { height: auto; min-height: calc(100svh - 135px); }
+.story-final { position: relative; inset: auto; grid-template-columns: minmax(260px, 1fr) minmax(320px, 560px); align-items: start; padding: 6vh 6vw 8vh; }
+.story-final-text { position: sticky; top: 160px; }
+.story-final-tryon { background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); padding: 18px; backdrop-filter: blur(6px); }
+.story-final .impact { margin-top: 22px; }
+.story-demo { font-style: italic; }
+.story-demo:disabled { opacity: .5; cursor: progress; }
+
+/* ---------- Impact strip ---------- */
+.impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 24px; }
+.impact-item { background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.impact-item strong { font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1; }
+.impact-item span { font-size: .78rem; color: var(--muted); }
+.impact-note { grid-column: 1 / -1; background: var(--surface); margin: 0; padding: 8px 16px; font-size: .85rem; color: var(--muted); }
+.impact-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
+.impact-compact .impact-item strong { font-size: 1.5rem; }
+@media (max-width: 640px) { .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Forgotten nudges ---------- */
+.nudge-list { display: grid; gap: 14px; }
+.nudge { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+.nudge-ways { display: flex; flex-wrap: wrap; gap: 10px; }
+.nudge-way { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); padding: 8px; cursor: pointer; color: inherit; font: inherit; }
+.nudge-way:hover, .nudge-way.on { border-color: var(--ink); }
+.nudge-chosen { margin-top: 16px; display: grid; gap: 12px; }
+
+/* ---------- Plan my week ---------- */
+.plan-tools { margin: 0 0 18px; align-items: center; }
+.week { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.week-day { background: var(--surface); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.week-day.on { border-color: var(--ink); }
+.week-head { display: flex; align-items: center; gap: 8px; }
+.week-head strong { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; margin-right: auto; }
+.week-head select { max-width: 104px; }
+.week-temp { display: inline-flex; align-items: center; gap: 2px; font-size: .85rem; }
+.week-temp input { width: 52px; }
+.week-notes { margin: 0; padding-left: 1em; font-size: .78rem; color: var(--muted); }
+
+/* ---------- Capsule ---------- */
+.capsule-count { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0 0 12px; }
+.capsule-count strong { font-weight: 400; font-size: 1.4em; }
+.capsule-grid { list-style: none; padding: 0; margin: 18px 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.capsule-piece { width: 100%; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); padding: 6px; cursor: pointer; color: inherit; font: inherit; font-size: .75rem; text-align: left; opacity: .55; transition: opacity .2s, border-color .2s; }
+.capsule-piece img { aspect-ratio: 1; object-fit: contain; background: var(--surface-2); }
+.capsule-piece.on { opacity: 1; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.capsule-h { margin-top: 8px; }
+.capsule-outfits { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.capsule-outfit { width: 100%; background: var(--surface); border: 1px solid var(--line); padding: 8px; cursor: pointer; }
+.capsule-outfit.on, .capsule-outfit:hover { border-color: var(--ink); }
+
+/* ---------- Should I buy this: outfits unlocked ---------- */
+.unlock { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.unlock strong { font-family: var(--serif); font-size: 4rem; font-weight: 400; line-height: 1; }
+.unlock span { font-size: 1rem; }
+.story-title small { display: block; font-size: .26em; letter-spacing: .02em; margin: 0 0 .3em; vertical-align: baseline; font-style: italic; }

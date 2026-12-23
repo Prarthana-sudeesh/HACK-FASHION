@@ -6,6 +6,7 @@ import { GarmentCard } from "@/components/GarmentCard";
 import { ImagePicker, type PickedImage } from "@/components/ImagePicker";
 import { useStore } from "@/components/Store";
 import { TagEditor } from "@/components/TagEditor";
+import { ForgottenNudges } from "@/components/ForgottenNudges";
 import { EmptyState, ErrorNote, Notice, PageIntro, ScoreBar, Section, SourceTag, Spinner, Swatch, money } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
 import { closetColourCompatibility, paletteFit } from "@/lib/colors";
@@ -77,6 +78,7 @@ export default function ClosetPage() {
       <PageIntro title="My wardrobe">
         Add a photo. We tag it for you.
       </PageIntro>
+      <ForgottenNudges />
       <div className="row" style={{ marginBottom: 16 }}>
         <Link href="/closet/buy" className="btn btn-primary">
           Should I buy this? →

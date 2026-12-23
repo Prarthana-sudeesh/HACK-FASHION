@@ -1,5 +1,6 @@
 "use client";
 
+import { bumpImpact } from "@/lib/impact";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SAMPLE_PRODUCTS, SAMPLE_PRODUCT_TAGS } from "@/data/sampleCloset";
@@ -127,13 +128,14 @@ export default function BuyPage() {
 
       {cand && report && candidate && (
         <>
-          <Section title="2. How it fits your wardrobe" kicker="Compatibility">
+          <Section title="2. What it unlocks" kicker="With your closet">
             <div className="grid grid-2">
               <div className="stack">
-                <p className="bigscore" aria-label={`Compatibility score ${report.score} out of 100`}>
-                  {report.score}
-                  <span className="muted small"> /100</span>
+                <p className="unlock" aria-label={`Unlocks ${report.outfitsUnlocked} new outfits with your closet`}>
+                  <strong>{report.outfitsUnlocked}</strong>
+                  <span>new outfit{report.outfitsUnlocked === 1 ? "" : "s"} with what you own</span>
                 </p>
+                <p className="small muted">Compatibility {report.score}/100</p>
                 <p>
                   <strong style={{ textTransform: "capitalize" }}>{report.verdict}.</strong>
                 </p>
@@ -231,8 +233,15 @@ export default function BuyPage() {
               >
                 Find it second-hand instead
               </Link>
-              <button className="btn btn-ghost" type="button" onClick={() => setCand(null)}>
-                Skip it
+              <button
+                className="btn btn-ghost"
+                type="button"
+                onClick={() => {
+                  bumpImpact({ skippedCount: 1, skippedSpend: price > 0 ? price : 0 });
+                  setCand(null);
+                }}
+              >
+                Skip it{price > 0 ? ` and keep ${profile.currency}${price}` : ""}
               </button>
             </div>
           </Section>
