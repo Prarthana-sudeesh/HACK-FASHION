@@ -47,6 +47,7 @@ export const ROOMS: Room[] = [
       { href: "/stylist", label: "Stylist" },
       { href: "/events", label: "Event stylist" },
       { href: "/inspire", label: "Pinterest to Reality" },
+      { href: "/complete", label: "Complete the look" },
       { href: "/closet/buy", label: "Should I buy this?" },
     ],
   },
@@ -96,4 +97,4 @@ export function roomForPath(path: string): Room | null {
   return best?.room ?? null;
 }
 
-export const STUDIO_TICKER = ["Your closet, tried on.", "Style what you own.", "Buy less, better.", "See it on you first.", "Five rooms. One closet."];
+export const STUDIO_TICKER = ["Your closet, tried on.", "Style what you own.", "Buy less, better.", "See it on you first.", "Complete the look.", "Five rooms. One closet."];

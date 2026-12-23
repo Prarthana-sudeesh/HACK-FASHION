@@ -5,7 +5,7 @@
 **An AI stylist and smart closet built on the Clothsy AI virtual try-on API.**
 HackTheFashion Global'26 · Styling & Wardrobe track.
 
-One closet powers five modules. Each one ends with "see it on me", a layered Clothsy try-on on the user's own photo:
+One closet powers six modules. Five of them end with "see it on me", a layered Clothsy try-on on the user's own photo:
 
 | Module | What it does | Try-on moment |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ One closet powers five modules. Each one ends with "see it on me", a layered Clo
 | **Pinterest to Reality** | Outfit breakdown, recreate from your closet with match scores, shopping list, Aesthetic Translator, Make It Mine | Try the recreated outfit |
 | **Colour Intelligence** | Palette suggestion from a photo (with lighting check) or manual pick, closet colour map and gaps, compatibility, alternatives, palette visualiser, palette-aware planner | Planner and recreations use your palette |
 | **Trend Radar** | 26 curated trends with stage and longevity (editorial estimates), personalised ranking, in-app alerts | Wear a trend with pieces you own |
+| **Complete the Look** | AI suggests 3–4 pieces that would finish an outfit you own; each is sourced in your saved sizes and fit preference, second-hand (Depop, Vinted) or new (ASOS, Aelfric Eden) | None: a suggestion has no garment photo to try on until you upload one in Conscious Finds |
 | **Conscious Finds** | Second-hand search links (eBay, Vinted, Depop, Oxfam, Etsy vintage), thrift compatibility, sustainability estimate with full working | Try the thrifted find on |
 
 The **Event Stylist** (`/events`) dresses you for a specific life event: about 55 events in 8 categories (Christmas dinner, New Year's Eve, a baptism, weddings, funerals, job interviews, galas, festivals and more), with venue and time of day. It reads the dress code from the invite, or infers one, and explains why. It applies event rules (no white at weddings, modest cover at religious venues, muted plain colours at funerals, flats on grass and sand) and builds outfits from your closet. If nothing fits, it says sorry and lists exactly the missing pieces, each with new and second-hand search links. Events can be saved with a date, so you can plan ahead (`lib/events.ts`, tested in `tests/events.test.ts`).
@@ -62,7 +63,7 @@ Everything you need to enter is a blank line in [`.env.example`](.env.example). 
 ### Checks
 
 ```bash
-npm test            # Vitest: 69 tests
+npm test            # Vitest: 93 tests
 npx tsc --noEmit    # strict TypeScript
 npm run build       # production build
 ```

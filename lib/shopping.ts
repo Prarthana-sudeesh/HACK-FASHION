@@ -80,6 +80,7 @@ export const THRIFT_SITES: { site: string; build: (q: string) => string }[] = [
 export const BUDGET_SITES: { site: string; build: (q: string) => string }[] = [
   { site: "Google Shopping", build: (q) => `https://www.google.com/search?tbm=shop&q=${enc(q)}` },
   { site: "ASOS", build: (q) => `https://www.asos.com/search/?q=${enc(q)}` },
+  { site: "Aelfric Eden", build: (q) => `https://www.aelfriceden.com/search?q=${enc(q)}` },
   { site: "Uniqlo", build: (q) => `https://www.uniqlo.com/uk/en/search?q=${enc(q)}` },
 ];
 

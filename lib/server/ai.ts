@@ -12,12 +12,14 @@ import {
   type TrendExplanation,
   mockBreakdown,
   mockColourAnalysis,
+  mockCompleteLook,
   mockTags,
   mockTranslate,
   mockTrendExplanation,
 } from "@/lib/mocks";
+import type { Addition, CompletionResult } from "@/lib/sourcing";
 import { AESTHETICS, CATEGORIES, OCCASIONS, PATTERNS } from "@/lib/types";
-import type { Aesthetic, GarmentTags, InspirationBreakdown, InspirationPiece, Trend, Warmth } from "@/lib/types";
+import type { Aesthetic, FitProfile, Garment, GarmentTags, InspirationBreakdown, InspirationPiece, Trend, Warmth } from "@/lib/types";
 import type { ParsedImage } from "./guard";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
@@ -142,6 +144,15 @@ const TrendZ = z.object({
   caution: z.string().describe("One sentence on longevity, framed as an editorial estimate"),
 });
 
+const AdditionZ = PieceZ.extend({
+  why: z.string().describe("One sentence on why this piece lifts the outfit (colour, proportion or texture)"),
+});
+
+const CompleteZ = z.object({
+  direction: z.string().describe("One or two sentences on the direction the additions take the outfit"),
+  additions: z.array(AdditionZ).describe("3 to 4 pieces to add, each a different role; never repeat a piece the outfit already has"),
+});
+
 // ---------- Normalisers ----------
 
 const clampWarmth = (n: number): Warmth => Math.min(5, Math.max(1, Math.round(n))) as Warmth;
@@ -249,5 +260,27 @@ export async function explainTrend(trend: Trend, ownedNames: string[]): Promise<
   return { source: "ai", result: { ...r.data, howToWear: r.data.howToWear.slice(0, 4), source: "ai" } };
 }
 
+export type OutfitPiece = Pick<Garment, "category" | "name" | "colorHex" | "pattern" | "styles">;
+
+export async function completeLook(outfit: OutfitPiece[], aesthetics: Aesthetic[], paletteColours: string[], fit: FitProfile): Promise<AiResult<CompletionResult>> {
+  const r = await structured({
+    schema: CompleteZ,
+    system:
+      "You are styling an outfit the user already owns. Suggest 3 to 4 pieces to ADD that make it more aesthetically complete: fill missing roles (outerwear, shoes, bag, jewellery, belt), add one point of interest (colour, texture or proportion), and keep everything wearable together. " +
+      "Descriptions must work as shopping search phrases on second-hand and high-street sites (e.g. 'black leather biker jacket'), 2 to 6 words, no brand names. Respect the user's fit preference in each silhouette.",
+    text: JSON.stringify({
+      outfit: outfit.map((g) => ({ category: g.category, name: g.name, colour: nameColour(g.colorHex), pattern: g.pattern, styles: g.styles })),
+      userStyles: aesthetics,
+      userPalette: paletteColours.map((h) => nameColour(h)),
+      fitPreference: fit.fit,
+      department: fit.department,
+    }),
+    effort: "medium",
+  });
+  if ("failed" in r) return { result: mockCompleteLook(outfit, aesthetics, paletteColours), source: "mock", fallback: fallbackNote(r.failed) };
+  const additions: Addition[] = r.data.additions.slice(0, 4).map((a) => ({ ...normPiece(a), why: a.why.slice(0, 240) }));
+  return { source: "ai", result: { direction: r.data.direction, additions, source: "ai" } };
+}
+
 /** Exposed for tests: every schema must convert to a structured-output format. */
-export const SCHEMAS = { TagsZ, BreakdownZ, ColourZ, TranslationZ, TrendZ };
+export const SCHEMAS = { TagsZ, BreakdownZ, ColourZ, TranslationZ, TrendZ, CompleteZ };
