@@ -1,30 +1,60 @@
-// The page-turn between scenes: gold-edged fabric swatch cards fall into place,
-// hold for a breath, then drift away. Decorative.
+// The page-turn between scenes: gold-edged fabric swatch cards fly in, hold for a
+// breath, then fly on out the other side. Each turn comes from a different side,
+// and the turns speed up a little as you go so the story keeps moving. Decorative.
 
+import { cascadeTiming } from "@/lib/cascade";
 import "./scenery.css";
+
+export { cascadeTiming };
 
 const CLOTHS = ["#e9dcc3", "#dcc7a6", "#eee6d6", "#d9c2b4", "#cfd0bd", "#e6d3b0"];
 
-// A deterministic scatter: a loose 6 x 5 grid with jitter.
-const CARDS = Array.from({ length: 30 }, (_, i) => {
-  const col = i % 6;
-  const row = Math.floor(i / 6);
-  const j = (n: number) => ((i * n) % 17) - 8;
-  return {
-    left: col * 18 - 6 + j(7) * 0.6,
-    top: row * 22 - 8 + j(5) * 0.7,
-    tilt: j(11) * 4.5,
-    fromX: (col < 3 ? -1 : 1) * (50 + ((i * 13) % 30)),
-    fromY: (row < 2 ? -1 : 1) * (40 + ((i * 7) % 30)),
-    delay: ((i * 11) % 30) * 16,
-    cloth: CLOTHS[i % CLOTHS.length],
-  };
-});
+// The order the turns come in: from the left, top, right, bottom, the corners, then split.
+const MODES = ["left", "top", "right", "bottom", "corners", "split"] as const;
+type Mode = (typeof MODES)[number];
 
-export function SwatchCascade({ mark = "FitCheck Atelier", print }: { mark?: string; print?: string }) {
+function from(mode: Mode, col: number, row: number, i: number): [number, number] {
+  const far = 60 + ((i * 13) % 30); // vw or vh beyond the screen
+  const drift = ((i * 7) % 30) - 15; // a little sideways wobble
+  switch (mode) {
+    case "left":
+      return [-far - 20, drift];
+    case "right":
+      return [far + 20, drift];
+    case "top":
+      return [drift, -far - 20];
+    case "bottom":
+      return [drift, far + 20];
+    case "corners":
+      return [(col < 3 ? -1 : 1) * far, (row < 3 ? -1 : 1) * far];
+    case "split":
+      return [(col < 3 ? -1 : 1) * (50 + ((i * 13) % 30)), (row < 2 ? -1 : 1) * (40 + ((i * 7) % 30))];
+  }
+}
+
+export function SwatchCascade({ mark = "FitCheck Atelier", print, run = 1 }: { mark?: string; print?: string; run?: number }) {
+  const mode = MODES[(Math.max(1, run) - 1) % MODES.length];
+  const { speed, total } = cascadeTiming(run);
+  const cards = Array.from({ length: 30 }, (_, i) => {
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    const j = (n: number) => ((i * n) % 17) - 8;
+    const [fx, fy] = from(mode, col, row, i);
+    // Cards nearest the side they come from land first, so the wave sweeps across.
+    const order = mode === "left" ? col : mode === "right" ? 5 - col : mode === "top" ? row : mode === "bottom" ? 4 - row : (i * 11) % 30 / 5;
+    return {
+      left: col * 18 - 6 + j(7) * 0.6,
+      top: row * 22 - 8 + j(5) * 0.7,
+      tilt: j(11) * 4.5,
+      fx,
+      fy,
+      delay: Math.round((order * 60 + ((i * 11) % 7) * 12) * speed),
+      cloth: CLOTHS[i % CLOTHS.length],
+    };
+  });
   return (
-    <div className={print ? `pc-cascade pc-cascade-${print}` : "pc-cascade"} aria-hidden="true">
-      {CARDS.map((c, i) => (
+    <div className={print ? `pc-cascade pc-cascade-${print}` : "pc-cascade"} style={{ ["--pc-dur" as string]: `${total}ms` }} data-mode={mode} aria-hidden="true">
+      {cards.map((c, i) => (
         <span
           key={i}
           className="pc-card-fall"
@@ -34,8 +64,8 @@ export function SwatchCascade({ mark = "FitCheck Atelier", print }: { mark?: str
             background: c.cloth,
             animationDelay: `${c.delay}ms`,
             ["--tilt" as string]: `${c.tilt}deg`,
-            ["--fx" as string]: `${c.fromX}vw`,
-            ["--fy" as string]: `${c.fromY}vh`,
+            ["--fx" as string]: `${c.fx}vw`,
+            ["--fy" as string]: `${c.fy}vh`,
           }}
         >
           <svg viewBox="0 0 80 100">

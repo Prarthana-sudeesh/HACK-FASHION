@@ -108,3 +108,36 @@ export async function toSendable(src: string): Promise<string> {
 export async function thumbnail(src: string): Promise<string> {
   return prepareImage(src, 360, 0.8);
 }
+
+/**
+ * Cut one piece out of a photo. `box` is [top, left, bottom, right] as fractions.
+ * Adds a little margin and pads to the 6:7 card shape on white, so it sits like
+ * the other closet photos.
+ */
+export async function cropPiece(src: string, box: [number, number, number, number], maxSide = 720): Promise<string> {
+  const img = await loadImage(src);
+  const [t, l, b, r] = box;
+  const padX = (r - l) * 0.08;
+  const padY = (b - t) * 0.08;
+  const x0 = Math.max(0, (l - padX) * img.width);
+  const y0 = Math.max(0, (t - padY) * img.height);
+  const x1 = Math.min(img.width, (r + padX) * img.width);
+  const y1 = Math.min(img.height, (b + padY) * img.height);
+  const w = x1 - x0;
+  const h = y1 - y0;
+  // Fit into a 6:7 frame.
+  const frameW = Math.max(w, (h * 6) / 7);
+  const frameH = (frameW * 7) / 6;
+  const scale = Math.min(1, maxSide / frameH);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(frameW * scale);
+  canvas.height = Math.round(frameH * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Your browser can't process images.");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const dw = w * scale;
+  const dh = h * scale;
+  ctx.drawImage(img, x0, y0, w, h, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+  return canvas.toDataURL("image/jpeg", 0.88);
+}

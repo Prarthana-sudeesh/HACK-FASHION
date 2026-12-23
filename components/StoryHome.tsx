@@ -9,7 +9,7 @@ import { TryOnPanel } from "@/components/TryOnPanel";
 import { OPEN_SIGN_IN, nameFromEmail, useAccount } from "@/components/SignIn";
 import { useStore } from "@/components/Store";
 import { Scenery } from "@/components/consultation/Scenery";
-import { SwatchCascade } from "@/components/consultation/SwatchCascade";
+import { SwatchCascade, cascadeTiming } from "@/components/consultation/SwatchCascade";
 import { garmentsOf, planOutfits } from "@/lib/stylist";
 import type { Occasion } from "@/lib/types";
 
@@ -71,8 +71,9 @@ export function StoryHome() {
   const [account] = useAccount();
   const [step, setStep] = useState(0); // 0 = cover, 1..4 = questions, 5 = your look
   const [answers, setAnswers] = useState<Answers>({});
-  const [turning, setTurning] = useState(false);
+  const [turning, setTurning] = useState(0); // the turn now playing, 0 = none
   const turns = useRef<number[]>([]);
+  const turnCount = useRef(0);
 
   // Change scene behind a cascade of swatch cards, as in the colour consultation.
   // A newer request wins.
@@ -80,12 +81,15 @@ export function StoryHome() {
     turns.current.forEach(clearTimeout);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
     if (still) {
-      setTurning(false);
+      setTurning(0);
       setStep(n);
       return;
     }
-    setTurning(true);
-    turns.current = [window.setTimeout(() => setStep(n), 1000), window.setTimeout(() => setTurning(false), 2150)];
+    const run = turnCount.current + 1;
+    turnCount.current = run;
+    const t = cascadeTiming(run);
+    setTurning(run);
+    turns.current = [window.setTimeout(() => setStep(n), t.swap), window.setTimeout(() => setTurning(0), t.end)];
   };
 
   useEffect(() => {
@@ -126,7 +130,7 @@ export function StoryHome() {
   return (
     <section className={`story story-step-${step}`} aria-label="Your fitting">
       <Scenery variant={step === 5 ? "quiet" : "cover"} />
-      {turning && <SwatchCascade mark="FitCheck Studio" print={answers.print} />}
+      {turning > 0 && <SwatchCascade key={`turn-${turning}`} run={turning} mark="FitCheck Studio" print={answers.print} />}
 
       {step === 0 && (
         <div className="story-cover story-in">

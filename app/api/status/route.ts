@@ -1,5 +1,6 @@
 import { aiConfigured, aiModel } from "@/lib/server/ai";
 import { clothsyConfigured } from "@/lib/server/clothsy";
+import { geminiKey } from "@/lib/server/gemini";
 import { json, passcodeRequired } from "@/lib/server/guard";
 import { shoppingProviderId } from "@/lib/server/shopping";
 
@@ -11,6 +12,7 @@ export function GET() {
     tryon: clothsyConfigured() ? "live" : "mock",
     ai: aiConfigured() ? "live" : "mock",
     model: aiConfigured() ? aiModel() : null,
+    colour: geminiKey() ? "live" : "mock",
     shopping: shoppingProviderId(),
     passcodeRequired: passcodeRequired(),
   });

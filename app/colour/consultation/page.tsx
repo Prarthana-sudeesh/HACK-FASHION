@@ -5,7 +5,7 @@ import { Alpaca } from "@/components/consultation/Alpaca";
 import { AudioToggle } from "@/components/consultation/AudioToggle";
 import { Report } from "@/components/consultation/Report";
 import { Scenery } from "@/components/consultation/Scenery";
-import { SwatchCascade } from "@/components/consultation/SwatchCascade";
+import { SwatchCascade, cascadeTiming } from "@/components/consultation/SwatchCascade";
 import { ImagePicker } from "@/components/ImagePicker";
 import { ApiError } from "@/lib/api";
 import { chime, startSound } from "@/lib/consultation/ambient";
@@ -65,19 +65,23 @@ export default function ConsultationPage() {
   const [stage, setStage] = useState(0);
   const abort = useRef<AbortController | null>(null);
   const top = useRef<HTMLDivElement>(null);
-  const [turning, setTurning] = useState(false);
+  const [turning, setTurning] = useState(0); // the turn now playing, 0 = none
   const turns = useRef<number[]>([]);
+  const turnCount = useRef(0);
 
   // Change scene behind a cascade of swatch cards. A newer request wins.
   function go(next: Step) {
     turns.current.forEach(clearTimeout);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTurning(false);
+      setTurning(0);
       setStep(next);
       return;
     }
-    setTurning(true);
-    turns.current = [window.setTimeout(() => setStep(next), 1000), window.setTimeout(() => setTurning(false), 2150)];
+    const run = turnCount.current + 1;
+    turnCount.current = run;
+    const t = cascadeTiming(run);
+    setTurning(run);
+    turns.current = [window.setTimeout(() => setStep(next), t.swap), window.setTimeout(() => setTurning(0), t.end)];
   }
 
   // "Start with a photo" switches the music on; the speaker icon mutes it.
@@ -166,7 +170,7 @@ export default function ConsultationPage() {
   return (
     <div ref={top} className={`pc-stage pc-step-${step}`}>
       <Scenery variant={step === "welcome" ? "cover" : "quiet"} />
-      {turning && <SwatchCascade />}
+      {turning > 0 && <SwatchCascade key={`turn-${turning}`} run={turning} />}
       <div className="pc-topbar">
         <span className="pc-brand">
           <b>FitCheck</b> Atelier
