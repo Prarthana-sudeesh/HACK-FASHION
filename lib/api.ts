@@ -52,6 +52,7 @@ export interface Status {
   model: string | null;
   shopping: string;
   passcodeRequired: boolean;
+  colour?: "live" | "mock";
 }
 export interface AiResult<T> {
   result: T;

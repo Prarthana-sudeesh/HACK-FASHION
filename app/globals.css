@@ -787,29 +787,37 @@ body:has(.story) .site-header .modes { visibility: hidden; }
 .story-title small { display: block; font-size: .26em; letter-spacing: .02em; margin: 0 0 .3em; vertical-align: baseline; font-style: italic; }
 
 /* Home story in the colour-consultation look: cream landscape, gold line-work,
-   balloon and alpaca caravan, swatch-card page turns, Caslon headlines. */
-.story-root { --story-display: var(--font-caslon), "Libre Caslon Display", Georgia, serif; --story-serif: var(--font-couture), "Cormorant Garamond", Georgia, serif; }
-.story-root .story, html[data-theme="dark"] .story-root .story {
+   balloon and alpaca caravan, swatch-card page turns, Caslon headlines.
+   The scene is always light, like the colour page, so dark mode is reset here.
+   ":root" lifts these rules above the older dark-mode story rules. */
+html[data-theme="dark"] .story-root {
+  color-scheme: light;
+  --bg: #f6f3ed; --bg-deep: #efeae1; --surface: #fbf9f5; --ink: #2a2622; --ink-soft: #4a443d; --muted: #80776b;
+  --line: #e1dace; --line-strong: #cbc2b3; --accent: #8a6d4b; --accent-deep: #6b5238; --accent-ink: #fbf9f5; --accent-soft: #efe6d9;
+  --ok: #4f6b4a; --warn: #8a6a1f; --error: #9b2f22; --p-base: #efe9df; --p-a: #8a7a66; --p-b: #c9bba6; --prop-ink: #2a2622;
+}
+:root .story-root { --story-display: var(--font-caslon), "Libre Caslon Display", Georgia, serif; --story-serif: var(--font-couture), "Cormorant Garamond", Georgia, serif; }
+:root .story-root .story {
   --st-ink: #423a33; --st-gold: #b9944f;
   background: radial-gradient(70% 45% at 50% 38%, #fffdf8 0%, transparent 75%), #f6f2ea; color: var(--st-ink); color-scheme: light;
 }
-.story-root .story::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 70px 26px rgba(255, 255, 255, 0.85); pointer-events: none; z-index: 1; }
-.story-root .story > :is(.story-cover, .story-q, .story-final) { z-index: 2; }
-.story-root .pc-scenery-quiet { position: absolute; }
-.story-root .story-kicker { font-family: var(--story-serif); font-size: 0.78rem; letter-spacing: 0.32em; color: #8b7460; }
-.story-root .story-title { font-family: var(--story-display); font-weight: 400; font-size: clamp(2.9rem, 7vw, 5.8rem); line-height: 1; letter-spacing: -0.01em; margin-top: 3vh; }
-.story-root .story-title em { display: inline; }
-.story-root .story-title small { font-family: var(--story-display); font-style: normal; font-size: 1em; display: block; margin: 0; letter-spacing: -0.01em; }
-.story-root .story-title em { font-family: var(--story-serif); font-weight: 300; font-style: italic; }
-.story-root .story-question { font-family: var(--story-display); font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -0.01em; }
-.story-root .story-count { font-family: var(--story-serif); letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.74rem; color: #8b7460; }
-.story-root .story-options { background: radial-gradient(closest-side, rgba(253, 251, 246, 0.92) 62%, transparent); }
-.story-root .story-options button { font-family: var(--story-serif); color: var(--st-ink); text-shadow: none; }
-.story-root .story-q .story-question, .story-root .story-q .story-count { text-shadow: 0 0 18px #f8f5ef, 0 0 6px #f8f5ef; }
-.story-root .story-cta { font-family: var(--story-serif); font-size: 1.1rem; border: 1px solid #ded2bd; background: rgba(253, 251, 246, 0.95); box-shadow: 0 14px 30px -18px rgba(66, 58, 51, 0.6); padding: 12px 32px; }
-.story-root .story-cta:hover { background: var(--st-ink); color: #f8f5ef; }
-.story-root .story-link, .story-root .story-back { background: rgba(248, 245, 239, 0.85); border-radius: 99px; padding: 6px 14px; text-decoration-color: var(--st-gold); opacity: 1; }
-.story-root .story-back { text-decoration: none; }
-.story-root .story-final-text { background: rgba(253, 251, 246, 0.9); border-radius: 180px 180px 14px 14px; padding: 72px 32px 28px; align-items: center; text-align: center; }
-.story-root .story-final-text::before { content: "\2726"; font-size: 1.6rem; color: var(--st-gold); }
-.story-root .story-final-tryon { background: rgba(253, 251, 246, 0.93); border: 1px solid #e3d8c3; border-radius: 18px; }
+:root .story-root .story::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 70px 26px rgba(255, 255, 255, 0.85); pointer-events: none; z-index: 1; }
+:root .story-root .story > :is(.story-cover, .story-q, .story-final) { z-index: 2; }
+:root .story-root .pc-scenery-quiet { position: absolute; }
+:root .story-root .story-kicker { font-family: var(--story-serif); font-size: 0.78rem; letter-spacing: 0.32em; color: #8b7460; }
+:root .story-root .story-title { font-family: var(--story-display); font-weight: 400; font-size: clamp(2.9rem, 7vw, 5.8rem); line-height: 1; letter-spacing: -0.01em; margin-top: 3vh; }
+:root .story-root .story-title em { display: inline; }
+:root .story-root .story-title small { font-family: var(--story-display); font-style: normal; font-size: 1em; display: block; margin: 0; letter-spacing: -0.01em; }
+:root .story-root .story-title em { font-family: var(--story-serif); font-weight: 300; font-style: italic; }
+:root .story-root .story-question { font-family: var(--story-display); font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -0.01em; }
+:root .story-root .story-count { font-family: var(--story-serif); letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.74rem; color: #8b7460; }
+:root .story-root .story-options { background: radial-gradient(closest-side, rgba(253, 251, 246, 0.92) 62%, transparent); }
+:root .story-root .story-options button { font-family: var(--story-serif); color: var(--st-ink); text-shadow: none; }
+:root .story-root .story-q .story-question, .story-root .story-q .story-count { text-shadow: 0 0 18px #f8f5ef, 0 0 6px #f8f5ef; }
+:root .story-root .story-cta { font-family: var(--story-serif); font-size: 1.1rem; border: 1px solid #ded2bd; background: rgba(253, 251, 246, 0.95); box-shadow: 0 14px 30px -18px rgba(66, 58, 51, 0.6); padding: 12px 32px; }
+:root .story-root .story-cta:hover { background: var(--st-ink); color: #f8f5ef; }
+:root .story-root .story-link, .story-root .story-back { background: rgba(248, 245, 239, 0.85); border-radius: 99px; padding: 6px 14px; text-decoration-color: var(--st-gold); opacity: 1; }
+:root .story-root .story-back { text-decoration: none; }
+:root .story-root .story-final-text { background: rgba(253, 251, 246, 0.9); border-radius: 180px 180px 14px 14px; padding: 72px 32px 28px; align-items: center; text-align: center; }
+:root .story-root .story-final-text::before { content: "\2726"; font-size: 1.6rem; color: var(--st-gold); }
+:root .story-root .story-final-tryon { background: rgba(253, 251, 246, 0.93); border: 1px solid #e3d8c3; border-radius: 18px; }
