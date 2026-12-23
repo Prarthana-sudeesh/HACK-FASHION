@@ -83,6 +83,9 @@ export default function ClosetPage() {
         <Link href="/closet/scan" className="btn btn-primary">
           Add from my photos
         </Link>
+        <Link href="/closet/shop" className="btn btn-ghost">
+          Add from a screenshot
+        </Link>
         <Link href="/closet/buy" className="btn btn-ghost">
           Should I buy this? →
         </Link>
