@@ -31,6 +31,8 @@ export const ROOMS: Room[] = [
     ticker: ["Shop your own closet first.", "Every piece, tagged.", "Cost per wear, not price tag.", "Forgotten pieces, found."],
     links: [
       { href: "/closet", label: "Closet" },
+      { href: "/plan", label: "Plan my week" },
+      { href: "/capsule", label: "Capsule" },
       { href: "/insights", label: "Insights" },
     ],
   },

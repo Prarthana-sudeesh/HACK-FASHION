@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState, useRef } from "react";
 import { ApiError, api } from "@/lib/api";
 import { toSendable } from "@/lib/image";
 import { tryOnSequence } from "@/lib/stylist";
@@ -27,7 +27,7 @@ async function waitForResult(id: string): Promise<{ resultUrl: string | null; mo
   throw new ApiError("The try-on is taking too long. Try again in a minute: finished steps are saved.", 504, "TIMEOUT");
 }
 
-export function TryOnPanel({ garments, label, source }: { garments: Garment[]; label: string; source: LookbookEntry["source"] }) {
+export function TryOnPanel({ garments, label, source, autoStart = false }: { garments: Garment[]; label: string; source: LookbookEntry["source"]; autoStart?: boolean }) {
   const { profile, setProfile, status, tryonCache, putCache, addLookbook, logWear } = useStore();
   const consentId = useId();
   const [consent, setConsent] = useState(false);
@@ -56,6 +56,15 @@ export function TryOnPanel({ garments, label, source }: { garments: Garment[]; l
     setSaved(false);
     setError(null);
   }, [seqKey]);
+
+  // One-tap demo: start as soon as there's a photo and an outfit.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (!autoStart || autoRan.current || !photo || sequence.length === 0 || phase !== "idle") return;
+    autoRan.current = true;
+    void run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart, photo, seqKey, phase]);
 
   useEffect(() => {
     if (mock || !photo) return;

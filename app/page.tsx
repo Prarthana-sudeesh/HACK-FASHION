@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Avatar3D } from "@/components/Avatar3D";
+import { demoModelPhoto } from "@/components/Avatar3D";
+import { useLook } from "@/components/DressUpAvatar";
+import { ImpactStrip } from "@/components/ImpactStrip";
+import { TryOnPanel } from "@/components/TryOnPanel";
 import { OPEN_SIGN_IN, nameFromEmail, useAccount } from "@/components/SignIn";
 import { useStore } from "@/components/Store";
 import { StoryScene, TagBurst, type ScenePrint } from "@/components/StoryScene";
@@ -53,13 +56,16 @@ const STEPS = [
 ] as const;
 
 const NEXT = {
-  closet: { href: "/stylist", label: "Try it on me" },
+  closet: { href: "/plan", label: "Plan my whole week" },
   buy: { href: "/closet/buy", label: "Check a new piece" },
   thrift: { href: "/thrift", label: "Find it second-hand" },
 };
 
 export default function Home() {
-  const { closet } = useStore();
+  const { closet, profile, setProfile } = useStore();
+  const [avatarLook] = useLook();
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demo, setDemo] = useState(false);
   const [account] = useAccount();
   const [step, setStep] = useState(0); // 0 = cover, 1..4 = questions, 5 = your look
   const [answers, setAnswers] = useState<Answers>({});
@@ -69,6 +75,27 @@ export default function Home() {
     setBurst((b) => b + 1);
     setStep(n);
   };
+
+  async function startDemo() {
+    setDemoBusy(true);
+    try {
+      if (!profile.personPhoto) {
+        const base = ["white-tee", "black-trousers"].map((id) => closet.find((g) => g.id === id)).filter((g): g is NonNullable<typeof g> => Boolean(g));
+        let photo: string;
+        try {
+          photo = await demoModelPhoto(base, avatarLook);
+        } catch {
+          photo = "/samples/sample-model.png";
+        }
+        await setProfile({ personPhoto: photo, personConsentAt: new Date().toISOString() });
+      }
+      setAnswers({ occasion: "party", temp: 14, print: "leopard", route: "closet" });
+      setDemo(true);
+      go(5);
+    } finally {
+      setDemoBusy(false);
+    }
+  }
 
   const look = useMemo(() => {
     if (step < 5 || closet.length === 0) return [];
@@ -88,11 +115,14 @@ export default function Home() {
         <div className="story-cover story-in">
           <p className="story-kicker">FitCheck Studio</p>
           <h1 className="story-title">
-            <small>The</small> Fitting <em>Room</em>
+            <small>Wear what you</small> already <em>own.</em>
           </h1>
           <div className="story-foot">
             <button type="button" className="story-cta" onClick={() => go(1)}>
               {account ? `Get dressed, ${nameFromEmail(account.email)}` : "Get dressed"}
+            </button>
+            <button type="button" className="story-link story-demo" onClick={() => void startDemo()} disabled={demoBusy}>
+              {demoBusy ? "Setting up the demo…" : "or try the demo in one tap"}
             </button>
             {!account && (
               <button type="button" className="story-link" onClick={() => window.dispatchEvent(new Event(OPEN_SIGN_IN))}>
@@ -133,8 +163,8 @@ export default function Home() {
       {step === 5 && (
         <div className="story-final story-in">
           <div className="story-final-text">
-            <p className="story-count">Your look</p>
-            <h2 className="story-question">Ready.</h2>
+            <p className="story-count">Your look, from your closet</p>
+            <h2 className="story-question">Now see it on you.</h2>
             <div className="story-final-actions">
               <Link href={next.href} className="story-cta">
                 {next.label}
@@ -143,9 +173,14 @@ export default function Home() {
                 Start again
               </button>
             </div>
+            <ImpactStrip compact />
           </div>
-          <div className="story-final-avatar">
-            {look.length ? <Avatar3D garments={look} label={look.map((g) => g.name).join(", ")} /> : <Link href="/closet">Add clothes to your closet</Link>}
+          <div className="story-final-tryon">
+            {look.length ? (
+              <TryOnPanel garments={look} label={`Story look: ${answers.occasion ?? "casual"}`} source="stylist" autoStart={demo} />
+            ) : (
+              <Link href="/closet">Add clothes to your closet</Link>
+            )}
           </div>
         </div>
       )}
