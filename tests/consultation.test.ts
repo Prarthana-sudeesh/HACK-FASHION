@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { POST } from "@/app/api/ai/consultation/route";
+import { capsuleFor, checkColour, outfitCount } from "@/lib/consultation/check";
 import { classify, rankSeasons, type Observation } from "@/lib/consultation/classify";
 import { SEASONS } from "@/lib/consultation/seasons";
 import { toResult } from "@/lib/server/consultation";
@@ -78,5 +79,20 @@ describe("AI observation", () => {
     expect(res.status).toBe(503);
     expect(await res.json()).toMatchObject({ code: "UNAVAILABLE" });
     if (key) process.env.GEMINI_API_KEY = key;
+  });
+});
+
+describe("colour check and capsule", () => {
+  const season = SEASONS.find((x) => x.id === "true-winter")!;
+
+  it("loves palette colours and keeps caution colours away from the face", () => {
+    expect(checkColour(season.best[1].hex, season).verdict).toBe("love");
+    expect(checkColour(season.caution[1].hex, season).verdict).toBe("away");
+  });
+
+  it("builds twelve pieces for every season and counts outfits", () => {
+    for (const s of SEASONS) expect(capsuleFor(s)).toHaveLength(12);
+    expect(outfitCount(capsuleFor(season))).toBe((4 * 3 + 1) * 3);
+    expect(outfitCount([])).toBe(0);
   });
 });

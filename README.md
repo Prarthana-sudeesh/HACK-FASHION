@@ -26,6 +26,8 @@ The **Stylist** (daily outfit planner and Occasion Switcher) and **Insights** (u
 
 ## Personal colour consultation (`/colour/consultation`)
 
+The report is a ten-page animated atelier, including **Will this suit me?** (photograph a garment and get a verdict before buying, then try it on), an **Outfit Studio** and a 12-piece **Capsule** that shows what you already own. These run on the device.
+
 A guided, 12-season colour consultation: consent, portrait, report, virtual draping, palette with HEX codes, jewellery, make-up, outfits, closet matches, second-hand gap searches and a Clothsy try-on in a chosen shade. Original storybook scenery and a swatch-card page turn; music and two button chimes are synthesised in the browser and can be muted.
 
 - **AI describes, code decides.** `POST /api/ai/consultation` asks Google Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`) only for observations. `lib/consultation/classify.ts` picks the season, reports confidence and the runner-up, and declines to name one when evidence is weak.

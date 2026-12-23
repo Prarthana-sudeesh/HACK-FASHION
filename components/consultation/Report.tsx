@@ -3,22 +3,47 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useStore } from "@/components/Store";
+import { AESTHETICS } from "@/lib/types";
 import type { Consultation } from "@/lib/consultation/classify";
 import { HAIR_EYEWEAR, type Season, type Shade } from "@/lib/consultation/seasons";
 import { paletteFit } from "@/lib/colors";
 import type { Palette } from "@/lib/types";
 import { Alpaca } from "./Alpaca";
+import { Capsule } from "./Capsule";
+import { ColourCheckTool } from "./ColourCheckTool";
+import { OutfitStudio } from "./OutfitStudio";
 import { Draping } from "./Draping";
 import { GarmentTryOn } from "./GarmentTryOn";
 
-function Chapter({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+const PAGES = [
+  { id: "season", tab: "Season", title: "Your season", note: "" },
+  { id: "colouring", tab: "Colouring", title: "Your colouring", note: "What the light revealed." },
+  { id: "drapes", tab: "Drapes", title: "The draping", note: "Fabric by fabric, side by side." },
+  { id: "palette", tab: "Palette", title: "Your palette", note: "Tap any shade to copy it." },
+  { id: "beauty", tab: "Beauty", title: "Jewellery and make-up", note: "The finishing touches." },
+  { id: "check", tab: "Colour check", title: "Will this suit me?", note: "Check a piece before you buy it." },
+  { id: "outfits", tab: "Outfits", title: "The outfit studio", note: "Play until it feels like you." },
+  { id: "capsule", tab: "Capsule", title: "Your capsule", note: "A small wardrobe that works hard." },
+  { id: "tryon", tab: "Try on", title: "Try a colour on", note: "See it before you wear it." },
+  { id: "keep", tab: "Keep", title: "Take it with you", note: "Your notes, card and next steps." },
+] as const;
+type PageId = (typeof PAGES)[number]["id"];
+
+/** One page of the report. All pages stay in the document so printing includes them. */
+function Page({ id, at, children }: { id: PageId; at: PageId; children: ReactNode }) {
+  const i = PAGES.findIndex((p) => p.id === id);
+  const meta = PAGES[i];
   return (
-    <section className="pc-chapter">
-      <header data-n={n}>
-        <span className="pc-eyebrow">Chapter {n}</span>
-        <h2>{title}</h2>
-      </header>
-      {children}
+    <section className={`pc-page ${id === at ? "on" : ""}`} id={`page-${id}`} aria-label={meta.title}>
+      {id !== "season" && (
+        <header className="pc-page-head">
+          <span className="pc-eyebrow">Chapter {i} of {PAGES.length - 1}</span>
+          <h2>{meta.title}</h2>
+          <p>{meta.note}</p>
+          <span className="pc-rule" aria-hidden="true">✦</span>
+        </header>
+      )}
+      <div className="pc-page-body">{children}</div>
     </section>
   );
 }
@@ -99,6 +124,8 @@ function downloadCard(season: Season) {
 
 export function Report({ result, photo, onRestart }: { result: Consultation; photo: string | null; onRestart: () => void }) {
   const { closet, profile, setProfile } = useStore();
+  const [at, setAt] = useState<PageId>("season");
+  const index = PAGES.findIndex((p) => p.id === at);
   // Inconclusive results let the user choose between the two candidates by draping.
   const [chosen, setChosen] = useState(result.season.id);
   const season = chosen === result.runnerUp.id ? result.runnerUp : result.season;
@@ -112,24 +139,30 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
   const gaps = season.best.filter((c) => !closet.some((g) => paletteFit(g.colorHex, { ...palette, colors: [c] }).distance < 20)).slice(0, 4);
   const applied = profile.paletteId === season.family && profile.usePaletteInPlanner;
 
-  // Chapters rise into view as you scroll. They stay visible if this never runs.
+  // Turning a page brings its top into view.
   const root = useRef<HTMLElement>(null);
+  const turned = useRef(false);
   useEffect(() => {
-    if (!root.current || !("IntersectionObserver" in window)) return;
-    const chapters = root.current.querySelectorAll<HTMLElement>(".pc-chapter");
-    const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.setAttribute("data-reveal", "in"), seen.unobserve(e.target))),
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    chapters.forEach((c) => {
-      c.setAttribute("data-reveal", "wait");
-      seen.observe(c);
-    });
-    return () => seen.disconnect();
-  }, []);
+    if (turned.current) root.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    root.current?.querySelector(".pc-rail [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+    turned.current = true;
+  }, [at]);
 
   return (
     <article className="pc-report" ref={root}>
+      <nav className="pc-rail pc-noprint" aria-label="Report pages">
+        {PAGES.map((p) => (
+          <button key={p.id} type="button" aria-current={p.id === at ? "page" : undefined} onClick={() => setAt(p.id)}>
+            {p.tab}
+          </button>
+        ))}
+      </nav>
+      <div key={at} className="pc-sweep pc-noprint" aria-hidden="true">
+        {season.best.slice(0, 8).map((c, i) => (
+          <span key={c.hex} style={{ background: c.hex, animationDelay: `${i * 45}ms` }} />
+        ))}
+      </div>
+      <Page id="season" at={at}>
       <header className="pc-cover">
         <Alpaca scarf={season.best[0].hex} size={110} />
         <span className="pc-eyebrow">{result.conclusive ? "Your colour season" : "Two seasons to compare"}</span>
@@ -157,8 +190,9 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
           </div>
         )}
       </header>
+      </Page>
 
-      <Chapter n="I" title="Your colouring">
+      <Page id="colouring" at={at}>
         <dl className="pc-facts">
           <div><dt>Undertone</dt><dd>{result.undertone}</dd></div>
           <div><dt>Skin depth</dt><dd>{o.skinDepth}</dd></div>
@@ -183,10 +217,10 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
             ))}
           </ul>
         )}
-      </Chapter>
 
       {o.signature && o.signature.length > 0 && (
-        <Chapter n="I·b" title="Your signature colours">
+        <>
+          <h3>Your signature colours</h3>
           <p>Sampled from your own photo: the tones that echo your hair, eyes and skin, not a fixed palette.</p>
           <ul className="pc-signature">
             {o.signature.map((c, i) => (
@@ -199,14 +233,15 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
               </li>
             ))}
           </ul>
-        </Chapter>
+        </>
       )}
+      </Page>
 
-      <Chapter n="II" title="The draping">
+      <Page id="drapes" at={at}>
         <Draping key={season.id} season={season} photo={photo} />
-      </Chapter>
+      </Page>
 
-      <Chapter n="III" title="Your palette">
+      <Page id="palette" at={at}>
         <h3>Best colours</h3>
         <Shades shades={season.best} large />
         <h3>Your neutrals</h3>
@@ -214,9 +249,9 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
         <h3>Approach with care</h3>
         <Shades shades={season.caution} />
         <p className="pc-fine">Love one of these anyway? Wear it away from your face.</p>
-      </Chapter>
+      </Page>
 
-      <Chapter n="IV" title="Jewellery and make-up">
+      <Page id="beauty" at={at}>
         <p className="pc-metal">
           <span className={`pc-ring pc-ring-${season.metals.first.replace(" ", "-")}`} aria-hidden="true" />
           <span>
@@ -237,9 +272,15 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
           <div><dt>Frames</dt><dd>{HAIR_EYEWEAR[season.family].eyewear}</dd></div>
           <div><dt>Avoid</dt><dd>{HAIR_EYEWEAR[season.family].avoid}</dd></div>
         </dl>
-      </Chapter>
+      </Page>
 
-      <Chapter n="V" title="Dressing in your colours">
+      <Page id="check" at={at}>
+        <ColourCheckTool key={season.id} season={season} />
+      </Page>
+
+      <Page id="outfits" at={at}>
+        <OutfitStudio key={season.id} season={season} />
+        <h3>Styled for you</h3>
         <div className="pc-looks">
           {season.outfits.map((look) => (
             <div key={look.occasion} className="pc-look">
@@ -255,9 +296,11 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
             </div>
           ))}
         </div>
-      </Chapter>
+      </Page>
 
-      <Chapter n="VI" title="From your own wardrobe">
+      <Page id="capsule" at={at}>
+        <Capsule key={season.id} season={season} />
+        <h3>Already in your wardrobe</h3>
         {closet.length === 0 ? (
           <p>
             Your closet is empty. <Link href="/closet">Add a few pieces</Link> to see which already suit you.
@@ -292,13 +335,13 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
             </div>
           </>
         )}
-      </Chapter>
+      </Page>
 
-      <Chapter n="VII" title="Try a colour on">
+      <Page id="tryon" at={at}>
         <GarmentTryOn key={season.id} season={season} />
-      </Chapter>
+      </Page>
 
-      <Chapter n="VIII" title="Your shopping notes">
+      <Page id="keep" at={at}>
         <p className="pc-lead">
           You are a {season.name}. Lead with {season.best.slice(0, 3).map((c) => c.name).join(", ")}; build on {season.neutrals.slice(0, 2).map((c) => c.name).join(" and ")}; be careful with{" "}
           {season.caution.slice(0, 3).map((c) => c.name).join(", ")}.
@@ -311,6 +354,21 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
         <p className="pc-fine">
           Colour analysis is a styling convention, not a science. Lighting, camera processing, make-up, hair dye and screen calibration can all change the result. Wear what you love.
         </p>
+        <h3 className="pc-noprint">Your style</h3>
+        <div className="pc-actions pc-noprint" role="group" aria-label="Your aesthetics">
+          {AESTHETICS.map((a) => (
+            <button
+              key={a}
+              type="button"
+              className="pc-btn pc-btn-quiet"
+              aria-pressed={profile.aesthetics.includes(a)}
+              onClick={() => void setProfile({ aesthetics: profile.aesthetics.includes(a) ? profile.aesthetics.filter((x) => x !== a) : [...profile.aesthetics, a] })}
+            >
+              {a}
+            </button>
+          ))}
+        </div>
+
         <div className="pc-actions pc-noprint">
           <button
             type="button"
@@ -330,7 +388,17 @@ export function Report({ result, photo, onRestart }: { result: Consultation; pho
             Delete and start again
           </button>
         </div>
-      </Chapter>
+      </Page>
+
+      <div className="pc-pager pc-noprint">
+        <button type="button" className="pc-btn pc-btn-quiet" disabled={index === 0} onClick={() => setAt(PAGES[index - 1].id)}>
+          Back
+        </button>
+        <span className="pc-fine">{index + 1} / {PAGES.length}</span>
+        <button type="button" className="pc-btn" disabled={index === PAGES.length - 1} onClick={() => setAt(PAGES[index + 1].id)}>
+          {index < PAGES.length - 1 ? `Next: ${PAGES[index + 1].tab}` : "The end"}
+        </button>
+      </div>
     </article>
   );
 }
