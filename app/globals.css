@@ -821,3 +821,22 @@ html[data-theme="dark"] .story-root {
 :root .story-root .story-final-text { background: rgba(253, 251, 246, 0.9); border-radius: 180px 180px 14px 14px; padding: 72px 32px 28px; align-items: center; text-align: center; }
 :root .story-root .story-final-text::before { content: "\2726"; font-size: 1.6rem; color: var(--st-gold); }
 :root .story-root .story-final-tryon { background: rgba(253, 251, 246, 0.93); border: 1px solid #e3d8c3; border-radius: 18px; }
+
+/* Add from your photos (camera-roll scan) */
+.scan-terms { list-style: none; padding: 0; margin: 0 0 18px; }
+.scan-terms li { padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 1.55; }
+.scan-check { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; cursor: pointer; line-height: 1.5; }
+.scan-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--ink); }
+.scan-bar { height: 4px; background: var(--line); overflow: hidden; margin: 8px 0 12px; }
+.scan-bar i { display: block; height: 100%; background: var(--ink); transition: width .5s var(--ease); }
+.scan-grid { list-style: none; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+.scan-item { display: flex; flex-direction: column; gap: 6px; opacity: .55; transition: opacity .3s; }
+.scan-item.on { opacity: 1; }
+.scan-pick { position: relative; display: block; cursor: pointer; }
+.scan-pick img { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; background: #fff; border: 1px solid var(--line); display: block; }
+.scan-item.on .scan-pick img { border-color: var(--ink); }
+.scan-pick input { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; accent-color: var(--ink); }
+.scan-name { font: inherit; font-size: .9rem; padding: 6px 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); }
+.scan-meta { gap: 8px; align-items: center; }
+.scan-meta select { font: inherit; font-size: .8rem; padding: 4px 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); }
+.scan-flag { margin: 0; font-size: .75rem; color: var(--muted); font-style: italic; }

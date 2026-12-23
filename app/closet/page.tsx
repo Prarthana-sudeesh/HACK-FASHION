@@ -80,7 +80,10 @@ export default function ClosetPage() {
       </PageIntro>
       <ForgottenNudges />
       <div className="row" style={{ marginBottom: 16 }}>
-        <Link href="/closet/buy" className="btn btn-primary">
+        <Link href="/closet/scan" className="btn btn-primary">
+          Add from my photos
+        </Link>
+        <Link href="/closet/buy" className="btn btn-ghost">
           Should I buy this? →
         </Link>
         {closet.some((g) => g.sample) ? (

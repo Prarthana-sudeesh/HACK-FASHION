@@ -73,6 +73,8 @@ export const api = {
   }) => post<{ id: string; personImageId?: string; mock: boolean }>("/api/tryon", body),
   tryOnStatus: (id: string) =>
     call<{ status: "pending" | "success" | "failed"; resultUrl: string | null; message?: string; mock: boolean }>(`/api/tryon/${encodeURIComponent(id)}`),
+  scan: (image: string) =>
+    post<{ ok: true; items: (GarmentTags & { box: [number, number, number, number] })[]; model: string } | { ok: false; reason: string; detail: string }>("/api/ai/scan", { image, consent: true }),
   tag: (image: string, colorHex: string, hint: string) => post<AiResult<GarmentTags>>("/api/ai/tag", { image, colorHex, hint }),
   breakdown: (image: string, colours: string[]) => post<AiResult<InspirationBreakdown>>("/api/ai/breakdown", { image, colours }),
   colour: (body: { image: string; consent: true; avgHex: string; brightness: number; lighting: ColourAnalysis["lighting"] }) =>
