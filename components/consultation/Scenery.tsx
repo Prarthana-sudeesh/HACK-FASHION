@@ -102,8 +102,10 @@ export function Scenery({ variant }: { variant: "cover" | "quiet" }) {
         <Star x={430} y={90} r={14} d={0.8} />
         <Star x={1010} y={300} r={10} d={1.8} />
         <Star x={300} y={330} r={12} d={2.9} />
-        <circle cx="220" cy="300" r="86" fill="#efdcb6" opacity="0.6" />
-        <circle cx="226" cy="296" r="88" fill="none" stroke={GOLD} strokeWidth="2" strokeDasharray="300 40 140 60" />
+        <g className="pc-moon">
+          <circle cx="220" cy="300" r="86" fill="#efdcb6" opacity="0.6" />
+          <circle cx="226" cy="296" r="88" fill="none" stroke={GOLD} strokeWidth="2" strokeDasharray="300 40 140 60" />
+        </g>
       </Layer>
 
       <Layer depth={10}>
