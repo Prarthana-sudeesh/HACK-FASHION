@@ -51,7 +51,8 @@ Everything you need to enter is a blank line in [`.env.example`](.env.example). 
 | Variable | What it's for | If left blank |
 | --- | --- | --- |
 | `CLOTHSY_API_KEY` | Virtual try-on (Clothsy dashboard, `clothsy_live_…`) | Mock try-ons, no credits |
-| `ANTHROPIC_API_KEY` | Outfit breakdown, auto-tagging, colour analysis, aesthetic translation, trend tips | Deterministic mocks |
+| `GEMINI_API_KEY` | Colour consultation, photo and screenshot scans, and (when `ANTHROPIC_API_KEY` is blank) every other AI feature | Deterministic mocks |
+| `ANTHROPIC_API_KEY` | Optional: runs outfit breakdown, auto-tagging, aesthetic translation and trend tips on Claude instead of Gemini | Gemini, if its key is set |
 | `ANTHROPIC_MODEL` | Claude model override | `claude-opus-5-5` |
 | `DEMO_PASSCODE` | Passcode gate in front of every paid call | No gate (local only) |
 | `RATE_LIMIT_PER_HOUR` | Paid requests per IP per hour, per feature | 30 |

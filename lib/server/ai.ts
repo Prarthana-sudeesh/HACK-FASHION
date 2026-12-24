@@ -1,4 +1,5 @@
-// Vision and text analysis with the Anthropic API. Server-only.
+// Vision and text analysis. Server-only. Uses the Anthropic API when
+// ANTHROPIC_API_KEY is set, otherwise Gemini when GEMINI_API_KEY is set.
 // Every function returns structured JSON validated with zod, and falls back to
 // a deterministic mock when there is no key or the call fails.
 
@@ -20,21 +21,41 @@ import {
 import type { Addition, CompletionResult } from "@/lib/sourcing";
 import { AESTHETICS, CATEGORIES, OCCASIONS, PATTERNS } from "@/lib/types";
 import type { Aesthetic, FitProfile, Garment, GarmentTags, InspirationBreakdown, InspirationPiece, Trend, Warmth } from "@/lib/types";
+import { geminiJson, geminiKey } from "./gemini";
 import type { ParsedImage } from "./guard";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
 
+const anthropicConfigured = () => Boolean(process.env.ANTHROPIC_API_KEY);
+
 export function aiConfigured(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return anthropicConfigured() || geminiKey() !== null;
 }
 
 export function aiModel(): string {
-  return process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
+  return anthropicConfigured() ? process.env.ANTHROPIC_MODEL || DEFAULT_MODEL : "gemini";
+}
+
+/** Turn a zod schema into the OpenAPI-style schema Gemini's structured output takes. */
+export function geminiSchema(schema: z.ZodType): Record<string, unknown> {
+  const conv = (node: Record<string, unknown>): Record<string, unknown> => {
+    const out: Record<string, unknown> = {};
+    if (typeof node.type === "string") out.type = node.type.toUpperCase();
+    if (node.description) out.description = node.description;
+    if (Array.isArray(node.enum)) out.enum = node.enum;
+    if (node.items && typeof node.items === "object") out.items = conv(node.items as Record<string, unknown>);
+    if (node.properties && typeof node.properties === "object") {
+      out.properties = Object.fromEntries(Object.entries(node.properties as Record<string, Record<string, unknown>>).map(([k, v]) => [k, conv(v)]));
+    }
+    if (Array.isArray(node.required)) out.required = node.required;
+    return out;
+  };
+  return conv(z.toJSONSchema(schema) as Record<string, unknown>);
 }
 
 let client: Anthropic | null = null;
 function getClient(): Anthropic | null {
-  if (!aiConfigured()) return null;
+  if (!anthropicConfigured()) return null;
   if (!client) client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 60_000, maxRetries: 2 });
   return client;
 }
@@ -55,7 +76,18 @@ async function structured<S extends z.ZodType>(opts: {
   maxTokens?: number;
 }): Promise<{ data: z.infer<S> } | { failed: string }> {
   const anthropic = getClient();
-  if (!anthropic) return { failed: "no-key" };
+  if (!anthropic) {
+    if (!geminiKey()) return { failed: "no-key" };
+    const r = await geminiJson({
+      system: `${SAFETY}\n\n${opts.system}`,
+      parts: [...(opts.image ? [{ inline_data: { mime_type: opts.image.mediaType, data: opts.image.base64 } }] : []), { text: opts.text }],
+      responseSchema: geminiSchema(opts.schema),
+      parse: (raw) => opts.schema.parse(raw) as z.infer<S>,
+      maxOutputTokens: opts.maxTokens ?? 4000,
+      fast: opts.effort === "low",
+    });
+    return r.ok ? { data: r.data } : { failed: `gemini-${r.reason}` };
+  }
   const content: Anthropic.ContentBlockParam[] = [];
   if (opts.image) content.push({ type: "image", source: { type: "base64", media_type: opts.image.mediaType, data: opts.image.base64 } });
   content.push({ type: "text", text: opts.text });
