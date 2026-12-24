@@ -43,9 +43,11 @@ export default function ScanPage() {
     const skipped: string[] = [];
     let offline = false;
 
-    for (const [i, file] of list.entries()) {
+    let done = 0;
+    let stop = false;
+    const one = async (file: File) => {
       try {
-        const photo = await prepareImage(file, 1280);
+        const photo = await prepareImage(file, 1024, 0.85);
         let items: (GarmentTags & { box: [number, number, number, number] })[] | null = null;
         try {
           const r = await api.scan(photo);
@@ -69,13 +71,26 @@ export default function ScanPage() {
         }
       } catch (e) {
         if (e instanceof ApiError && e.code === "PASSCODE_REQUIRED") {
-          setError("This demo needs the passcode first. Enter it on any try-on panel, then scan again.");
-          setPhase("pick");
+          stop = true;
           return;
         }
         skipped.push(file.name);
       }
-      setProgress({ done: i + 1, total: list.length });
+      done += 1;
+      setProgress({ done, total: list.length });
+    };
+
+    // Three photos at a time: much quicker than one by one, and gentle on the rate limit.
+    const queue = [...list];
+    await Promise.all(
+      Array.from({ length: Math.min(3, queue.length) }, async () => {
+        for (let f = queue.shift(); f && !stop; f = queue.shift()) await one(f);
+      }),
+    );
+    if (stop) {
+      setError("This demo needs the passcode first. Enter it on any try-on panel, then scan again.");
+      setPhase("pick");
+      return;
     }
 
     const merged = mergeRepeats(raw).map(({ item, seen }) => {
@@ -189,7 +204,7 @@ export default function ScanPage() {
       )}
 
       {phase === "scanning" && (
-        <Section title="Finding your clothes" kicker={`Photo ${Math.min(progress.done + 1, progress.total)} of ${progress.total}`}>
+        <Section title="Finding your clothes" kicker={`${progress.done} of ${progress.total} photos done`}>
           <div className="scan-bar" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
             <i style={{ width: `${progress.total ? (progress.done / progress.total) * 100 : 0}%` }} />
           </div>

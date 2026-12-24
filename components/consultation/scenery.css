@@ -43,3 +43,12 @@ html[data-motion="off"] .pc-cascade { display: none; }
 .pc-cascade-polka .pc-card-fall:nth-child(3n) { background: radial-gradient(circle, #2b2523 30%, transparent 32%) 0 0 / 18px 18px, #f3e9dc !important; }
 .pc-cascade-tartan .pc-card-fall:nth-child(3n) { background: linear-gradient(90deg, transparent 40%, rgba(31, 59, 45, 0.7) 40% 60%, transparent 60%) 0 0 / 28px 28px, linear-gradient(transparent 40%, rgba(31, 59, 45, 0.7) 40% 60%, transparent 60%) 0 0 / 28px 28px, #8f1f2b !important; }
 .pc-cascade-breton .pc-card-fall:nth-child(3n) { background: linear-gradient(#1d2f57 40%, #f7f3ea 40%) 0 0 / 100% 14px !important; }
+
+/* Behind the inner pages: each room tints the landscape its own way, and at night it dims. */
+html[data-room="styling"] .studio-set .pc-scenery-quiet { filter: hue-rotate(-18deg) saturate(1.15); }
+html[data-room="colour"] .studio-set .pc-scenery-quiet { filter: hue-rotate(-60deg) saturate(0.8); }
+html[data-room="trends"] .studio-set .pc-scenery-quiet { filter: hue-rotate(-30deg) saturate(1.3) contrast(1.05); }
+html[data-room="thrift"] .studio-set .pc-scenery-quiet { filter: hue-rotate(45deg) saturate(0.85); }
+html[data-theme="dark"] .studio-set .pc-scenery-quiet { opacity: 0.28; }
+/* On inner pages the moon would sit on the page title, so it rises on the right instead. */
+.studio-set .pc-moon { transform: translateX(1150px) translateY(260px) scale(0.7); transform-origin: 220px 300px; }

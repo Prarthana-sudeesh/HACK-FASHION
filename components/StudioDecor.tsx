@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { roomForPath, type Prop } from "@/lib/rooms";
 import { useStudioSettings } from "@/lib/studioSettings";
+import { Scenery } from "./consultation/Scenery";
 import { Print } from "./Print";
 import { PropArt } from "./Props";
 
@@ -92,10 +93,14 @@ export function StudioDecor() {
 
   const backdrop = settings.backdrop === "room" ? (room?.print ?? "pinstripe") : settings.backdrop;
   const props: Prop[] = room ? ["heel", room.prop] : ["heel", "heel"];
+  // Home and the colour consultation draw their own landscape; every other page
+  // gets the same storybook set, quieter, behind the content.
+  const ownScene = path === "/" || path.startsWith("/colour/consultation");
 
   return (
     <>
       <div className="studio-set" aria-hidden="true">
+        {!ownScene && <Scenery variant="quiet" />}
         {backdrop !== "none" && <Print id={backdrop} className="studio-backdrop" />}
         <div className="blob blob-1" />
         <div className="blob blob-2" />

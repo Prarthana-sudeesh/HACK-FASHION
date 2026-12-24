@@ -19,6 +19,7 @@ const K = {
   tryonCache: "tryonCache",
   seeded: "seeded",
   events: "events",
+  wishlist: "wishlist",
 } as const;
 
 export interface SavedInspiration {
@@ -45,6 +46,8 @@ export interface AppState {
   tryonCache: Record<string, CachedStep>;
   seeded: boolean;
   events: SavedEvent[];
+  /** Pieces saved from shop screenshots, not owned yet. */
+  wishlist: Garment[];
 }
 
 async function read<T>(key: string, fallback: T): Promise<T> {
@@ -84,6 +87,7 @@ export async function loadState(): Promise<AppState> {
     tryonCache: freshCache,
     seeded: await read<boolean>(K.seeded, false),
     events: await read<SavedEvent[]>(K.events, []),
+    wishlist: await read<Garment[]>(K.wishlist, []),
   };
 }
 

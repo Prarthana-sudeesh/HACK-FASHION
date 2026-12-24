@@ -32,6 +32,7 @@ export const ROOMS: Room[] = [
     links: [
       { href: "/closet", label: "Closet" },
       { href: "/closet/scan", label: "Add from photos" },
+      { href: "/closet/shop", label: "Wishlist" },
       { href: "/plan", label: "Plan my week" },
       { href: "/capsule", label: "Capsule" },
       { href: "/insights", label: "Insights" },

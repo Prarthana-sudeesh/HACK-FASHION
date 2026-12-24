@@ -25,11 +25,14 @@ export async function geminiJson<T>(opts: {
   responseSchema: Record<string, unknown>;
   parse: (raw: unknown) => T;
   maxOutputTokens?: number;
+  /** Ask for light reasoning, which answers much faster. Dropped automatically if a model won't take it. */
+  fast?: boolean;
 }): Promise<GeminiOutcome<T>> {
   const key = geminiKey();
   if (!key) return { ok: false, reason: "no-key", detail: "GEMINI_API_KEY is not set on the server." };
 
   let last: GeminiOutcome<T> = { ok: false, reason: "error", detail: "No model responded." };
+  let fast = opts.fast ?? false;
   for (const model of GEMINI_MODELS) {
     for (let attempt = 0; attempt < 2; attempt++) {
       let res: Response;
@@ -45,6 +48,7 @@ export async function geminiJson<T>(opts: {
               responseSchema: opts.responseSchema,
               temperature: 0.2,
               maxOutputTokens: opts.maxOutputTokens ?? 2048,
+              ...(fast ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
             },
           }),
           signal: AbortSignal.timeout(50_000),
@@ -67,6 +71,12 @@ export async function geminiJson<T>(opts: {
       if (res.status === 400 || res.status === 401) {
         const body = await res.text();
         const invalid = /API key not valid|API_KEY_INVALID|API key expired/i.test(body);
+        if (!invalid && fast && /thinking/i.test(body)) {
+          // This model doesn't take the thinking setting: ask again without it.
+          fast = false;
+          attempt--;
+          continue;
+        }
         return { ok: false, reason: invalid ? "rejected" : "error", detail: SAFE_DETAIL(invalid ? "Google rejected the API key (invalid or expired)." : body, key) };
       }
       if (res.status === 403) {

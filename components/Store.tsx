@@ -27,6 +27,8 @@ interface StoreValue extends AppState {
   putCache: (key: string, entry: CachedStep) => Promise<void>;
   saveEvent: (e: SavedEvent) => Promise<void>;
   removeEvent: (id: string) => Promise<void>;
+  addWish: (g: Garment) => Promise<void>;
+  removeWish: (id: string) => Promise<void>;
   loadSamples: () => Promise<void>;
   removeSamples: () => Promise<void>;
   resetAll: () => Promise<void>;
@@ -35,7 +37,7 @@ interface StoreValue extends AppState {
 
 const Ctx = createContext<StoreValue | null>(null);
 
-const EMPTY: AppState = { closet: [], profile: DEFAULT_PROFILE, lookbook: [], inspirations: [], seenTrends: [], tryonCache: {}, seeded: false, events: [] };
+const EMPTY: AppState = { closet: [], profile: DEFAULT_PROFILE, lookbook: [], inspirations: [], seenTrends: [], tryonCache: {}, seeded: false, events: [], wishlist: [] };
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(EMPTY);
@@ -105,6 +107,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       putCache: (key, entry) => update("tryonCache", (c) => ({ ...c, [key]: entry })),
       saveEvent: (e) => update("events", (l) => [e, ...l.filter((x) => x.id !== e.id)].slice(0, 50)),
       removeEvent: (id) => update("events", (l) => l.filter((x) => x.id !== id)),
+      addWish: (g) => update("wishlist", (l) => [g, ...l.filter((x) => x.id !== g.id)].slice(0, 60)),
+      removeWish: (id) => update("wishlist", (l) => l.filter((x) => x.id !== id)),
       loadSamples: () => update("closet", (c) => [...c.filter((g) => !g.sample), ...sampleCloset()]),
       removeSamples: () => update("closet", (c) => c.filter((g) => !g.sample)),
       resetAll: async () => {
